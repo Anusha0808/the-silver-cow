@@ -50,8 +50,8 @@ const mentors = [
   {
     name: "Anusha Gupta",
     href: "https://anusha0808.github.io",
-    tag: "Theoretical CS · ENS Paris-Saclay",
-    bio: "MPRI master's student at ENS Paris-Saclay, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
+    tag: "EGOI 2023 Bronze · Theoretical CS · ENS Paris-Saclay",
+    bio: "EGOI 2023 bronze medalist. MPRI master's student at ENS Paris-Saclay, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
   },
 ];
 
