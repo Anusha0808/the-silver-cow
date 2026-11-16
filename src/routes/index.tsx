@@ -66,7 +66,7 @@ const nodes = [
   { id: "fg", label: "Functional Graphs", x: 620, y: 120 },
   { id: "mock", label: "Silver ✓", x: 620, y: 250 },
 ];
-const edges = [["ps","bs"],["sort","bs"],["sort","tp"],["bs","tp"],["bs","dfs"],["dfs","ff"],["dfs","fg"],["ff","mock"],["fg","mock"],["tp","mock"]];
+const edges: [string, string][] = [["ps","bs"],["sort","bs"],["sort","tp"],["bs","tp"],["bs","dfs"],["dfs","ff"],["dfs","fg"],["ff","mock"],["fg","mock"],["tp","mock"]];
 const notes: Record<string, string> = {
   ps: "Turn range queries into O(1). The first trick every Silver solver reaches for.",
   sort: "Custom comparators unlock greedy — sort by the right key and the problem collapses.",
