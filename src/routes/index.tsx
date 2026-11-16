@@ -120,9 +120,9 @@ function Index() {
                 ))}
               </div>
             </div>
-            <p className="mt-4 font-display text-xl italic text-muted-foreground">{days[week][1]}</p>
+            <p className="mt-4 font-display text-xl italic text-muted-foreground">{days[week]![1]}</p>
             <ol className="mt-4 divide-y divide-border">
-              {days[week][2].map((it, i) => (
+              {days[week]![2].map((it, i) => (
                 <li key={it} className="flex gap-4 py-3">
                   <span className="font-mono text-sm text-accent">{String(week * 6 + i + 1).padStart(2, "0")}</span>
                   <span>{it}</span>
