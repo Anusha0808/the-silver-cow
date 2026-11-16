@@ -56,114 +56,110 @@ const mentors = [
   },
 ];
 
-const badges = ["EGOI 2023 Bronze", "INOI 2023 Silver", "2× IOITC", "CF Candidate Master", "ENS Paris-Saclay", "CMI", "IIT Gandhinagar"];
-
-const callouts = [
-  ["intuition", "Why does binary search on the answer work? Because feasibility is monotone — find the invariant first, code second."],
-  ["contest-trap", "Prefix sums overflow at 2·10⁹. Use long long before the judge teaches you."],
-  ["invariant", "In two pointers, the window is always valid after the inner loop. Prove it once, reuse it forever."],
+const nodes = [
+  { id: "ps", label: "Prefix Sums", x: 80, y: 60 },
+  { id: "sort", label: "Sorting", x: 80, y: 180 },
+  { id: "bs", label: "Binary Search", x: 260, y: 120 },
+  { id: "tp", label: "Two Pointers", x: 260, y: 240 },
+  { id: "dfs", label: "DFS / BFS", x: 450, y: 60 },
+  { id: "ff", label: "Flood Fill", x: 450, y: 180 },
+  { id: "fg", label: "Functional Graphs", x: 620, y: 120 },
+  { id: "mock", label: "Silver ✓", x: 620, y: 250 },
 ];
+const edges = [["ps","bs"],["sort","bs"],["sort","tp"],["bs","tp"],["bs","dfs"],["dfs","ff"],["dfs","fg"],["ff","mock"],["fg","mock"],["tp","mock"]];
+const notes: Record<string, string> = {
+  ps: "Turn range queries into O(1). The first trick every Silver solver reaches for.",
+  sort: "Custom comparators unlock greedy — sort by the right key and the problem collapses.",
+  bs: "Monotone feasibility ⇒ binary search the answer. Find the invariant first.",
+  tp: "The window stays valid after each step. Prove it once, reuse forever.",
+  dfs: "Components, reachability, bipartiteness — one traversal, many questions.",
+  ff: "Grids are graphs in disguise. Count regions, perimeters, fences.",
+  fg: "Every node has one out-edge: cycles and tails. A Silver favourite.",
+  mock: "Two full mock contests with post-mortems tie everything together.",
+};
 
 function Index() {
-  const [week, setWeek] = useState(0);
-  const card = "rounded-lg border border-border bg-card p-6";
+  const [sel, setSel] = useState("bs");
+  const pos = Object.fromEntries(nodes.map((n) => [n.id, n]));
   return (
-    <main className="min-h-screen paper-grid">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 font-mono text-sm">
-        <span className="font-semibold">silver_sprint<span className="text-accent">.lab</span></span>
+    <main className="min-h-screen">
+      <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6 font-mono text-sm">
+        <span>~/silver-sprint/<span className="text-accent">field-notes</span></span>
         <a href={MAIL} className="underline-offset-4 hover:underline">register →</a>
       </header>
 
-      <section className="mx-auto max-w-6xl px-6 pb-10 pt-8">
-        <div className="grid gap-4 md:grid-cols-6">
-          <div className={`${card} md:col-span-4 md:row-span-2 flex flex-col justify-between`}>
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-primary">the olympiad research lab · winter cohort</p>
-              <h1 className="mt-4 text-5xl font-bold leading-[1.05] md:text-6xl">
-                Two weeks.<br /><em className="font-normal">One goal:</em> <span className="text-primary">USACO Silver.</span>
-              </h1>
-              <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-                Where theory meets contest speed. Daily live classes, curated problems, mock contests and personal code review from two olympiad medalists.
-              </p>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {badges.map((b) => (
-                <span key={b} className="rounded-full border border-border bg-secondary px-3 py-1 font-mono text-xs">{b}</span>
-              ))}
-            </div>
-          </div>
-          <div className={`${card} md:col-span-2 bg-ink text-ink-foreground border-transparent`}>
-            <p className="font-mono text-xs uppercase tracking-wider text-accent">enrollment</p>
-            <p className="mt-3 font-display text-5xl font-bold">$250</p>
-            <p className="mt-1 font-mono text-xs opacity-70">full camp · Dec 21 – Jan 3</p>
-            <a href={MAIL} className="mt-5 block rounded bg-accent px-4 py-3 text-center font-medium text-accent-foreground hover:opacity-90">Reserve a seat</a>
-          </div>
-          <div className="grid grid-cols-2 gap-4 md:col-span-2">
-            {[["10", "live sessions"], ["60+", "problems"], ["2", "mock contests"], ["1:1", "code review"]].map(([n, l]) => (
-              <div key={l} className={card + " p-4"}>
-                <div className="font-display text-3xl font-bold text-primary">{n}</div>
-                <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{l}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <article className="mx-auto max-w-5xl px-6">
+        <p className="font-mono text-xs text-muted-foreground">tags: #usaco #silver #winter-cohort · Dec 21 – Jan 3</p>
+        <h1 className="mt-4 text-5xl font-bold leading-tight md:text-6xl">Contest Field Notes</h1>
+        <p className="mt-3 font-display text-2xl italic text-muted-foreground">a two-week notebook from Bronze to USACO Silver</p>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed">
+          Every Silver topic is a node; every lesson is an edge. Over two weeks of live online classes we walk the graph together —
+          intuition first, then clean code, then contest pressure. <a href={MAIL} className="text-primary underline underline-offset-4">$250 for the full camp.</a>
+        </p>
 
-      <section id="schedule" className="mx-auto max-w-6xl px-6 py-10">
-        <div className="grid gap-4 md:grid-cols-6">
-          <div className={`${card} md:col-span-4`}>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-3xl font-bold">The plan</h2>
-              <div className="flex rounded border border-border font-mono text-xs">
-                {days.map(([w], i) => (
-                  <button key={w} onClick={() => setWeek(i)} className={`px-4 py-2 ${week === i ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>{w}</button>
+        <section id="schedule" className="mt-14">
+          <h2 className="text-3xl font-bold">The topic graph</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Click a node to open its note.</p>
+          <div className="mt-6 grid gap-6 md:grid-cols-[1fr_260px]">
+            <div className="overflow-x-auto rounded-lg border border-border bg-card p-4">
+              <svg viewBox="0 0 720 300" className="min-w-[560px] w-full">
+                {edges.map(([a, b]) => (
+                  <line key={a + b} x1={pos[a]!.x} y1={pos[a]!.y} x2={pos[b]!.x} y2={pos[b]!.y}
+                    className={sel === a || sel === b ? "stroke-primary" : "stroke-border"} strokeWidth={sel === a || sel === b ? 2 : 1.5} strokeDasharray="4 4" />
                 ))}
-              </div>
+                {nodes.map((n) => (
+                  <g key={n.id} onClick={() => setSel(n.id)} className="cursor-pointer">
+                    <circle cx={n.x} cy={n.y} r={sel === n.id ? 11 : 8} className={sel === n.id ? "fill-accent" : "fill-primary"} />
+                    <text x={n.x} y={n.y + 28} textAnchor="middle" className="fill-foreground font-mono text-[12px]">{n.label}</text>
+                  </g>
+                ))}
+              </svg>
             </div>
-            <p className="mt-4 font-display text-xl italic text-muted-foreground">{days[week]![1]}</p>
-            <ol className="mt-4 divide-y divide-border">
-              {days[week]![2].map((it, i) => (
-                <li key={it} className="flex gap-4 py-3">
-                  <span className="font-mono text-sm text-accent">{String(week * 6 + i + 1).padStart(2, "0")}</span>
-                  <span>{it}</span>
-                </li>
-              ))}
-            </ol>
+            <aside className="rounded-lg border-l-4 border-accent bg-card p-5">
+              <p className="font-mono text-xs text-accent">[!note] {pos[sel]!.label}</p>
+              <p className="mt-3 font-display text-lg leading-relaxed">{notes[sel]}</p>
+            </aside>
           </div>
-          <div className="flex flex-col gap-4 md:col-span-2">
-            {callouts.map(([k, t]) => (
-              <div key={k} className="rounded-lg border-l-4 border-primary bg-card p-4 shadow-sm">
-                <p className="font-mono text-xs text-primary">[!{k}]</p>
-                <p className="mt-2 text-sm leading-relaxed">{t}</p>
-              </div>
+        </section>
+
+        <section className="mt-16 grid gap-10 md:grid-cols-2">
+          {days.map(([w, t, items]) => (
+            <div key={w}>
+              <p className="font-mono text-xs text-accent">## {w}</p>
+              <h3 className="mt-1 text-2xl font-semibold">{t}</h3>
+              <ul className="mt-4 space-y-2">
+                {items.map((it) => (
+                  <li key={it} className="flex gap-3"><span className="text-primary">→</span><span>[[{it}]]</span></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-3xl font-bold">The authors of these notes</h2>
+          <div className="mt-6 space-y-6">
+            {mentors.map((m) => (
+              <a key={m.name} href={m.href} target="_blank" rel="noreferrer" className="group grid gap-4 border-t border-border pt-6 md:grid-cols-[200px_1fr]">
+                <div>
+                  <h3 className="text-2xl font-semibold group-hover:underline">{m.name} ↗</h3>
+                  <p className="mt-1 font-mono text-xs text-muted-foreground">{m.tag}</p>
+                </div>
+                <p className="leading-relaxed">{m.bio}</p>
+              </a>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-10">
-        <h2 className="text-3xl font-bold">Theory meets speed</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {mentors.map((m, i) => (
-            <a key={m.name} href={m.href} target="_blank" rel="noreferrer" className={`${card} group block`}>
-              <p className="font-mono text-xs uppercase tracking-wider text-accent">{i === 0 ? "contest craft & execution" : "intuition & invariants"}</p>
-              <h3 className="mt-2 text-3xl font-semibold group-hover:underline">{m.name} ↗</h3>
-              <p className="mt-2 font-mono text-xs text-muted-foreground">{m.tag}</p>
-              <p className="mt-4 leading-relaxed">{m.bio}</p>
-            </a>
-          ))}
-        </div>
-      </section>
+        <section className="my-20 rounded-lg border border-border bg-card p-10 text-center">
+          <p className="font-mono text-xs text-primary">[!tip] small cohort, limited seats</p>
+          <h2 className="mt-3 text-4xl font-bold">Spend the break getting promoted.</h2>
+          <p className="mt-2 text-muted-foreground">Dec 21 – Jan 3 · live online · $250</p>
+          <a href={MAIL} className="mt-6 inline-block rounded bg-accent px-8 py-3 font-medium text-accent-foreground hover:opacity-90">Email us to register</a>
+        </section>
+      </article>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="rounded-lg bg-ink p-10 text-center text-ink-foreground md:p-16">
-          <p className="font-mono text-sm text-accent">// small cohort, limited seats</p>
-          <h2 className="mt-3 text-4xl font-bold md:text-5xl">Spend the break getting promoted.</h2>
-          <a href={MAIL} className="mt-8 inline-block rounded bg-accent px-8 py-4 font-medium text-accent-foreground hover:opacity-90">Email us to register</a>
-        </div>
-      </section>
-
-      <footer className="border-t border-border bg-background py-8 text-center font-mono text-xs text-muted-foreground">
+      <footer className="border-t border-border py-8 text-center font-mono text-xs text-muted-foreground">
         Silver Sprint · USACO is a trademark of its owners; this camp is independent.
       </footer>
     </main>
