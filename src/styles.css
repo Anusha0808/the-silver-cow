@@ -64,7 +64,6 @@
   --color-chart-5: var(--chart-5);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
-  --color-primary-glow: var(--primary-glow);
   --font-display: "Lora", Georgia, serif;
   --font-sans: "Work Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -101,7 +100,6 @@
   --ring: oklch(0.42 0.11 155);
   --ink: oklch(0.18 0.02 160);
   --ink-foreground: oklch(0.93 0.03 140);
-  --primary-glow: oklch(0.82 0.19 150);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -139,7 +137,3 @@
     linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 32px 32px;
 }
-
-@utility glow-text { text-shadow: 0 0 24px color-mix(in oklab, var(--primary-glow) 60%, transparent); }
-@utility glow-box { box-shadow: 0 0 28px -4px color-mix(in oklab, var(--primary-glow) 60%, transparent); }
-@utility glow-box-accent { box-shadow: 0 0 18px -2px color-mix(in oklab, var(--accent) 70%, transparent); }
