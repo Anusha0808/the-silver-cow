@@ -78,7 +78,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --radius: 0.25rem;
   --background: oklch(0.97 0.012 85);
   --foreground: oklch(0.2 0.02 160);
@@ -128,7 +128,7 @@
 
   html {
     background-color: var(--color-background);
-    color-scheme: light;
+    color-scheme: only light;
   }
 }
 
