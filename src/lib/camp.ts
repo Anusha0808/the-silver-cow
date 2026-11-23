@@ -43,11 +43,13 @@ export const mentors = [
   {
     name: "Srivaths P", href: "https://www.sriv.in", role: "contest craft & execution",
     tag: "INOI Silver · 2× IOITC · CF Candidate Master",
+    tagline: "",
     bio: "INOI 2023 silver medalist (top 15 in India), twice selected for the IOI Training Camp. Former DSA instructor at TLE Eliminators — designed the curriculum and taught 2,000+ students. B.Tech AI, IIT Gandhinagar.",
   },
   {
     name: "Anusha Gupta", href: "https://anusha0808.github.io", role: "intuition & invariants",
     tag: "EGOI 2023 Bronze · INOI 2023 Bronze · ENS Paris-Saclay",
+    tagline: "Seven days of live teaching and team problem solving — built to make you better at thinking, not at memorizing solutions.",
     bio: "EGOI 2023 and INOI 2023 bronze medalist. MPRI master's student at ENS Paris-Saclay, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
   },
 ];

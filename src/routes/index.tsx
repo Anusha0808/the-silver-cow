@@ -29,11 +29,8 @@ function Index() {
         <h1 className="mt-4 max-w-3xl text-6xl font-bold leading-[1.02] md:text-7xl">
           The Silver Cow.
         </h1>
-        <p className="mt-6 max-w-2xl font-display text-2xl leading-snug text-foreground">
-          Seven days of live teaching and team problem solving — built to make you better at thinking, not at memorizing solutions.
-        </p>
-        <p className="mt-3 max-w-2xl text-lg text-foreground/80">
-          Taught by two olympiad medalists.
+        <p className="mt-6 max-w-2xl text-xl text-muted-foreground">
+          A 7-day USACO Silver camp by two olympiad medalists — live teaching, then problem solving in teams.
         </p>
         <div className="mt-8 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-4">
           {facts.map(([n, l]) => (
