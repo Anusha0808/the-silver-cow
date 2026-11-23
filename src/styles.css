@@ -65,6 +65,7 @@
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-blush: var(--blush);
+  --color-bronze: var(--bronze);
   --font-display: "Lora", Georgia, serif;
   --font-sans: "Work Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -103,6 +104,7 @@
   --ink: oklch(0.301 0.011 293.4);
   --ink-foreground: oklch(0.964 0.003 84.6);
   --blush: oklch(0.781 0.089 1.2);
+  --bronze: oklch(0.524 0.102 61.5);
   --chart-1: oklch(0.615 0.018 289.7);
   --chart-2: oklch(0.53 0.157 1.2);
   --chart-3: oklch(0.834 0.011 297.6);

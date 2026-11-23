@@ -31,8 +31,11 @@ function Index() {
         <p className="font-mono text-xs uppercase tracking-wider text-primary">usaco silver winter camp · online</p>
         <h1 className="mt-4 max-w-4xl text-6xl font-bold leading-[1.02] md:text-7xl">
           The Silver Cow.
-          <span className="mt-3 block font-display text-2xl font-semibold leading-snug text-primary md:text-4xl">
-            USACO Silver winter camp{" "}<br />Bronze to Silver in 7 days
+          <span className="mt-3 block font-display text-xl font-semibold leading-snug text-primary md:text-3xl">
+            USACO Silver winter camp
+            <span className="mt-1 block text-lg font-medium text-foreground/80 md:text-2xl">
+              <span className="text-bronze">Bronze</span> to <span className="text-primary">Silver</span> in 7 days
+            </span>
           </span>
         </h1>
         <p className="mt-6 max-w-2xl text-xl text-muted-foreground">
