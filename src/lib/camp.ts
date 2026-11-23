@@ -1,0 +1,53 @@
+export const CAMP = {
+  name: "The Silver Cow",
+  price: 200,
+  days: 7,
+  teachingHours: 28,
+  startLabel: "Dec 26",
+  dates: "Dec 26 – Jan 1",
+  emails: ["anuzrella@gmail.com", "srivathspradeep@gmail.com"],
+};
+
+export const MAIL = `mailto:${CAMP.emails.join(",")}?subject=The%20Silver%20Cow%20registration`;
+
+export type Topic = { id: string; label: string; day: number; x: number; y: number; note: string };
+
+export const topics: Topic[] = [
+  { id: "ps", label: "Prefix Sums", day: 1, x: 70, y: 60, note: "Turn range queries into O(1) subtractions. Difference arrays do the reverse for range updates." },
+  { id: "sort", label: "Sorting", day: 1, x: 70, y: 200, note: "Custom comparators and sorting by events — half of Silver starts with 'sort it first'." },
+  { id: "bs", label: "Binary Search", day: 2, x: 230, y: 60, note: "Binary search on the answer: if feasibility is monotone, guess and check in log time." },
+  { id: "tp", label: "Two Pointers", day: 2, x: 230, y: 200, note: "Sliding windows that stay valid after every inner loop. Prove the invariant once." },
+  { id: "greedy", label: "Sets & Greedy", day: 3, x: 390, y: 130, note: "Ordered sets, maps and exchange arguments for picking the locally best choice." },
+  { id: "graph", label: "DFS / BFS", day: 4, x: 390, y: 270, note: "Connected components, reachability and shortest paths in unweighted graphs." },
+  { id: "flood", label: "Flood Fill", day: 5, x: 550, y: 200, note: "Grids are graphs. Count regions, perimeters and enclosed areas." },
+  { id: "tree", label: "Trees & Func. Graphs", day: 5, x: 550, y: 330, note: "Subtree DP-lite, cycles in functional graphs, and walking pointers." },
+  { id: "silver", label: "USACO Silver", day: 7, x: 690, y: 200, note: "Day 6–7: team problem solving on real Silver sets, then a full mock contest and review." },
+];
+
+export const edges: [string, string][] = [
+  ["ps", "bs"], ["sort", "tp"], ["sort", "greedy"], ["bs", "greedy"], ["tp", "greedy"],
+  ["greedy", "silver"], ["graph", "flood"], ["graph", "tree"], ["flood", "silver"], ["tree", "silver"], ["bs", "silver"],
+];
+
+export const schedule = [
+  { day: 1, title: "Prefix sums & sorting", items: ["Prefix sums, difference arrays", "Custom comparators, sweep ideas"] },
+  { day: 2, title: "Binary search & two pointers", items: ["Binary search on the answer", "Sliding window invariants"] },
+  { day: 3, title: "Sets, maps & greedy", items: ["Ordered sets and maps", "Exchange arguments"] },
+  { day: 4, title: "Graphs I", items: ["DFS, BFS, components", "Adjacency lists, implicit graphs"] },
+  { day: 5, title: "Graphs II", items: ["Flood fill on grids", "Trees and functional graphs"] },
+  { day: 6, title: "Complete search & contest craft", items: ["Bitmask enumeration", "Debugging and time management"] },
+  { day: 7, title: "Team problem solving + mock", items: ["Solve Silver sets in teams", "Full mock contest and review"] },
+];
+
+export const mentors = [
+  {
+    name: "Srivaths P", href: "https://www.sriv.in", role: "contest craft & execution",
+    tag: "INOI Silver · 2× IOITC · CF Candidate Master",
+    bio: "INOI 2023 silver medalist (top 15 in India), twice selected for the IOI Training Camp. Former DSA instructor at TLE Eliminators — designed the curriculum and taught 2,000+ students. B.Tech AI, IIT Gandhinagar.",
+  },
+  {
+    name: "Anusha Gupta", href: "https://anusha0808.github.io", role: "intuition & invariants",
+    tag: "EGOI 2023 Bronze · Theoretical CS · ENS Paris-Saclay",
+    bio: "EGOI 2023 bronze medalist. MPRI master's student at ENS Paris-Saclay, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
+  },
+];

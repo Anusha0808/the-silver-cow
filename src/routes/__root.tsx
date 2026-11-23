@@ -82,8 +82,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "color-scheme", content: "only light" },
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "USACO Silver Winter Bootcamp" },
-      { name: "description", content: "A two-week online USACO Silver bootcamp." },
+      { title: "The Silver Cow" },
+      { name: "description", content: "A one-week online USACO Silver camp." },
     ],
     links: [
       {
