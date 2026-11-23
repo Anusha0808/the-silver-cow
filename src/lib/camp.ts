@@ -49,7 +49,7 @@ export const mentors = [
   {
     name: "Anusha Gupta", href: "https://anusha0808.github.io", role: "intuition & invariants",
     tag: "EGOI 2023 Bronze · INOI 2023 Bronze · ENS Paris-Saclay",
-    tagline: "Seven days of live teaching and team problem solving — built to make you better at thinking, not at memorizing solutions.",
+    tagline: "I focus on how to approach a problem and the thinking process behind it.",
     bio: "EGOI 2023 and INOI 2023 bronze medalist. MPRI master's student at ENS Paris-Saclay, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
   },
 ];

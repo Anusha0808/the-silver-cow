@@ -28,6 +28,7 @@ function About() {
             <a key={m.name} href={m.href} target="_blank" rel="noreferrer" className="group block rounded-lg border border-border bg-card p-8">
               <p className="font-mono text-xs uppercase tracking-wider text-accent">{m.role}</p>
               <h2 className="mt-2 text-4xl font-semibold group-hover:underline">{m.name} ↗</h2>
+              {m.tagline ? <p className="mt-2 font-display text-lg italic leading-snug text-foreground">{m.tagline}</p> : null}
               <p className="mt-2 font-mono text-xs text-muted-foreground">{m.tag}</p>
               <p className="mt-4 leading-relaxed">{m.bio}</p>
             </a>
