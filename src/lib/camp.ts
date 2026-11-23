@@ -66,3 +66,17 @@ export const reviews = [
     when: "September 2026 – present",
   },
 ];
+
+export const dayFlow = [
+  { time: "Block 1", title: "Live lecture", text: "One core Silver idea, built up from a problem — why it works, not just the code." },
+  { time: "Block 2", title: "Team problem solving", text: "Small teams tackle real USACO problems together while we drop in with hints." },
+  { time: "Block 3", title: "Wrap-up", text: "Teams present approaches, we compare solutions and set the next day's practice." },
+];
+
+export const faq = [
+  { q: "Who is this for?", a: "Students who have passed (or are close to passing) USACO Bronze and want to reach Silver." },
+  { q: "What time zone are classes in?", a: "We'll pick times that work for the cohort — tell us your time zone when you register." },
+  { q: "Are sessions recorded?", a: "Yes, lectures are recorded so you can rewatch anything you miss." },
+  { q: "Is there 1:1 code review?", a: "No. The camp focuses on live teaching and team problem solving rather than individual code review." },
+  { q: "Can I get a refund?", a: "Email us before the camp starts and we'll sort it out." },
+];

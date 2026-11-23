@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/SiteShell";
 import { TopicGraph } from "@/components/TopicGraph";
-import { CAMP, mentors, posts, reviews } from "@/lib/camp";
+import { Cow } from "@/components/Cow";
+import { CAMP, dayFlow, faq, mentors, reviews } from "@/lib/camp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,103 +18,111 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const badges = ["EGOI 2023 Bronze", "INOI 2023 Silver", "INOI 2023 Bronze", "2× IOITC", "CF Candidate Master", "ENS Paris-Saclay", "CMI", "IIT Gandhinagar"];
-
 function Index() {
   const card = "rounded-lg border border-border bg-card p-6";
+  const facts: [string, string][] = [[CAMP.startLabel, "starts"], ["7", "days"], [CAMP.teachingHours + "h", "live teaching"], ["$" + CAMP.price, "full camp"]];
   return (
     <SiteShell>
-      <section className="mx-auto max-w-6xl px-6 pb-10 pt-8">
-        <div className="grid gap-4 md:grid-cols-6">
-          <div className={`${card} md:col-span-4`}>
-            <p className="font-mono text-xs uppercase tracking-wider text-primary">usaco winter camp · from {CAMP.startLabel}</p>
-            <h1 className="mt-4 text-5xl font-bold leading-[1.05] md:text-6xl">
-              The Silver Cow.<br /><em className="font-normal">One week to</em> <span className="text-primary">USACO Silver.</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              7 days, {CAMP.teachingHours} hours of live teaching, then problem solving in teams — taught by two olympiad medalists.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {badges.map((b) => <span key={b} className="rounded-full border border-border bg-secondary px-3 py-1 font-mono text-xs">{b}</span>)}
+      <section className="relative mx-auto max-w-6xl px-6 pb-16 pt-12">
+        <Cow className="absolute right-6 top-6 hidden h-40 w-52 text-primary/70 md:block" />
+        <p className="font-mono text-xs uppercase tracking-wider text-primary">usaco silver winter camp · online</p>
+        <h1 className="mt-4 max-w-3xl text-6xl font-bold leading-[1.02] md:text-7xl">
+          The Silver Cow.
+        </h1>
+        <p className="mt-6 max-w-2xl text-xl text-muted-foreground">
+          A 7-day USACO Silver camp by two olympiad medalists — live teaching, then problem solving in teams.
+        </p>
+        <div className="mt-8 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-4">
+          {facts.map(([n, l]) => (
+            <div key={l} className="bg-card p-4">
+              <div className="font-display text-3xl font-bold text-primary">{n}</div>
+              <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{l}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Link to="/register" className="rounded bg-accent px-7 py-3 font-medium text-accent-foreground hover:opacity-90">Register — ${CAMP.price}</Link>
+          <Link to="/syllabus" className="font-mono text-sm text-primary hover:underline">see the syllabus →</Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-14">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-4xl font-bold">Meet us</h2>
+          <Link to="/about" className="font-mono text-sm text-primary hover:underline">our story →</Link>
+        </div>
+        <div className="mt-6 grid gap-6 md:grid-cols-5">
+          <div className="flex aspect-video items-center justify-center rounded-lg border-2 border-dashed border-border bg-card md:col-span-3">
+            <div className="text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary text-2xl text-primary-foreground">▶</div>
+              <p className="mt-4 font-mono text-sm text-muted-foreground">intro video — coming soon</p>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 md:col-span-2">
-            {[["7", "days"], [String(CAMP.teachingHours) + "h", "live teaching"], ["teams", "problem solving"], ["1", "mock contest"]].map(([n, l]) => (
-              <div key={l} className={card + " p-4"}>
-                <div className="font-display text-3xl font-bold text-primary">{n}</div>
-                <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{l}</div>
+          <div className="space-y-4 md:col-span-2">
+            {mentors.map((m) => (
+              <div key={m.name} className="border-l-4 border-primary pl-4">
+                <p className="font-mono text-xs uppercase tracking-wider text-accent">{m.role}</p>
+                <h3 className="mt-1 text-2xl font-semibold">{m.name}</h3>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {m.tag.split(" · ").map((t) => <span key={t} className="rounded-full bg-secondary px-2.5 py-0.5 font-mono text-[11px]">{t}</span>)}
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-10">
+      <section className="mx-auto max-w-6xl px-6 py-14">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-3xl font-bold">The road to Silver</h2>
+          <h2 className="text-4xl font-bold">What you'll learn</h2>
           <Link to="/syllabus" className="font-mono text-sm text-primary hover:underline">full syllabus →</Link>
         </div>
         <p className="mt-2 text-muted-foreground">Every topic we teach, and how they lead to each other. Click around.</p>
         <div className="mt-6"><TopicGraph /></div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-10">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-3xl font-bold">Who are we?</h2>
-          <Link to="/about" className="font-mono text-sm text-primary hover:underline">our story →</Link>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {mentors.map((m) => (
-            <div key={m.name} className={card}>
-              <p className="font-mono text-xs uppercase tracking-wider text-accent">{m.role}</p>
-              <h3 className="mt-2 text-3xl font-semibold">{m.name}</h3>
-              <p className="mt-2 font-mono text-xs text-muted-foreground">{m.tag}</p>
-            </div>
+      <section className="mx-auto max-w-6xl px-6 py-14">
+        <h2 className="text-4xl font-bold">How a day works</h2>
+        <p className="mt-2 text-muted-foreground">Four hours a day, three blocks.</p>
+        <ol className="mt-8 grid gap-8 md:grid-cols-3">
+          {dayFlow.map((d, i) => (
+            <li key={d.title} className="relative border-t-2 border-primary pt-5">
+              <span className="font-mono text-xs text-accent">0{i + 1} · {d.time}</span>
+              <h3 className="mt-2 text-2xl font-semibold">{d.title}</h3>
+              <p className="mt-2 text-muted-foreground">{d.text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-10">
-        <h2 className="text-3xl font-bold">Meet us</h2>
-        <div className="mt-6 flex aspect-video items-center justify-center rounded-lg border-2 border-dashed border-border bg-card">
-          <div className="text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary text-2xl text-primary-foreground">▶</div>
-            <p className="mt-4 font-mono text-sm text-muted-foreground">intro video from Srivaths & Anusha — coming soon</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-10">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-3xl font-bold">From the blog</h2>
-          <Link to="/blog" className="font-mono text-sm text-primary hover:underline">all notes →</Link>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {posts.map((p) => (
-            <a key={p.href} href={p.href} target="_blank" rel="noreferrer" className={`${card} group block`}>
-              <p className="font-mono text-xs uppercase tracking-wider text-accent">{p.tag}</p>
-              <h3 className="mt-2 text-xl font-semibold group-hover:underline">{p.title} ↗</h3>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-10">
-        <h2 className="text-3xl font-bold">What students say</h2>
+      <section className="mx-auto max-w-6xl px-6 py-14">
+        <h2 className="text-4xl font-bold">What students say</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {reviews.map((r) => (
             <figure key={r.name} className="rounded-lg border-2 border-border bg-card p-6 md:col-span-2">
               <blockquote className="font-display text-lg italic leading-relaxed">"{r.quote}"</blockquote>
-              <figcaption className="mt-4 font-mono text-xs text-muted-foreground">
-                — {r.name}, {r.when}
-              </figcaption>
+              <figcaption className="mt-4 font-mono text-xs text-muted-foreground">— {r.name}, {r.when}</figcaption>
             </figure>
           ))}
-          {Array.from({ length: Math.max(0, 3 - reviews.length) }).map((_, i) => (
+          {Array.from({ length: Math.max(0, 2 - reviews.length) }).map((_, i) => (
             <div key={i} className="rounded-lg border-2 border-dashed border-border bg-card p-6">
               <p className="font-display text-lg italic text-muted-foreground">"A review from our first cohort will appear here."</p>
               <p className="mt-4 font-mono text-xs text-muted-foreground">— student, after the camp</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 py-14">
+        <h2 className="text-4xl font-bold">Questions</h2>
+        <div className="mt-6 divide-y divide-border border-y border-border">
+          {faq.map((f) => (
+            <details key={f.q} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-medium">
+                {f.q}<span className="font-mono text-primary transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-2 text-muted-foreground">{f.a}</p>
+            </details>
           ))}
         </div>
       </section>
