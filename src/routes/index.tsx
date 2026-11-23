@@ -32,7 +32,7 @@ function Index() {
         <h1 className="mt-4 max-w-4xl text-6xl font-bold leading-[1.02] md:text-7xl">
           The Silver Cow.
           <span className="mt-3 block font-display text-2xl font-semibold leading-snug text-primary md:text-4xl">
-            USACO Silver winter camp — Bronze to Silver in 7 days
+            USACO Silver winter camp{" "}<br />Bronze to Silver in 7 days
           </span>
         </h1>
         <p className="mt-6 max-w-2xl text-xl text-muted-foreground">
