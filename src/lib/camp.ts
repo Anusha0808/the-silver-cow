@@ -47,7 +47,13 @@ export const mentors = [
   },
   {
     name: "Anusha Gupta", href: "https://anusha0808.github.io", role: "intuition & invariants",
-    tag: "EGOI 2023 Bronze · Theoretical CS · ENS Paris-Saclay",
-    bio: "EGOI 2023 bronze medalist. MPRI master's student at ENS Paris-Saclay, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
+    tag: "EGOI 2023 Bronze · INOI 2023 Bronze · ENS Paris-Saclay",
+    bio: "EGOI 2023 and INOI 2023 bronze medalist. MPRI master's student at ENS Paris-Saclay, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
   },
+];
+
+export const posts = [
+  { title: "What to think after reading the problem statement", href: "https://anusha0808.github.io/blog/what-to-think-after-reading-the-problem-statement", tag: "problem solving" },
+  { title: "Informatics Olympiad", href: "https://anusha0808.github.io/blog/Informatics-Olympiad", tag: "olympiad" },
+  { title: "European Girls' Olympiad in Informatics (EGOI)", href: "https://anusha0808.github.io/blog/European-Girls-Olympiad-In-Informatics-(EGOI)", tag: "egoi" },
 ];

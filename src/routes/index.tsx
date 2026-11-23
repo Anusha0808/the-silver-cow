@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/SiteShell";
 import { TopicGraph } from "@/components/TopicGraph";
-import { CAMP, mentors } from "@/lib/camp";
+import { CAMP, mentors, posts } from "@/lib/camp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const badges = ["EGOI 2023 Bronze", "INOI 2023 Silver", "2× IOITC", "CF Candidate Master", "ENS Paris-Saclay", "CMI", "IIT Gandhinagar"];
+const badges = ["EGOI 2023 Bronze", "INOI 2023 Silver", "INOI 2023 Bronze", "2× IOITC", "CF Candidate Master", "ENS Paris-Saclay", "CMI", "IIT Gandhinagar"];
 
 function Index() {
   const card = "rounded-lg border border-border bg-card p-6";
@@ -68,6 +68,43 @@ function Index() {
               <p className="font-mono text-xs uppercase tracking-wider text-accent">{m.role}</p>
               <h3 className="mt-2 text-3xl font-semibold">{m.name}</h3>
               <p className="mt-2 font-mono text-xs text-muted-foreground">{m.tag}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-10">
+        <h2 className="text-3xl font-bold">Meet us</h2>
+        <div className="mt-6 flex aspect-video items-center justify-center rounded-lg border-2 border-dashed border-border bg-card">
+          <div className="text-center">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary text-2xl text-primary-foreground">▶</div>
+            <p className="mt-4 font-mono text-sm text-muted-foreground">intro video from Srivaths & Anusha — coming soon</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-10">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-3xl font-bold">From the blog</h2>
+          <Link to="/blog" className="font-mono text-sm text-primary hover:underline">all notes →</Link>
+        </div>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {posts.map((p) => (
+            <a key={p.href} href={p.href} target="_blank" rel="noreferrer" className={`${card} group block`}>
+              <p className="font-mono text-xs uppercase tracking-wider text-accent">{p.tag}</p>
+              <h3 className="mt-2 text-xl font-semibold group-hover:underline">{p.title} ↗</h3>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-10">
+        <h2 className="text-3xl font-bold">What students say</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="rounded-lg border-2 border-dashed border-border bg-card p-6">
+              <p className="font-display text-lg italic text-muted-foreground">"Reviews from our first cohort will appear here."</p>
+              <p className="mt-4 font-mono text-xs text-muted-foreground">— student, after the camp</p>
             </div>
           ))}
         </div>
