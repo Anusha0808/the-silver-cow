@@ -63,6 +63,13 @@ function Index() {
               <div key={m.name} className="border-l-4 border-primary pl-4">
                 <p className="font-mono text-xs uppercase tracking-wider text-accent">{m.role}</p>
                 <h3 className="mt-1 text-2xl font-semibold">{m.name}</h3>
+                {m.tagline ? (
+                  <p className="mt-2 font-display text-lg italic leading-snug text-foreground">{m.tagline}</p>
+                ) : (
+                  <p className="mt-2 rounded border border-dashed border-border px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                    one-liner goes here
+                  </p>
+                )}
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {m.tag.split(" · ").map((t) => <span key={t} className="rounded-full bg-secondary px-2.5 py-0.5 font-mono text-[11px]">{t}</span>)}
                 </div>
