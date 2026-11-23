@@ -3,6 +3,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { mentors } from "@/lib/camp";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Who are we? — The Silver Cow" },

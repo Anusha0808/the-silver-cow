@@ -4,6 +4,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { CAMP } from "@/lib/camp";
 
 export const Route = createFileRoute("/register")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Register — The Silver Cow" },

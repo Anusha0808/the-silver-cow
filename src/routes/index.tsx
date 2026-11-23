@@ -5,6 +5,7 @@ import { Cow } from "@/components/Cow";
 import { CAMP, dayFlow, faq, mentors, reviews } from "@/lib/camp";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "The Silver Cow — 1-Week Online USACO Silver Camp" },

@@ -5,6 +5,7 @@ import { TopicGraph } from "@/components/TopicGraph";
 import { CAMP, schedule } from "@/lib/camp";
 
 export const Route = createFileRoute("/syllabus")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Syllabus — The Silver Cow" },

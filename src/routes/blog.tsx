@@ -3,6 +3,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { posts } from "@/lib/camp";
 
 export const Route = createFileRoute("/blog")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Blog & Problem Notes — The Silver Cow" },
