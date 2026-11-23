@@ -24,7 +24,7 @@ function Index() {
   return (
     <SiteShell>
       <section className="relative mx-auto max-w-6xl px-6 pb-16 pt-12">
-        <Cow className="absolute right-6 top-6 hidden h-40 w-52 text-primary/70 md:block" />
+        <Cow className="absolute right-6 top-6 hidden h-40 w-52 text-blush md:block" />
         <p className="font-mono text-xs uppercase tracking-wider text-primary">usaco silver winter camp · online</p>
         <h1 className="mt-4 max-w-3xl text-6xl font-bold leading-[1.02] md:text-7xl">
           The Silver Cow.
@@ -137,7 +137,7 @@ function Index() {
       <section className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid items-center gap-8 rounded-lg bg-ink p-10 text-ink-foreground md:grid-cols-2 md:p-16">
           <div>
-            <p className="font-mono text-sm text-accent">// small cohort, limited seats</p>
+            <p className="font-mono text-sm text-blush">// small cohort, limited seats</p>
             <h2 className="mt-3 text-4xl font-bold md:text-5xl">Spend the break getting promoted.</h2>
           </div>
           <div className="text-center md:text-right">

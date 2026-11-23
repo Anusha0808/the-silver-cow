@@ -15,7 +15,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <main className="min-h-screen paper-grid">
       <div className="sticky top-0 z-20 bg-ink py-2 text-center font-mono text-xs text-ink-foreground">
         {CAMP.startLabel} · {CAMP.days} days · ${CAMP.price} ·{" "}
-        <Link to="/register" className="text-accent underline underline-offset-4">register</Link>
+        <Link to="/register" className="text-blush underline underline-offset-4">register</Link>
       </div>
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 font-mono text-sm">
         <Link to="/" className="flex items-center gap-2 font-semibold"><Cow className="h-7 w-9 text-primary" />the_silver_cow</Link>

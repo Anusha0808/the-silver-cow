@@ -27,7 +27,7 @@ function Register() {
     <SiteShell>
       <section className="mx-auto grid max-w-5xl gap-6 px-6 py-10 md:grid-cols-2">
         <div className="rounded-lg bg-ink p-8 text-ink-foreground">
-          <p className="font-mono text-xs uppercase tracking-wider text-accent">enrollment</p>
+          <p className="font-mono text-xs uppercase tracking-wider text-blush">enrollment</p>
           <p className="mt-3 font-display text-6xl font-bold">${CAMP.price}</p>
           <ul className="mt-6 space-y-2 text-sm">
             <li>▸ {CAMP.days} days, from {CAMP.startLabel}</li>

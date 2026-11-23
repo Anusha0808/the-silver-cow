@@ -7,5 +7,5 @@
 - [ ] More student reviews — Nik Gouthama's is in; two boxes still empty.
 
 ## Done
-- [x] Keep the cream notebook theme (decided, not changing).
+- [x] Site recoloured: silver-grey base with a pink ("grey cat + pink nose") accent.
 - [x] Hero one-liner about building problem-solving and thinking skills.
