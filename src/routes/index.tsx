@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/SiteShell";
 import { TopicGraph } from "@/components/TopicGraph";
-import { CAMP, mentors, posts } from "@/lib/camp";
+import { CAMP, mentors, posts, reviews } from "@/lib/camp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -101,9 +101,17 @@ function Index() {
       <section className="mx-auto max-w-6xl px-6 py-10">
         <h2 className="text-3xl font-bold">What students say</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {[1, 2, 3].map((i) => (
+          {reviews.map((r) => (
+            <figure key={r.name} className="rounded-lg border-2 border-border bg-card p-6 md:col-span-2">
+              <blockquote className="font-display text-lg italic leading-relaxed">"{r.quote}"</blockquote>
+              <figcaption className="mt-4 font-mono text-xs text-muted-foreground">
+                — {r.name}, {r.when}
+              </figcaption>
+            </figure>
+          ))}
+          {Array.from({ length: Math.max(0, 3 - reviews.length) }).map((_, i) => (
             <div key={i} className="rounded-lg border-2 border-dashed border-border bg-card p-6">
-              <p className="font-display text-lg italic text-muted-foreground">"Reviews from our first cohort will appear here."</p>
+              <p className="font-display text-lg italic text-muted-foreground">"A review from our first cohort will appear here."</p>
               <p className="mt-4 font-mono text-xs text-muted-foreground">— student, after the camp</p>
             </div>
           ))}
