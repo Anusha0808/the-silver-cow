@@ -76,7 +76,7 @@ export const dayFlow = [
 ];
 
 export const faq = [
-  { q: "Who is this for?", a: "Students who have passed (or are close to passing) USACO Bronze and want to reach Silver." },
+  { q: "Who is this for?", a: "Students making the move from USACO Bronze to Silver — you've passed Bronze, or are close, and want to reach Silver." },
   { q: "What time zone are classes in?", a: "We'll pick times that work for the cohort — tell us your time zone when you register." },
   { q: "Are sessions recorded?", a: "Yes, lectures are recorded so you can rewatch anything you miss." },
   { q: "Is there 1:1 code review?", a: "No. The camp focuses on live teaching and team problem solving rather than individual code review." },

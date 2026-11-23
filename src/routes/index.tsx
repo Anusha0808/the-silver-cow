@@ -8,13 +8,15 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "The Silver Cow — 1-Week Online USACO Silver Camp" },
-      { name: "description", content: "A 7-day online USACO Silver camp from Dec 26 with olympiad medalists: 28 hours of teaching plus team problem solving. $200." },
-      { property: "og:title", content: "The Silver Cow — 1-Week Online USACO Silver Camp" },
-      { property: "og:description", content: "A 7-day online USACO Silver camp from Dec 26 with olympiad medalists: 28 hours of teaching plus team problem solving. $200." },
+      { title: "The Silver Cow — USACO Silver Winter Camp, Bronze to Silver" },
+      { name: "description", content: "A 7-day USACO Silver winter camp online from Dec 26. Bronze to Silver with two olympiad medalists: 28h live teaching plus team problem solving. $200." },
+      { property: "og:title", content: "The Silver Cow — USACO Silver Winter Camp" },
+      { property: "og:description", content: "Bronze to Silver in 7 days: 28 hours of live teaching plus team problem solving with two olympiad medalists. Online, Dec 26 – Jan 1, $200." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://the-silver-cow.lovable.app/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://the-silver-cow.lovable.app/" }],
   }),
   component: Index,
 });
@@ -27,11 +29,14 @@ function Index() {
       <section className="relative mx-auto max-w-6xl px-6 pb-16 pt-12">
         <Cow className="absolute right-6 top-6 hidden h-40 w-52 text-blush md:block" />
         <p className="font-mono text-xs uppercase tracking-wider text-primary">usaco silver winter camp · online</p>
-        <h1 className="mt-4 max-w-3xl text-6xl font-bold leading-[1.02] md:text-7xl">
+        <h1 className="mt-4 max-w-4xl text-6xl font-bold leading-[1.02] md:text-7xl">
           The Silver Cow.
+          <span className="mt-3 block font-display text-2xl font-semibold leading-snug text-primary md:text-4xl">
+            USACO Silver winter camp — Bronze to Silver in 7 days
+          </span>
         </h1>
         <p className="mt-6 max-w-2xl text-xl text-muted-foreground">
-          A 7-day USACO Silver camp by two olympiad medalists — live teaching, then problem solving in teams.
+          A 7-day online USACO Silver winter camp for students making the jump from Bronze to Silver. Two olympiad medalists teach live, then you solve problems in teams.
         </p>
         <div className="mt-8 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-4">
           {facts.map(([n, l]) => (
@@ -139,7 +144,7 @@ function Index() {
         <div className="grid items-center gap-8 rounded-lg bg-ink p-10 text-ink-foreground md:grid-cols-2 md:p-16">
           <div>
             <p className="font-mono text-sm text-blush">// small cohort, limited seats</p>
-            <h2 className="mt-3 text-4xl font-bold md:text-5xl">Spend the break getting promoted.</h2>
+            <h2 className="mt-3 text-4xl font-bold md:text-5xl">Bronze to Silver over the break.</h2>
           </div>
           <div className="text-center md:text-right">
             <p className="font-display text-6xl font-bold">${CAMP.price}</p>
