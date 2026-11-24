@@ -13,30 +13,31 @@ export const MAIL = `mailto:${CAMP.emails.join(",")}?subject=The%20Silver%20Cow%
 export type Topic = { id: string; label: string; day: number; x: number; y: number; note: string };
 
 export const topics: Topic[] = [
-  { id: "ps", label: "Prefix Sums", day: 1, x: 70, y: 60, note: "Turn range queries into O(1) subtractions. Difference arrays do the reverse for range updates." },
-  { id: "sort", label: "Sorting", day: 1, x: 70, y: 200, note: "Custom comparators and sorting by events — half of Silver starts with 'sort it first'." },
-  { id: "bs", label: "Binary Search", day: 2, x: 230, y: 60, note: "Binary search on the answer: if feasibility is monotone, guess and check in log time." },
-  { id: "tp", label: "Two Pointers", day: 2, x: 230, y: 200, note: "Sliding windows that stay valid after every inner loop. Prove the invariant once." },
-  { id: "greedy", label: "Sets & Greedy", day: 3, x: 390, y: 130, note: "Ordered sets, maps and exchange arguments for picking the locally best choice." },
-  { id: "graph", label: "DFS / BFS", day: 4, x: 390, y: 270, note: "Connected components, reachability and shortest paths in unweighted graphs." },
-  { id: "flood", label: "Flood Fill", day: 5, x: 550, y: 200, note: "Grids are graphs. Count regions, perimeters and enclosed areas." },
-  { id: "tree", label: "Trees & Func. Graphs", day: 5, x: 550, y: 330, note: "Subtree DP-lite, cycles in functional graphs, and walking pointers." },
-  { id: "silver", label: "USACO Silver", day: 7, x: 690, y: 200, note: "Day 6–7: team problem solving on real Silver sets, then a full mock contest and review." },
+  { id: "ps", label: "Prefix Sums", day: 1, x: 70, y: 130, note: "Day 1. Turn range queries into O(1) subtractions. Difference arrays do the reverse for range updates." },
+  { id: "sort", label: "Sorting", day: 2, x: 210, y: 60, note: "Day 2. Custom comparators and sorting by events — half of Silver starts with 'sort it first'." },
+  { id: "bs", label: "Binary Search", day: 3, x: 210, y: 200, note: "Day 3. Binary search on the answer: if feasibility is monotone, guess and check in log time." },
+  { id: "tp", label: "Two Pointers", day: 4, x: 370, y: 60, note: "Day 4. Sliding windows that stay valid after every inner loop. Prove the invariant once." },
+  { id: "greedy", label: "Sets & Greedy", day: 4, x: 370, y: 200, note: "Day 4. Ordered sets, maps and exchange arguments for picking the locally best choice." },
+  { id: "graph", label: "DFS / BFS", day: 5, x: 370, y: 320, note: "Day 5. Connected components, reachability and shortest paths in unweighted graphs." },
+  { id: "flood", label: "Flood Fill", day: 6, x: 530, y: 260, note: "Day 6. Grids are graphs. Count regions, perimeters and enclosed areas." },
+  { id: "tree", label: "Trees & Func. Graphs", day: 6, x: 530, y: 340, note: "Day 6. Trees, cycles in functional graphs, and walking pointers." },
+  { id: "bit", label: "Bitwise", day: 7, x: 530, y: 120, note: "Day 7. Bit tricks, XOR properties and bitmask enumeration over subsets." },
+  { id: "silver", label: "USACO Silver", day: 7, x: 690, y: 200, note: "The goal: put it all together on real Silver-level problems." },
 ];
 
 export const edges: [string, string][] = [
-  ["ps", "bs"], ["sort", "tp"], ["sort", "greedy"], ["bs", "greedy"], ["tp", "greedy"],
-  ["greedy", "silver"], ["graph", "flood"], ["graph", "tree"], ["flood", "silver"], ["tree", "silver"], ["bs", "silver"],
+  ["ps", "sort"], ["ps", "bs"], ["sort", "tp"], ["sort", "greedy"], ["bs", "greedy"], ["tp", "greedy"],
+  ["greedy", "silver"], ["graph", "flood"], ["graph", "tree"], ["flood", "silver"], ["tree", "silver"], ["bs", "silver"], ["bit", "silver"], ["ps", "bit"],
 ];
 
 export const schedule = [
-  { day: 1, title: "Prefix sums & sorting", items: ["Prefix sums, difference arrays", "Custom comparators, sweep ideas"] },
-  { day: 2, title: "Binary search & two pointers", items: ["Binary search on the answer", "Sliding window invariants"] },
-  { day: 3, title: "Sets, maps & greedy", items: ["Ordered sets and maps", "Exchange arguments"] },
-  { day: 4, title: "Graphs I", items: ["DFS, BFS, components", "Adjacency lists, implicit graphs"] },
-  { day: 5, title: "Graphs II", items: ["Flood fill on grids", "Trees and functional graphs"] },
-  { day: 6, title: "Complete search & contest craft", items: ["Bitmask enumeration", "Debugging and time management"] },
-  { day: 7, title: "Team problem solving + mock", items: ["Solve Silver sets in teams", "Full mock contest and review"] },
+  { day: 1, title: "Prefix sums", items: ["Prefix sums, difference arrays", "2D prefix sums"] },
+  { day: 2, title: "Sorting", items: ["Custom comparators", "Sweep and event sorting"] },
+  { day: 3, title: "Searching", items: ["Binary search on the answer", "Monotone feasibility checks"] },
+  { day: 4, title: "Two pointers, sets & greedy", items: ["Sliding window invariants", "Ordered sets, maps, exchange arguments"] },
+  { day: 5, title: "Graphs I", items: ["DFS, BFS, components", "Adjacency lists, implicit graphs"] },
+  { day: 6, title: "Graphs II", items: ["Flood fill on grids", "Trees and functional graphs"] },
+  { day: 7, title: "Bitwise", items: ["Bit tricks and XOR", "Bitmask enumeration"] },
 ];
 
 export const mentors = [
