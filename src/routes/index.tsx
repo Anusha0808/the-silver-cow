@@ -99,8 +99,13 @@ function Index() {
 
       <section className="mx-auto max-w-6xl px-6 py-14">
         <h2 className="text-4xl font-bold">How a day works</h2>
-        <p className="mt-2 text-muted-foreground">Four hours a day, three blocks.</p>
-        <ol className="mt-8 grid gap-8 md:grid-cols-3">
+        <p className="mt-2 text-muted-foreground">Four hours a day, Dec 26 – Jan 1.</p>
+        <div className="mt-4 flex flex-wrap gap-2 font-mono text-xs">
+          {["8 AM–12 PM PST", "10 AM–2 PM CST", "11 AM–3 PM EST", "9:30 PM–1:30 AM IST", "5–9 PM CET"].map((t) => (
+            <span key={t} className="rounded border-2 border-border bg-card px-2 py-1">{t}</span>
+          ))}
+        </div>
+        <ol className="mt-8 grid gap-8 md:grid-cols-5">
           {dayFlow.map((d, i) => (
             <li key={d.title} className="relative border-t-2 border-primary pt-5">
               <span className="font-mono text-xs text-accent">0{i + 1} · {d.time}</span>

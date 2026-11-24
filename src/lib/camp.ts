@@ -70,14 +70,16 @@ export const reviews = [
 ];
 
 export const dayFlow = [
-  { time: "Block 1", title: "Live lecture", text: "One core Silver idea, built up from a problem — why it works, not just the code." },
-  { time: "Block 2", title: "Team problem solving", text: "Small teams tackle real USACO problems together while we drop in with hints." },
-  { time: "Block 3", title: "Wrap-up", text: "Teams present approaches, we compare solutions and set the next day's practice." },
+  { time: "0:00–1:15", title: "Live lecture", text: "One core Silver idea, built up from a problem — intuition, constraints and invariants, not just the code." },
+  { time: "1:15–1:30", title: "Break", text: "Fifteen minutes to stretch and reset." },
+  { time: "1:30–3:00", title: "Team problem solving", text: "Small teams tackle two real USACO problems while we rotate through rooms with hints." },
+  { time: "3:00–3:45", title: "Group debrief", text: "Teams present approaches, edge cases and complexity trade-offs." },
+  { time: "3:45–4:00", title: "Wrap-up", text: "We set the next day's solo practice challenge." },
 ];
 
 export const faq = [
   { q: "Who is this for?", a: "Students making the move from USACO Bronze to Silver — you've passed Bronze, or are close, and want to reach Silver." },
-  { q: "What time zone are classes in?", a: "We'll pick times that work for the cohort — tell us your time zone when you register." },
+  { q: "What time are classes?", a: "Daily, 4 hours: 8 AM–12 PM PST · 10 AM–2 PM CST · 11 AM–3 PM EST · 9:30 PM–1:30 AM IST · 5–9 PM CET." },
   { q: "Are sessions recorded?", a: "Yes, lectures are recorded so you can rewatch anything you miss." },
   { q: "Is there 1:1 code review?", a: "No. The camp focuses on live teaching and team problem solving rather than individual code review." },
   { q: "Can I get a refund?", a: "Email us before the camp starts and we'll sort it out." },
