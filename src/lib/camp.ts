@@ -72,7 +72,7 @@ export const reviews = [
 export const dayFlow = [
   { time: "0:00–1:15", title: "Live lecture", text: "One core Silver idea, built up from a problem — intuition, constraints and invariants, not just the code." },
   { time: "1:15–1:30", title: "Break", text: "Fifteen minutes to stretch and reset." },
-  { time: "1:30–3:00", title: "Team problem solving", text: "Small teams tackle two real USACO problems while we rotate through rooms with hints." },
+  { time: "1:30–3:00", title: "Team problem solving", text: "Small teams tackle two real olympiad problems while we rotate through rooms with hints." },
   { time: "3:00–3:45", title: "Group debrief", text: "Teams present approaches, edge cases and complexity trade-offs." },
   { time: "3:45–4:00", title: "Wrap-up", text: "We set the next day's solo practice challenge." },
 ];
