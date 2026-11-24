@@ -42,13 +42,13 @@ export const schedule = [
 
 export const mentors = [
   {
-    name: "Srivaths P", href: "https://www.sriv.in", role: "contest craft & execution",
+    name: "Srivaths P", href: "https://www.sriv.in", role: "intuition & pattern recognition",
     tag: "INOI Silver · 2× IOITC · CF Candidate Master",
     tagline: "I focus on the intuition and the pattern recognition for each problem.",
     bio: "INOI 2023 silver medalist (top 15 in India), twice selected for the IOI Training Camp. Former DSA instructor at TLE Eliminators — designed the curriculum and taught 2,000+ students. B.Tech AI, IIT Gandhinagar.",
   },
   {
-    name: "Anusha Gupta", href: "https://anusha0808.github.io", role: "intuition & invariants",
+    name: "Anusha Gupta", href: "https://anusha0808.github.io", role: "approach & thinking process",
     tag: "EGOI 2023 Bronze · INOI 2023 Bronze · Research in Logic",
     tagline: "I focus on how to approach a problem and the thinking process behind it.",
     bio: "EGOI 2023 and INOI 2023 bronze medalist. MPRI master's student, research in logic, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
