@@ -43,7 +43,7 @@ export const mentors = [
   {
     name: "Srivaths P", href: "https://www.sriv.in", role: "contest craft & execution",
     tag: "INOI Silver · 2× IOITC · CF Candidate Master",
-    tagline: "",
+    tagline: "I focus on the intuition and the pattern recognition for each problem.",
     bio: "INOI 2023 silver medalist (top 15 in India), twice selected for the IOI Training Camp. Former DSA instructor at TLE Eliminators — designed the curriculum and taught 2,000+ students. B.Tech AI, IIT Gandhinagar.",
   },
   {
