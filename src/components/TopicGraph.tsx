@@ -24,29 +24,32 @@ export function TopicGraph() {
         const p = P[a.id]!;
         if (drag.current === a.id) return;
         // gentle drift around a wandering home point
-        const hx = a.x + Math.sin(t * 0.5 + i * 1.7) * 14;
-        const hy = a.y + Math.cos(t * 0.4 + i * 2.3) * 12;
-        p.vx += (hx - p.x) * 0.004;
-        p.vy += (hy - p.y) * 0.004;
+        const hx = a.x + Math.sin(t * 0.3 + i * 1.7) * 7;
+        const hy = a.y + Math.cos(t * 0.25 + i * 2.3) * 6;
+        p.vx += (hx - p.x) * 0.0015;
+        p.vy += (hy - p.y) * 0.0015;
         topics.forEach((b) => {
           if (a === b) return;
           const q = P[b.id]!;
           const dx = p.x - q.x, dy = p.y - q.y;
           const d2 = dx * dx + dy * dy + 0.01;
-          if (d2 < 140 * 140) { const f = 60 / d2; p.vx += dx * f; p.vy += dy * f; }
+          if (d2 < 140 * 140) { const f = 25 / d2; p.vx += dx * f; p.vy += dy * f; }
         });
       });
       edges.forEach(([a, b]) => {
         const p = P[a]!, q = P[b]!;
         const dx = q.x - p.x, dy = q.y - p.y;
         const d = Math.hypot(dx, dy) || 1;
-        const f = (d - 150) * 0.0008;
-        if (drag.current !== a) { p.vx += (dx / d) * f * d * 0.01; p.vy += (dy / d) * f * d * 0.01; }
-        if (drag.current !== b) { q.vx -= (dx / d) * f * d * 0.01; q.vy -= (dy / d) * f * d * 0.01; }
+        const f = (d - 150) * 0.0004;
+        if (drag.current !== a) { p.vx += (dx / d) * f * d * 0.005; p.vy += (dy / d) * f * d * 0.005; }
+        if (drag.current !== b) { q.vx -= (dx / d) * f * d * 0.005; q.vy -= (dy / d) * f * d * 0.005; }
       });
       Object.entries(P).forEach(([id, p]) => {
         if (drag.current === id) return;
-        p.vx *= 0.88; p.vy *= 0.88;
+        p.vx *= 0.94; p.vy *= 0.94;
+        // cap speed so forces can't stack into a visible jump
+        const sp = Math.hypot(p.vx, p.vy);
+        if (sp > 0.5) { p.vx = (p.vx / sp) * 0.5; p.vy = (p.vy / sp) * 0.5; }
         p.x = Math.min(730, Math.max(30, p.x + p.vx));
         p.y = Math.min(325, Math.max(35, p.y + p.vy));
       });
