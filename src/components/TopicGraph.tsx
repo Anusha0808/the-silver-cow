@@ -13,9 +13,13 @@ export function TopicGraph() {
   const cur = topics.find((t) => t.id === sel)!;
   const linked = new Set(edges.filter((e) => e.includes(sel)).flat());
 
+  const restart = useRef(() => {});
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
+    let running = true;
+    let restFrames = 0;
     const start = performance.now();
     const step = (now: number) => {
       const t = (now - start) / 1000;
@@ -23,9 +27,11 @@ export function TopicGraph() {
       topics.forEach((a, i) => {
         const p = P[a.id]!;
         if (drag.current === a.id) return;
-        // gentle drift around a wandering home point
-        const hx = a.x + Math.sin(t * 0.3 + i * 1.7) * 7;
-        const hy = a.y + Math.cos(t * 0.25 + i * 2.3) * 6;
+        // gentle drift around a wandering home point; the wander fades out
+        // over ~12s so the graph settles into complete stillness
+        const calm = Math.max(0, 1 - t / 12);
+        const hx = a.x + Math.sin(t * 0.3 + i * 1.7) * 7 * calm;
+        const hy = a.y + Math.cos(t * 0.25 + i * 2.3) * 6 * calm;
         p.vx += (hx - p.x) * 0.0015;
         p.vy += (hy - p.y) * 0.0015;
         topics.forEach((b) => {
@@ -44,16 +50,28 @@ export function TopicGraph() {
         if (drag.current !== a) { p.vx += (dx / d) * f * d * 0.005; p.vy += (dy / d) * f * d * 0.005; }
         if (drag.current !== b) { q.vx -= (dx / d) * f * d * 0.005; q.vy -= (dy / d) * f * d * 0.005; }
       });
+      let anyMoving = false;
       Object.entries(P).forEach(([id, p]) => {
-        if (drag.current === id) return;
+        if (drag.current === id) { anyMoving = true; return; }
         p.vx *= 0.94; p.vy *= 0.94;
         // cap speed so forces can't stack into a visible jump
         const sp = Math.hypot(p.vx, p.vy);
         if (sp > 0.5) { p.vx = (p.vx / sp) * 0.5; p.vy = (p.vy / sp) * 0.5; }
+        // dead zone: below this speed the node is fully at rest, no micro-movement
+        if (sp < 0.25) { p.vx = 0; p.vy = 0; } else anyMoving = true;
         p.x = Math.min(730, Math.max(30, p.x + p.vx));
         p.y = Math.min(325, Math.max(35, p.y + p.vy));
       });
       tick((n) => n + 1);
+      // once every node has been at rest for ~2s, stop the loop entirely
+      restFrames = anyMoving ? 0 : restFrames + 1;
+      if (restFrames > 120) { running = false; return; }
+      raf = requestAnimationFrame(step);
+    };
+    restart.current = () => {
+      if (running) return;
+      running = true;
+      restFrames = 0;
       raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
