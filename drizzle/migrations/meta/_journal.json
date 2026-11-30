@@ -8,6 +8,13 @@
       "when": 1795544751692,
       "tag": "0000_create_registrations",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796021428164,
+      "tag": "0001_expand_registration_details",
+      "breakpoints": true
     }
   ]
 }

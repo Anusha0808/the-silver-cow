@@ -16,28 +16,49 @@ export type Database = {
     Tables: {
       registrations: {
         Row: {
+          country: string | null
           created_at: string
+          discovery_source: string | null
           division: string
           email: string
           grade: string | null
           id: string
           name: string
+          parent_email: string | null
+          parent_name: string | null
+          referral: string | null
+          timezone: string | null
+          whatsapp: string | null
         }
         Insert: {
+          country?: string | null
           created_at?: string
+          discovery_source?: string | null
           division: string
           email: string
           grade?: string | null
           id?: string
           name: string
+          parent_email?: string | null
+          parent_name?: string | null
+          referral?: string | null
+          timezone?: string | null
+          whatsapp?: string | null
         }
         Update: {
+          country?: string | null
           created_at?: string
+          discovery_source?: string | null
           division?: string
           email?: string
           grade?: string | null
           id?: string
           name?: string
+          parent_email?: string | null
+          parent_name?: string | null
+          referral?: string | null
+          timezone?: string | null
+          whatsapp?: string | null
         }
         Relationships: []
       }
