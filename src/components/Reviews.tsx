@@ -43,7 +43,7 @@ function ReviewCard({ review }: { review: Review }) {
 export function Reviews() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
-      <h2 className="text-4xl font-bold">What students say</h2>
+      <h2 className="text-4xl font-bold">Hear from our students</h2>
       <div className="mt-6 grid items-stretch gap-6 md:grid-cols-3">
         {reviews.map((review) => (
           <ReviewCard key={review.quote} review={review} />
