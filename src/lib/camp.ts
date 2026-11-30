@@ -34,30 +34,30 @@ export function priceOn(date: Date = new Date()): number {
 export type Topic = { id: string; code: string; label: string; x: number; y: number; note: string };
 
 export const topics: Topic[] = [
-  { id: "ps", code: "PS", label: "Prefix Sums", x: 70, y: 130, note: "Turn range queries into O(1) subtractions. Difference arrays do the reverse for range updates." },
-  { id: "sort", code: "SORT", label: "Sorting", x: 210, y: 60, note: "Custom comparators and sorting by events — half of Silver starts with 'sort it first'." },
-  { id: "bs", code: "BS", label: "Binary Search", x: 210, y: 200, note: "Binary search on the answer: if feasibility is monotone, guess and check in log time." },
-  { id: "tp", code: "TP", label: "Two Pointers", x: 370, y: 60, note: "Sliding windows that stay valid after every inner loop. Prove the invariant once." },
-  { id: "greedy", code: "SET", label: "Sets & Greedy", x: 370, y: 200, note: "Ordered sets, maps and exchange arguments for picking the locally best choice." },
-  { id: "graph", code: "DFS", label: "DFS / BFS", x: 370, y: 320, note: "Connected components, reachability and shortest paths in unweighted graphs." },
-  { id: "flood", code: "FF", label: "Flood Fill", x: 530, y: 260, note: "Grids are graphs. Count regions, perimeters and enclosed areas." },
-  { id: "tree", code: "TREE", label: "Trees & Func. Graphs", x: 530, y: 340, note: "Trees, cycles in functional graphs, and walking pointers." },
-  { id: "bit", code: "BIT", label: "Bitwise", x: 530, y: 120, note: "Bit tricks, XOR properties and bitmask enumeration over subsets." },
+  { id: "tc", code: "O(N)", label: "Time Complexity", x: 70, y: 70, note: "Read the constraints first: know whether O(N log N) or O(N²) will pass before you write any code." },
+  { id: "rec", code: "REC", label: "Recursion", x: 70, y: 190, note: "Solve a problem with smaller copies of itself. The basis for complete search and backtracking." },
+  { id: "nt", code: "NT", label: "Number Theory", x: 70, y: 300, note: "Primes, divisibility, GCD and modular arithmetic: the maths hiding inside many Silver problems." },
+  { id: "ps", code: "PS", label: "Prefix Sums", x: 220, y: 60, note: "Turn range queries into O(1) subtractions. Difference arrays do the reverse for range updates." },
+  { id: "sort", code: "SORT", label: "Sorting", x: 220, y: 180, note: "Custom comparators and sorting by events — half of Silver starts with 'sort it first'." },
+  { id: "bit", code: "BIT", label: "Bitwise", x: 380, y: 305, note: "Bit tricks, XOR properties and bitmask enumeration over subsets." },
+  { id: "bs", code: "BS", label: "Binary Search", x: 380, y: 70, note: "Binary search on the answer: if feasibility is monotone, guess and check in log time." },
+  { id: "tp", code: "TP", label: "Two Pointers", x: 380, y: 190, note: "Sliding windows that stay valid after every inner loop. Prove the invariant once." },
+  { id: "greedy", code: "SET", label: "Sets & Greedy", x: 540, y: 150, note: "Ordered sets, maps and exchange arguments for picking the locally best choice." },
   { id: "silver", code: "GO", label: "USACO Silver", x: 690, y: 200, note: "The goal: put it all together on real Silver-level problems." },
 ];
 
 export const edges: [string, string][] = [
-  ["ps", "sort"], ["ps", "bs"], ["sort", "tp"], ["sort", "greedy"], ["bs", "greedy"], ["tp", "greedy"],
-  ["greedy", "silver"], ["graph", "flood"], ["graph", "tree"], ["flood", "silver"], ["tree", "silver"], ["bs", "silver"], ["bit", "silver"], ["ps", "bit"],
+  ["tc", "ps"], ["tc", "sort"], ["rec", "sort"], ["nt", "bit"], ["ps", "bs"], ["sort", "bs"], ["sort", "tp"],
+  ["bs", "greedy"], ["tp", "greedy"], ["greedy", "silver"], ["bs", "silver"], ["bit", "silver"],
 ];
 
 export const topicOutline = [
+  { title: "Time complexity & recursion", items: ["Big-O and reading the constraints", "Recursion and complete search"] },
+  { title: "Number theory", items: ["Primes, divisibility and GCD", "Modular arithmetic"] },
   { title: "Prefix sums", items: ["Prefix sums, difference arrays", "2D prefix sums"] },
   { title: "Sorting", items: ["Custom comparators", "Sweep and event sorting"] },
   { title: "Searching", items: ["Binary search on the answer", "Monotone feasibility checks"] },
   { title: "Two pointers, sets & greedy", items: ["Sliding window invariants", "Ordered sets, maps, exchange arguments"] },
-  { title: "Graphs I", items: ["DFS, BFS, components", "Adjacency lists, implicit graphs"] },
-  { title: "Graphs II", items: ["Flood fill on grids", "Trees and functional graphs"] },
   { title: "Bitwise", items: ["Bit tricks and XOR", "Bitmask enumeration"] },
 ];
 
