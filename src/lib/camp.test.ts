@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAMP } from "./camp";
+import { CAMP, isEarlyBird, priceOn } from "./camp";
 
 describe("camp facts", () => {
   it("charges $225 early bird until 12 December", () => {
@@ -19,4 +19,10 @@ describe("camp facts", () => {
   it("requires basic Python or C++", () => expect(CAMP.prerequisite).toBe("basic Python or C++"));
   it("includes a mock contest", () => expect(CAMP.mockContest).toBe(true));
   it("does not retain the old teaching-hours claim", () => expect("teachingHours" in CAMP).toBe(false));
+  it("switches from $225 to $250 after 12 Dec", () => {
+    expect(priceOn(new Date("2026-11-30T12:00:00Z"))).toBe(225);
+    expect(priceOn(new Date("2026-12-12T23:00:00Z"))).toBe(225);
+    expect(isEarlyBird(new Date("2026-12-14T00:00:00Z"))).toBe(false);
+    expect(priceOn(new Date("2026-12-14T00:00:00Z"))).toBe(250);
+  });
 });

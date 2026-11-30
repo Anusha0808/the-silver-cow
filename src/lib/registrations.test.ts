@@ -11,7 +11,7 @@ const valid = {
   whatsapp: "+1 555 0100",
   country: "United States",
   timezone: "PST",
-  discoverySource: "USACO Discord",
+  discoverySource: "USACO forum or Discord",
   referral: "academy",
 };
 
@@ -24,5 +24,17 @@ describe("registration details", () => {
   });
   it("rejects an invalid student email", () => {
     expect(() => registrationSchema.parse({ ...valid, email: "not-an-email" })).toThrow();
+  });
+  it("requires parent name, parent email and country", () => {
+    for (const key of ["parentName", "parentEmail", "country"] as const) {
+      expect(registrationSchema.safeParse({ ...valid, [key]: "" }).success).toBe(false);
+    }
+  });
+  it("rejects a bad WhatsApp number or a source not on the list", () => {
+    expect(registrationSchema.safeParse({ ...valid, whatsapp: "call me" }).success).toBe(false);
+    expect(registrationSchema.safeParse({ ...valid, discoverySource: "TV" }).success).toBe(false);
+  });
+  it("allows WhatsApp and source to be left blank", () => {
+    expect(registrationSchema.safeParse({ ...valid, whatsapp: "", discoverySource: "" }).success).toBe(true);
   });
 });

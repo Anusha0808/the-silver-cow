@@ -10,6 +10,8 @@ export const CAMP = {
   price: 250,
   earlyBirdPrice: 225,
   earlyBirdDeadline: "12 Dec",
+  // Early bird runs through the end of 12 Dec 2026 anywhere on Earth (UTC-12).
+  earlyBirdEnds: new Date("2026-12-13T12:00:00Z"),
   days: 14,
   startLabel: "23 Dec",
   dates: "23 Dec – 6 Jan",
@@ -19,6 +21,15 @@ export const CAMP = {
   mockContest: true,
   emails: ["anuzrella@gmail.com", "srivathspradeep@gmail.com"],
 };
+
+export function isEarlyBird(date: Date = new Date()): boolean {
+  return date < CAMP.earlyBirdEnds;
+}
+
+/** Price in USD on the given date: early bird until 12 Dec, then the regular price. */
+export function priceOn(date: Date = new Date()): number {
+  return isEarlyBird(date) ? CAMP.earlyBirdPrice : CAMP.price;
+}
 
 export type Topic = { id: string; code: string; label: string; x: number; y: number; note: string };
 
