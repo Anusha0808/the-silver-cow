@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ChangeEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteShell } from "@/components/SiteShell";
-import { CAMP, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
-import { submitRegistration } from "@/lib/registrations.functions";
+import { CAMP, isEarlyBird, priceOn, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
+import { DISCOVERY_SOURCES, submitRegistration } from "@/lib/registrations.functions";
 
 const description = "Register for The Silver Cow's live online USACO Silver camp, 23 Dec–6 Jan. 14 days, 21 students per group, $225 early bird until 12 Dec, then $250.";
 
@@ -61,8 +61,8 @@ function Register() {
       <section className="mx-auto grid max-w-6xl items-start gap-8 px-6 py-10 md:grid-cols-[0.8fr_1.2fr] motion-safe:animate-fade-in">
         <aside className="rounded-lg bg-primary p-8 text-primary-foreground md:sticky md:top-20">
           <p className="font-mono text-xs uppercase tracking-wider">enrollment · live online</p>
-          <p className="mt-4 text-6xl font-bold">${CAMP.earlyBirdPrice} <span className="text-2xl line-through opacity-70">${CAMP.price}</span></p>
-          <p className="mt-2 font-mono text-xs">early bird until {CAMP.earlyBirdDeadline} · ${CAMP.price} afterwards</p>
+          <p className="mt-4 text-6xl font-bold">${priceOn()} {isEarlyBird() && <span className="text-2xl line-through opacity-70">${CAMP.price}</span>}</p>
+          {isEarlyBird() && <p className="mt-2 font-mono text-xs">early bird until {CAMP.earlyBirdDeadline} · ${CAMP.price} afterwards</p>}
           <ul className="mt-7 space-y-3 text-sm">
             <li>▸ {CAMP.dates} · {CAMP.days} days</li>
             <li>▸ {CAMP.groupSize} students per group, teams of {CAMP.teamSize}</li>
@@ -100,12 +100,17 @@ function Register() {
                 {(["Not yet competed", "Bronze", "Silver"] as Division[]).map((division) => <option key={division}>{division}</option>)}
               </select>
             </label>
-            <label className={label}>Parent or guardian name<input autoComplete="name" className={input} value={f.parentName} onChange={set("parentName")} /></label>
-            <label className={label}>Parent email<input type="email" className={input} value={f.parentEmail} onChange={set("parentEmail")} /></label>
-            <label className={label}>WhatsApp number<input type="tel" autoComplete="tel" className={input} value={f.whatsapp} onChange={set("whatsapp")} /></label>
-            <label className={label}>Country<input autoComplete="country-name" className={input} value={f.country} onChange={set("country")} /></label>
+            <label className={label}>Parent or guardian name<input required autoComplete="name" className={input} value={f.parentName} onChange={set("parentName")} /></label>
+            <label className={label}>Parent email<input required type="email" className={input} value={f.parentEmail} onChange={set("parentEmail")} /></label>
+            <label className={label}>WhatsApp number<input type="tel" placeholder="with country code, e.g. +1 555 010 0100" autoComplete="tel" className={input} value={f.whatsapp} onChange={set("whatsapp")} /></label>
+            <label className={label}>Country<input required autoComplete="country-name" className={input} value={f.country} onChange={set("country")} /></label>
             <label className={label}>Time zone<input placeholder="e.g. PST or IST" className={input} value={f.timezone} onChange={set("timezone")} /></label>
-            <label className={label}>How did you hear about us?<input className={input} value={f.discoverySource} onChange={set("discoverySource")} /></label>
+            <label className={label}>How did you hear about us?
+              <select className={input} value={f.discoverySource} onChange={(event) => setF((current) => ({ ...current, discoverySource: event.target.value }))}>
+                <option value="">Choose one (optional)</option>
+                {DISCOVERY_SOURCES.map((source) => <option key={source}>{source}</option>)}
+              </select>
+            </label>
           </div>
 
           {status === "done" ? (

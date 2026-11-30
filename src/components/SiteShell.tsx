@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Cow } from "@/components/Cow";
-import { CAMP } from "@/lib/camp";
+import { CAMP, isEarlyBird, priceOn } from "@/lib/camp";
 
 const nav = [
   { to: "/about", label: "who are we" },
@@ -14,7 +14,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <main className="min-h-screen pb-20 paper-grid md:pb-0">
       <div className="sticky top-0 z-20 bg-primary px-4 py-2 text-center font-mono text-xs text-primary-foreground">
-        USACO Silver winter camp · {CAMP.dates} · {CAMP.days} days · ${CAMP.earlyBirdPrice} early bird till {CAMP.earlyBirdDeadline} ·{" "}
+        USACO Silver winter camp · {CAMP.dates} · {CAMP.days} days · {isEarlyBird() ? `$${CAMP.earlyBirdPrice} early bird till ${CAMP.earlyBirdDeadline}` : `$${CAMP.price}`} ·{" "}
         <Link to="/register" className="font-semibold underline underline-offset-4">register</Link>
       </div>
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 font-mono text-sm">
@@ -32,7 +32,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </footer>
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-primary bg-background p-3 md:hidden">
         <Link to="/register" className="block rounded bg-primary px-4 py-3 text-center font-medium text-primary-foreground">
-          Register — ${CAMP.earlyBirdPrice} until {CAMP.earlyBirdDeadline}
+          Register — ${priceOn()}{isEarlyBird() && ` until ${CAMP.earlyBirdDeadline}`}
         </Link>
       </div>
     </main>

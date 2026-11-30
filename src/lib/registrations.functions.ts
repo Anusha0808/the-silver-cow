@@ -2,19 +2,31 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 const optionalText = (max: number) => z.string().trim().max(max);
-const optionalEmail = z.union([z.literal(""), z.string().trim().email().max(255)]);
+
+export const DISCOVERY_SOURCES = [
+  "Flyer",
+  "Friend or classmate",
+  "School or teacher",
+  "USACO forum or Discord",
+  "Social media",
+  "Other",
+] as const;
 
 export const registrationSchema = z.object({
   name: z.string().trim().min(1).max(100),
   email: z.string().trim().email().max(255),
   grade: optionalText(30),
   division: z.enum(["Not yet competed", "Bronze", "Silver"]),
-  parentName: optionalText(100),
-  parentEmail: optionalEmail,
-  whatsapp: optionalText(40),
-  country: optionalText(100),
+  parentName: z.string().trim().min(1).max(100),
+  parentEmail: z.string().trim().email().max(255),
+  whatsapp: z
+    .string()
+    .trim()
+    .max(40)
+    .regex(/^(\+?[\d\s\-()]{6,30})?$/, "Enter a phone number with country code"),
+  country: z.string().trim().min(1).max(100),
   timezone: optionalText(100),
-  discoverySource: optionalText(200),
+  discoverySource: z.union([z.enum(DISCOVERY_SOURCES), z.literal("")]),
   referral: optionalText(100),
 });
 

@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { TopicGraph } from "@/components/TopicGraph";
 import { Cow } from "@/components/Cow";
 import { MentorCard } from "@/components/MentorCard";
-import { CAMP, dayFlow, faq, mentors, reviews, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
+import { CAMP, dayFlow, isEarlyBird, priceOn, faq, mentors, reviews, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 
 const description = "Bronze to Silver in 14 days at The Silver Cow's live online USACO Silver winter camp, 23 Dec–6 Jan. 21 students, teams of 3, mock contest and recordings. $225 early bird until 12 Dec.";
 
@@ -46,7 +46,7 @@ function Index() {
         </p>
         <p className="mt-3 max-w-2xl font-medium text-foreground">You should know basic Python or C++ before joining.</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Link to="/register" className="rounded bg-primary px-7 py-3 font-medium text-primary-foreground hover:opacity-90">Register — ${CAMP.earlyBirdPrice} until {CAMP.earlyBirdDeadline}</Link>
+          <Link to="/register" className="rounded bg-primary px-7 py-3 font-medium text-primary-foreground hover:opacity-90">Register — ${priceOn()}{isEarlyBird() && ` until ${CAMP.earlyBirdDeadline}`}</Link>
           <Link to="/syllabus" className="font-mono text-sm text-primary hover:underline">see the syllabus →</Link>
         </div>
       </section>
@@ -59,10 +59,10 @@ function Index() {
             <p className="mt-1 text-sm">14 days · lectures recorded · mock contest with review</p>
           </div>
           <div className="flex items-end gap-3">
-            <span className="pb-2 text-2xl line-through opacity-70">${CAMP.price}</span>
+            {isEarlyBird() && <span className="pb-2 text-2xl line-through opacity-70">${CAMP.price}</span>}
             <div>
-              <p className="text-5xl font-bold">${CAMP.earlyBirdPrice}</p>
-              <p className="mt-1 font-mono text-xs">early bird until {CAMP.earlyBirdDeadline}</p>
+              <p className="text-5xl font-bold">${priceOn()}</p>
+              {isEarlyBird() && <p className="mt-1 font-mono text-xs">early bird until {CAMP.earlyBirdDeadline}</p>}
             </div>
           </div>
         </div>
@@ -152,11 +152,11 @@ function Index() {
 
       <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
         <h2 className="text-4xl font-bold">What students say</h2>
-        <div className="mt-6">
+        <div className="mt-6 grid gap-6">
           {reviews.map((review) => (
-            <figure key={review.name} className="max-w-4xl rounded-lg border border-primary bg-card p-8 offset-shadow">
+            <figure key={review.quote} className="max-w-4xl rounded-lg border border-primary bg-card p-8 offset-shadow">
               <blockquote className="text-lg italic leading-relaxed">“{review.quote}”</blockquote>
-              <figcaption className="mt-5 font-mono text-xs text-foreground">— {review.name}, {review.when}</figcaption>
+              <figcaption className="mt-5 font-mono text-xs text-foreground">— {review.name}{review.when && `, ${review.when}`} · about {review.about}</figcaption>
             </figure>
           ))}
         </div>
@@ -183,8 +183,8 @@ function Index() {
             <h2 className="mt-3 text-4xl font-bold text-primary-foreground md:text-5xl">Bronze to Silver over the break.</h2>
           </div>
           <div className="text-center md:text-right">
-            <p className="text-6xl font-bold">${CAMP.earlyBirdPrice} <span className="text-2xl line-through opacity-70">${CAMP.price}</span></p>
-            <p className="mt-2 font-mono text-xs">early bird till {CAMP.earlyBirdDeadline} · {CAMP.dates} · {CAMP.days} days</p>
+            <p className="text-6xl font-bold">${priceOn()} {isEarlyBird() && <span className="text-2xl line-through opacity-70">${CAMP.price}</span>}</p>
+            <p className="mt-2 font-mono text-xs">{isEarlyBird() && `early bird till ${CAMP.earlyBirdDeadline} · `}{CAMP.dates} · {CAMP.days} days</p>
             <Link to="/register" className="mt-6 inline-block rounded bg-background px-8 py-4 font-medium text-primary">Register now</Link>
           </div>
         </div>

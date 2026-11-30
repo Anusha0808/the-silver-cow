@@ -10,6 +10,8 @@ export const CAMP = {
   price: 250,
   earlyBirdPrice: 225,
   earlyBirdDeadline: "12 Dec",
+  // Early bird runs through the end of 12 Dec 2026 anywhere on Earth (UTC-12).
+  earlyBirdEnds: new Date("2026-12-13T12:00:00Z"),
   days: 14,
   startLabel: "23 Dec",
   dates: "23 Dec – 6 Jan",
@@ -19,6 +21,15 @@ export const CAMP = {
   mockContest: true,
   emails: ["anuzrella@gmail.com", "srivathspradeep@gmail.com"],
 };
+
+export function isEarlyBird(date: Date = new Date()): boolean {
+  return date < CAMP.earlyBirdEnds;
+}
+
+/** Price in USD on the given date: early bird until 12 Dec, then the regular price. */
+export function priceOn(date: Date = new Date()): number {
+  return isEarlyBird(date) ? CAMP.earlyBirdPrice : CAMP.price;
+}
 
 export type Topic = { id: string; code: string; label: string; x: number; y: number; note: string };
 
@@ -83,12 +94,27 @@ export const posts = [
   { title: "European Girls' Olympiad in Informatics (EGOI)", href: "https://anusha.garden/blog/European-Girls-Olympiad-In-Informatics-(EGOI)", tag: "egoi" },
 ];
 
-export const reviews = [
+export type Review = { quote: string; name: string; when?: string; about: string };
+
+export const reviews: Review[] = [
   {
     quote:
       "I started working with Anusha in September as a complete beginner in USACO. I'd been coding for a while and could write code properly, but wasn't able to figure out how to approach problems by myself. Her classes changed that — instead of handing me solutions, she would walk through the thinking with me, showing me why the constraints of each problem mattered and how they could help me find the right approach. She would give me practice sets targeted at exactly where I was lacking. She also was honest in telling me when I relied on her for every step and pushed me to think independently. Now I am able to solve medium-rated problems completely on my own. I would recommend her to anyone who wants to get into competitive programming.",
     name: "Nik Gouthama",
     when: "September 2026 – present",
+    about: "Anusha",
+  },
+  {
+    quote:
+      "I recently came across Srivaths's TLE session on C++ and wanted to say how brilliantly it was explained. Good vibes!",
+    name: "TLE Eliminators student",
+    about: "Srivaths",
+  },
+  {
+    quote:
+      "I'm a second-year CSE student at IIIT Ranchi and recently finished Level 1 of TLE Eliminators. The energy Srivaths brought and the way he connected with everyone in those lectures, especially at just 17 or 18, was genuinely amazing. I really enjoyed learning from him and I'm glad I got the chance.",
+    name: "TLE Eliminators Level 1 student",
+    about: "Srivaths",
   },
 ];
 
