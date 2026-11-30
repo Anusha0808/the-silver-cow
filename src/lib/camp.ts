@@ -106,13 +106,13 @@ export const reviews: Review[] = [
   },
   {
     quote:
-      "Hey Srivaths! I recently came across your TLE session on C++ and just wanted to drop a quick note to say how brilliantly it was explained And yeah wishing you the best of luck with your upcoming role at Tower Research.",
+      "I recently came across Srivaths's TLE session on C++ and wanted to say how brilliantly it was explained. Good vibes!",
     name: "TLE Eliminators student",
     about: "Srivaths",
   },
   {
     quote:
-      "Hello Srivaths Sir! I'm a 2nd year CSE student at IIIT Ranchi and recently finished Level 1 of TLE Eliminators. Just wanted to say that the energy and the way you connected with everyone in those lectures, especially knowing you were just 17-18 back then, was genuinely amazing. Really enjoyed learning from you, Sir. Just wanted to say thank you, Sir. Really glad I got to learn from you!",
+      "I'm a second-year CSE student at IIIT Ranchi and recently finished Level 1 of TLE Eliminators. The energy Srivaths brought and the way he connected with everyone in those lectures, especially at just 17 or 18, was genuinely amazing. I really enjoyed learning from him and I'm glad I got the chance.",
     name: "TLE Eliminators Level 1 student",
     about: "Srivaths",
   },
