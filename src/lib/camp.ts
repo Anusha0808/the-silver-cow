@@ -94,12 +94,27 @@ export const posts = [
   { title: "European Girls' Olympiad in Informatics (EGOI)", href: "https://anusha.garden/blog/European-Girls-Olympiad-In-Informatics-(EGOI)", tag: "egoi" },
 ];
 
-export const reviews = [
+export type Review = { quote: string; name: string; when?: string; about: string };
+
+export const reviews: Review[] = [
   {
     quote:
       "I started working with Anusha in September as a complete beginner in USACO. I'd been coding for a while and could write code properly, but wasn't able to figure out how to approach problems by myself. Her classes changed that — instead of handing me solutions, she would walk through the thinking with me, showing me why the constraints of each problem mattered and how they could help me find the right approach. She would give me practice sets targeted at exactly where I was lacking. She also was honest in telling me when I relied on her for every step and pushed me to think independently. Now I am able to solve medium-rated problems completely on my own. I would recommend her to anyone who wants to get into competitive programming.",
     name: "Nik Gouthama",
     when: "September 2026 – present",
+    about: "Anusha",
+  },
+  {
+    quote:
+      "Hey Srivaths! I recently came across your TLE session on C++ and just wanted to drop a quick note to say how brilliantly it was explained And yeah wishing you the best of luck with your upcoming role at Tower Research.",
+    name: "TLE Eliminators student",
+    about: "Srivaths",
+  },
+  {
+    quote:
+      "Hello Srivaths Sir! I'm a 2nd year CSE student at IIIT Ranchi and recently finished Level 1 of TLE Eliminators. Just wanted to say that the energy and the way you connected with everyone in those lectures, especially knowing you were just 17-18 back then, was genuinely amazing. Really enjoyed learning from you, Sir. Just wanted to say thank you, Sir. Really glad I got to learn from you!",
+    name: "TLE Eliminators Level 1 student",
+    about: "Srivaths",
   },
 ];
 
