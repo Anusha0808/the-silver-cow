@@ -3,7 +3,8 @@ import { SiteShell } from "@/components/SiteShell";
 import { TopicGraph } from "@/components/TopicGraph";
 import { Cow } from "@/components/Cow";
 import { MentorCard } from "@/components/MentorCard";
-import { CAMP, dayFlow, isEarlyBird, priceOn, faq, mentors, reviews, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
+import { Reviews } from "@/components/Reviews";
+import { CAMP, dayFlow, isEarlyBird, priceOn, faq, mentors, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 
 const description = "Bronze to Silver in 14 days at The Silver Cow's live online USACO Silver winter camp, 23 Dec–6 Jan. 21 students, teams of 3, mock contest and recordings. $225 early bird until 12 Dec.";
 
@@ -150,17 +151,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
-        <h2 className="text-4xl font-bold">What students say</h2>
-        <div className="mt-6 grid gap-6">
-          {reviews.map((review) => (
-            <figure key={review.quote} className="max-w-4xl rounded-lg border border-primary bg-card p-8 offset-shadow">
-              <blockquote className="text-lg italic leading-relaxed">“{review.quote}”</blockquote>
-              <figcaption className="mt-5 font-mono text-xs text-foreground">— {review.name}{review.when && `, ${review.when}`} · about {review.about}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+      <Reviews />
 
       <section className="mx-auto max-w-3xl px-6 py-14 motion-safe:animate-fade-in">
         <h2 className="text-4xl font-bold">Questions</h2>
