@@ -134,7 +134,6 @@ export const faq = [
   { q: "What time are classes?", a: "[Class times for the 14-day camp are still being confirmed.]" },
   { q: "How large is the group?", a: "Each group has 21 students, working in teams of 3 during problem-solving sessions." },
   { q: "How much does it cost?", a: "$225 if you register by 12 December, then $250. The price covers the full 14-day camp." },
-  { q: "How do I pay?", a: "[Payment instructions will be added here.]" },
   { q: "Are sessions recorded?", a: "Yes, lectures are recorded so you can rewatch anything you miss." },
   { q: "Is there 1:1 code review?", a: "No. The camp focuses on live teaching and team problem solving rather than individual code review." },
   { q: "Can I get a refund?", a: "Email us before the camp starts to request a refund." },
