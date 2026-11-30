@@ -94,10 +94,12 @@ export const posts = [
   { title: "European Girls' Olympiad in Informatics (EGOI)", href: "https://anusha.garden/blog/European-Girls-Olympiad-In-Informatics-(EGOI)", tag: "egoi" },
 ];
 
-export type Review = { quote: string; name: string; when?: string; about: string };
+/** highlight is a short line pulled from the quote and shown large. */
+export type Review = { highlight: string; quote: string; name: string; when?: string; about: string };
 
 export const reviews: Review[] = [
   {
+    highlight: "Now I can solve medium-rated problems on my own.",
     quote:
       "I started working with Anusha in September as a complete beginner in USACO. I'd been coding for a while and could write code properly, but wasn't able to figure out how to approach problems by myself. Her classes changed that — instead of handing me solutions, she would walk through the thinking with me, showing me why the constraints of each problem mattered and how they could help me find the right approach. She would give me practice sets targeted at exactly where I was lacking. She also was honest in telling me when I relied on her for every step and pushed me to think independently. Now I am able to solve medium-rated problems completely on my own. I would recommend her to anyone who wants to get into competitive programming.",
     name: "Nik Gouthama",
@@ -105,12 +107,14 @@ export const reviews: Review[] = [
     about: "Anusha",
   },
   {
+    highlight: "Brilliantly explained.",
     quote:
       "I recently came across Srivaths's TLE session on C++ and wanted to say how brilliantly it was explained. Good vibes!",
     name: "TLE Eliminators student",
     about: "Srivaths",
   },
   {
+    highlight: "The energy he brought was genuinely amazing.",
     quote:
       "I'm a second-year CSE student at IIIT Ranchi and recently finished Level 1 of TLE Eliminators. The energy Srivaths brought and the way he connected with everyone in those lectures, especially at just 17 or 18, was genuinely amazing. I really enjoyed learning from him and I'm glad I got the chance.",
     name: "TLE Eliminators Level 1 student",
