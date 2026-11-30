@@ -72,8 +72,6 @@ function Register() {
             <li>▸ Mock contest + review</li>
             <li>▸ No one-to-one code review</li>
           </ul>
-          <p className="mt-7 border-t border-primary-foreground/30 pt-5 text-sm">Payment: [payment method or link]</p>
-          <p className="mt-2 text-sm">WhatsApp: [WhatsApp number]</p>
         </aside>
 
         <form className="rounded-lg border border-primary bg-card p-6 offset-shadow sm:p-8" onSubmit={async (event) => {
@@ -117,7 +115,6 @@ function Register() {
             <div className="mt-7 rounded-lg border border-primary bg-secondary p-5 text-sm" role="status">
               <h2 className="text-2xl font-semibold">Thanks, {f.name}! Your seat request is in.</h2>
               <p className="mt-2">We'll email you at {f.email} soon.</p>
-              <p className="mt-3 font-medium text-foreground">Payment: [payment instructions will be added here].</p>
             </div>
           ) : (
             <button disabled={status === "sending"} className="mt-7 w-full rounded bg-primary px-4 py-3 font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60">
