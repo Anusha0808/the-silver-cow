@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { TopicGraph } from "@/components/TopicGraph";
 import { CAMP, SHARE_IMAGE_URL, SITE_URL, topicOutline } from "@/lib/camp";
 
-const description = "Explore The Silver Cow's 14-day USACO Silver topics: prefix sums, sorting, searching, greedy, graphs and bitwise, with team problem solving and a mock contest.";
+const description = "Explore The Silver Cow's 14-day USACO Silver topics: time complexity, recursion, number theory, prefix sums, sorting, searching, greedy and bitwise, with team problem solving and a mock contest.";
 
 export const Route = createFileRoute("/syllabus")({
   staticData: { sitemap: true },
