@@ -5,7 +5,7 @@ const valid = {
   name: "Test Student",
   email: "student@example.com",
   grade: "10",
-  division: "Bronze" as const,
+  division: "Done a few contests" as const,
   parentName: "Test Parent",
   parentEmail: "parent@example.com",
   whatsapp: "+1 555 0100",

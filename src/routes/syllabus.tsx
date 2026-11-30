@@ -4,15 +4,15 @@ import { SiteShell } from "@/components/SiteShell";
 import { TopicGraph } from "@/components/TopicGraph";
 import { CAMP, SHARE_IMAGE_URL, SITE_URL, topicOutline } from "@/lib/camp";
 
-const description = "Explore The Silver Cow's 14-day USACO Silver topics: time complexity, recursion, number theory, prefix sums, sorting, searching, greedy and bitwise, with team problem solving and a mock contest.";
+const description = "Explore The Silver Cow's 14-day competitive programming foundations topics: time complexity, recursion, number theory, prefix sums, sorting, searching, greedy and bitwise, with team problem solving and a mock contest.";
 
 export const Route = createFileRoute("/syllabus")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "USACO Silver Syllabus — The Silver Cow" },
+      { title: "Syllabus — The Silver Cow" },
       { name: "description", content: description },
-      { property: "og:title", content: "USACO Silver Syllabus — The Silver Cow" },
+      { property: "og:title", content: "Syllabus — The Silver Cow" },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/syllabus` },

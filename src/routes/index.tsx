@@ -6,15 +6,15 @@ import { MentorCard } from "@/components/MentorCard";
 import { Reviews } from "@/components/Reviews";
 import { CAMP, dayFlow, isEarlyBird, priceOn, faq, mentors, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 
-const description = "Bronze to Silver in 14 days at The Silver Cow's live online USACO Silver winter camp, 23 Dec–6 Jan. 21 students, teams of 3, mock contest and recordings. $225 early bird until 12 Dec.";
+const description = "The Silver Cow is a 14-day live online competitive programming foundations camp, 23 Dec–6 Jan, for USACO, Codeforces, olympiads and coding interviews. 21 students, teams of 3, mock contest and recordings. $225 early bird until 12 Dec.";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "The Silver Cow — USACO Silver Winter Camp | Bronze to Silver in 14 Days" },
+      { title: "The Silver Cow — Competitive Programming Foundations Winter Camp" },
       { name: "description", content: description },
-      { property: "og:title", content: "The Silver Cow — Bronze to Silver in 14 Days" },
+      { property: "og:title", content: "The Silver Cow — Competitive Programming Foundations in 14 Days" },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/` },
@@ -32,18 +32,18 @@ function Index() {
     <SiteShell>
       <section className="relative mx-auto max-w-6xl px-6 pb-12 pt-12 motion-safe:animate-fade-in">
         <Cow className="absolute right-6 top-8 hidden h-36 w-48 text-primary md:block" />
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">usaco silver winter camp · live online</p>
+        <p className="font-mono text-xs uppercase tracking-wider text-primary">competitive programming winter camp · live online</p>
         <h1 className="mt-4 max-w-4xl text-6xl font-bold leading-[1.02] md:text-7xl">
           The Silver Cow.
           <span className="mt-4 block text-3xl font-semibold leading-tight text-primary md:text-5xl">
-            USACO Silver winter camp
+            Competitive programming foundations
             <span className="mt-2 block text-2xl font-medium text-foreground md:text-4xl">
-              <span className="text-bronze">Bronze</span> to <span className="text-primary">Silver</span> in 14 days
+              From writing code to solving problems in 14 days
             </span>
           </span>
         </h1>
         <p className="mt-6 max-w-2xl text-xl">
-          A 14-day online USACO Silver winter camp for students making the jump from Bronze to Silver. Two olympiad medalists teach live, then you solve problems in teams.
+          A 14-day online winter camp on the foundations of competitive programming, useful for USACO, Codeforces, olympiads and coding interviews. Two olympiad medalists teach live, then you solve problems in teams.
         </p>
         <p className="mt-3 max-w-2xl font-medium text-foreground">You should know basic Python or C++ before joining.</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -138,7 +138,7 @@ function Index() {
         <h2 className="mt-3 text-4xl font-bold">A small, structured live camp.</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ["Who it's for", "Students moving from Bronze to Silver who know basic Python or C++."],
+            ["Who it's for", "Students who know basic Python or C++ and want to get into competitive programming."],
             ["Group size", "21 students per group, with problem solving in teams of 3."],
             ["Recordings", "Every lecture is recorded, so students can revisit anything they miss."],
             ["Refunds", "Request a refund by email before the camp starts."],
@@ -171,7 +171,7 @@ function Index() {
         <div className="grid items-center gap-8 rounded-lg bg-primary p-10 text-primary-foreground md:grid-cols-2 md:p-16">
           <div>
             <p className="font-mono text-sm">// 21 students · teams of 3</p>
-            <h2 className="mt-3 text-4xl font-bold text-primary-foreground md:text-5xl">Bronze to Silver over the break.</h2>
+            <h2 className="mt-3 text-4xl font-bold text-primary-foreground md:text-5xl">Learn to solve problems over the break.</h2>
           </div>
           <div className="text-center md:text-right">
             <p className="text-6xl font-bold">${priceOn()} {isEarlyBird() && <span className="text-2xl line-through opacity-70">${CAMP.price}</span>}</p>

@@ -5,9 +5,9 @@ import { SiteShell } from "@/components/SiteShell";
 import { CAMP, isEarlyBird, priceOn, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 import { DISCOVERY_SOURCES, submitRegistration } from "@/lib/registrations.functions";
 
-const description = "Register for The Silver Cow's live online USACO Silver camp, 23 Dec–6 Jan. 14 days, 21 students per group, $225 early bird until 12 Dec, then $250.";
+const description = "Register for The Silver Cow's live online competitive programming foundations camp, 23 Dec–6 Jan. 14 days, 21 students per group, $225 early bird until 12 Dec, then $250.";
 
-type Division = "Not yet competed" | "Bronze" | "Silver";
+type Division = "New to contests" | "Done a few contests" | "Compete regularly";
 type FormState = {
   name: string;
   email: string;
@@ -29,9 +29,9 @@ export const Route = createFileRoute("/register")({
     typeof search["ref"] === "string" ? { ref: search["ref"].slice(0, 100) } : {},
   head: () => ({
     meta: [
-      { title: "Register — The Silver Cow USACO Silver Winter Camp" },
+      { title: "Register — The Silver Cow Winter Camp" },
       { name: "description", content: description },
-      { property: "og:title", content: "Register — The Silver Cow USACO Silver Winter Camp" },
+      { property: "og:title", content: "Register — The Silver Cow Winter Camp" },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/register` },
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/register")({
 function Register() {
   const { ref = "" } = Route.useSearch();
   const [f, setF] = useState<FormState>({
-    name: "", email: "", grade: "", division: "Bronze", parentName: "", parentEmail: "",
+    name: "", email: "", grade: "", division: "New to contests", parentName: "", parentEmail: "",
     whatsapp: "", country: "", timezone: "", discoverySource: "", referral: ref,
   });
   const set = (key: TextField) => (event: ChangeEvent<HTMLInputElement>) => setF((current) => ({ ...current, [key]: event.target.value }));
@@ -93,9 +93,9 @@ function Register() {
             <label className={label}>Student name<input required autoComplete="name" className={input} value={f.name} onChange={set("name")} /></label>
             <label className={label}>Student email<input required type="email" autoComplete="email" className={input} value={f.email} onChange={set("email")} /></label>
             <label className={label}>Grade or school year<input className={input} value={f.grade} onChange={set("grade")} /></label>
-            <label className={label}>Current USACO division
+            <label className={label}>Contest experience
               <select className={input} value={f.division} onChange={(event) => setF((current) => ({ ...current, division: event.target.value as Division }))}>
-                {(["Not yet competed", "Bronze", "Silver"] as Division[]).map((division) => <option key={division}>{division}</option>)}
+                {(["New to contests", "Done a few contests", "Compete regularly"] as Division[]).map((division) => <option key={division}>{division}</option>)}
               </select>
             </label>
             <label className={label}>Parent or guardian name<input required autoComplete="name" className={input} value={f.parentName} onChange={set("parentName")} /></label>

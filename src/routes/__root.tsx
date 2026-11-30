@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "The Silver Cow" },
-      { name: "description", content: "A 14-day live online USACO Silver winter camp, 23 Dec–6 Jan — Bronze to Silver in 14 days." },
+      { name: "description", content: "A 14-day live online competitive programming foundations camp, 23 Dec–6 Jan, for USACO, Codeforces, olympiads and coding interviews." },
     ],
     links: [
       {
