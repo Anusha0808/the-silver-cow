@@ -36,14 +36,14 @@ export type Topic = { id: string; code: string; label: string; x: number; y: num
 export const topics: Topic[] = [
   { id: "tc", code: "O(N)", label: "Time Complexity", x: 70, y: 70, note: "Read the constraints first: know whether O(N log N) or O(N²) will pass before you write any code." },
   { id: "rec", code: "REC", label: "Recursion", x: 70, y: 190, note: "Solve a problem with smaller copies of itself. The basis for complete search and backtracking." },
-  { id: "nt", code: "NT", label: "Number Theory", x: 70, y: 300, note: "Primes, divisibility, GCD and modular arithmetic: the maths hiding inside many Silver problems." },
+  { id: "nt", code: "NT", label: "Number Theory", x: 70, y: 300, note: "Primes, divisibility, GCD and modular arithmetic: the maths hiding inside many contest problems." },
   { id: "ps", code: "PS", label: "Prefix Sums", x: 220, y: 60, note: "Turn range queries into O(1) subtractions. Difference arrays do the reverse for range updates." },
-  { id: "sort", code: "SORT", label: "Sorting", x: 220, y: 180, note: "Custom comparators and sorting by events — half of Silver starts with 'sort it first'." },
+  { id: "sort", code: "SORT", label: "Sorting", x: 220, y: 180, note: "Custom comparators and sorting by events — a lot of contest problems start with 'sort it first'." },
   { id: "bit", code: "BIT", label: "Bitwise", x: 380, y: 305, note: "Bit tricks, XOR properties and bitmask enumeration over subsets." },
   { id: "bs", code: "BS", label: "Binary Search", x: 380, y: 70, note: "Binary search on the answer: if feasibility is monotone, guess and check in log time." },
   { id: "tp", code: "TP", label: "Two Pointers", x: 380, y: 190, note: "Sliding windows that stay valid after every inner loop. Prove the invariant once." },
   { id: "greedy", code: "SET", label: "Sets & Greedy", x: 540, y: 150, note: "Ordered sets, maps and exchange arguments for picking the locally best choice." },
-  { id: "silver", code: "GO", label: "USACO Silver", x: 690, y: 200, note: "The goal: put it all together on real Silver-level problems." },
+  { id: "silver", code: "GO", label: "Contest Ready", x: 690, y: 200, note: "The goal: put it all together on real contest problems, for USACO, Codeforces, olympiads and coding interviews." },
 ];
 
 export const edges: [string, string][] = [
@@ -123,14 +123,14 @@ export const reviews: Review[] = [
 ];
 
 export const dayFlow = [
-  { title: "Live lecture", text: "One core Silver idea, built up from a problem — intuition, constraints and invariants, not just the code." },
+  { title: "Live lecture", text: "One core idea, built up from a problem — intuition, constraints and invariants, not just the code." },
   { title: "Team problem solving", text: "Small teams tackle real olympiad problems while we rotate through rooms with hints." },
   { title: "Group debrief", text: "Teams present approaches, edge cases and complexity trade-offs." },
   { title: "Solo practice challenge", text: "A focused problem to try independently before the next session." },
 ];
 
 export const faq = [
-  { q: "Who is this for?", a: "Students making the move from USACO Bronze to Silver. You should know basic Python or C++." },
+  { q: "Who is this for?", a: "Students who can write basic Python or C++ and want to learn how to solve competitive programming problems, whether for USACO, Codeforces, olympiads and coding interviews." },
   { q: "What time are classes?", a: "[Class times for the 14-day camp are still being confirmed.]" },
   { q: "How large is the group?", a: "Each group has 21 students, working in teams of 3 during problem-solving sessions." },
   { q: "How much does it cost?", a: "$225 if you register by 12 December, then $250. The price covers the full 14-day camp." },

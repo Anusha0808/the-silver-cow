@@ -16,7 +16,7 @@ export const registrationSchema = z.object({
   name: z.string().trim().min(1).max(100),
   email: z.string().trim().email().max(255),
   grade: optionalText(30),
-  division: z.enum(["Not yet competed", "Bronze", "Silver"]),
+  division: z.enum(["New to contests", "Done a few contests", "Compete regularly"]),
   parentName: z.string().trim().min(1).max(100),
   parentEmail: z.string().trim().email().max(255),
   whatsapp: z

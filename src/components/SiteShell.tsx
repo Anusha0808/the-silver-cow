@@ -14,7 +14,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <main className="min-h-screen pb-20 paper-grid md:pb-0">
       <div className="sticky top-0 z-20 bg-primary px-4 py-2 text-center font-mono text-xs text-primary-foreground">
-        USACO Silver winter camp · {CAMP.dates} · {CAMP.days} days · {isEarlyBird() ? `$${CAMP.earlyBirdPrice} early bird till ${CAMP.earlyBirdDeadline}` : `$${CAMP.price}`} ·{" "}
+        Competitive programming winter camp · {CAMP.dates} · {CAMP.days} days · {isEarlyBird() ? `$${CAMP.earlyBirdPrice} early bird till ${CAMP.earlyBirdDeadline}` : `$${CAMP.price}`} ·{" "}
         <Link to="/register" className="font-semibold underline underline-offset-4">register</Link>
       </div>
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 font-mono text-sm">
@@ -28,7 +28,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       {children}
       <footer className="mt-10 border-t border-border bg-background px-6 py-8 text-center font-mono text-xs text-muted-foreground">
         <Cow className="mx-auto mb-3 h-8 w-10 text-primary" />
-        The Silver Cow — USACO Silver winter camp, Bronze to Silver · {CAMP.dates} · <Link to="/blog" className="underline">blog</Link> · USACO is a trademark of its owners; this camp is independent.
+        The Silver Cow — competitive programming foundations winter camp · {CAMP.dates} · <Link to="/blog" className="underline">blog</Link> · USACO and Codeforces are trademarks of their owners; this camp is independent.
       </footer>
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-primary bg-background p-3 md:hidden">
         <Link to="/register" className="block rounded bg-primary px-4 py-3 text-center font-medium text-primary-foreground">
