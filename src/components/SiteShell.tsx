@@ -12,24 +12,29 @@ const nav = [
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
-    <main className="min-h-screen paper-grid">
-      <div className="sticky top-0 z-20 bg-ink py-2 text-center font-mono text-xs text-ink-foreground">
-        USACO Silver winter camp · {CAMP.startLabel} · {CAMP.days} days · ${CAMP.price} ·{" "}
-        <Link to="/register" className="text-blush underline underline-offset-4">register</Link>
+    <main className="min-h-screen pb-20 paper-grid md:pb-0">
+      <div className="sticky top-0 z-20 bg-primary px-4 py-2 text-center font-mono text-xs text-primary-foreground">
+        USACO Silver winter camp · {CAMP.dates} · {CAMP.days} days · ${CAMP.earlyBirdPrice} early bird till {CAMP.earlyBirdDeadline} ·{" "}
+        <Link to="/register" className="font-semibold underline underline-offset-4">register</Link>
       </div>
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 font-mono text-sm">
-        <Link to="/" className="flex items-center gap-2 font-semibold"><Cow className="h-7 w-9 text-primary" />the_silver_cow</Link>
-        <nav className="flex gap-4">
+        <Link to="/" className="flex items-center gap-2 font-semibold text-foreground"><Cow className="h-7 w-9 text-primary" />the_silver_cow</Link>
+        <nav className="flex flex-wrap gap-3 sm:gap-4">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="underline-offset-4 hover:underline" activeProps={{ className: "text-primary underline" }}>{n.label}</Link>
           ))}
         </nav>
       </header>
       {children}
-      <footer className="border-t border-border bg-background py-8 text-center font-mono text-xs text-muted-foreground">
+      <footer className="mt-10 border-t border-border bg-background px-6 py-8 text-center font-mono text-xs text-muted-foreground">
         <Cow className="mx-auto mb-3 h-8 w-10 text-primary" />
-        The Silver Cow — USACO Silver winter camp, Bronze to Silver · <Link to="/blog" className="underline">blog</Link> · USACO is a trademark of its owners; this camp is independent.
+        The Silver Cow — USACO Silver winter camp, Bronze to Silver · {CAMP.dates} · <Link to="/blog" className="underline">blog</Link> · USACO is a trademark of its owners; this camp is independent.
       </footer>
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-primary bg-background p-3 md:hidden">
+        <Link to="/register" className="block rounded bg-primary px-4 py-3 text-center font-medium text-primary-foreground">
+          Register — ${CAMP.earlyBirdPrice} until {CAMP.earlyBirdDeadline}
+        </Link>
+      </div>
     </main>
   );
 }

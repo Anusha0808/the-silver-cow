@@ -2,162 +2,190 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/SiteShell";
 import { TopicGraph } from "@/components/TopicGraph";
 import { Cow } from "@/components/Cow";
-import { CAMP, dayFlow, faq, mentors, reviews } from "@/lib/camp";
+import { MentorCard } from "@/components/MentorCard";
+import { CAMP, dayFlow, faq, mentors, reviews, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
+
+const description = "Bronze to Silver in 14 days at The Silver Cow's live online USACO Silver winter camp, 23 Dec–6 Jan. 21 students, teams of 3, mock contest and recordings. $225 early bird until 12 Dec.";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "The Silver Cow — USACO Silver Winter Camp, Bronze to Silver" },
-      { name: "description", content: "A 7-day USACO Silver winter camp online from Dec 26. Bronze to Silver with two olympiad medalists: 28h live teaching plus team problem solving. $200." },
-      { property: "og:title", content: "The Silver Cow — USACO Silver Winter Camp" },
-      { property: "og:description", content: "Bronze to Silver in 7 days: 28 hours of live teaching plus team problem solving with two olympiad medalists. Online, Dec 26 – Jan 1, $200." },
+      { title: "The Silver Cow — USACO Silver Winter Camp | Bronze to Silver in 14 Days" },
+      { name: "description", content: description },
+      { property: "og:title", content: "The Silver Cow — Bronze to Silver in 14 Days" },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://the-silver-cow.lovable.app/" },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: SHARE_IMAGE_URL },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: SHARE_IMAGE_URL },
     ],
-    links: [{ rel: "canonical", href: "https://the-silver-cow.lovable.app/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),
   component: Index,
 });
 
 function Index() {
-  const card = "rounded-lg border border-border bg-card p-6";
-  const facts: [string, string][] = [[CAMP.startLabel, "starts"], ["7", "days"], [CAMP.teachingHours + "h", "live teaching"], ["$" + CAMP.price, "full camp"]];
   return (
     <SiteShell>
-      <section className="relative mx-auto max-w-6xl px-6 pb-16 pt-12">
-        <Cow className="absolute right-6 top-6 hidden h-40 w-52 text-blush md:block" />
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">usaco silver winter camp · online</p>
+      <section className="relative mx-auto max-w-6xl px-6 pb-12 pt-12 motion-safe:animate-fade-in">
+        <Cow className="absolute right-6 top-8 hidden h-36 w-48 text-primary md:block" />
+        <p className="font-mono text-xs uppercase tracking-wider text-primary">usaco silver winter camp · live online</p>
         <h1 className="mt-4 max-w-4xl text-6xl font-bold leading-[1.02] md:text-7xl">
           The Silver Cow.
-          <span className="mt-3 block font-display text-xl font-semibold leading-snug text-primary md:text-3xl">
+          <span className="mt-4 block text-3xl font-semibold leading-tight text-primary md:text-5xl">
             USACO Silver winter camp
-            <span className="mt-1 block text-lg font-medium text-foreground/80 md:text-2xl">
-              <span className="text-bronze">Bronze</span> to <span className="text-primary">Silver</span> in 7 days
+            <span className="mt-2 block text-2xl font-medium text-foreground md:text-4xl">
+              <span className="text-bronze">Bronze</span> to <span className="text-primary">Silver</span> in 14 days
             </span>
           </span>
         </h1>
-        <p className="mt-6 max-w-2xl text-xl text-muted-foreground">
-          A 7-day online USACO Silver winter camp for students making the jump from Bronze to Silver. Two olympiad medalists teach live, then you solve problems in teams.
+        <p className="mt-6 max-w-2xl text-xl">
+          A 14-day online USACO Silver winter camp for students making the jump from Bronze to Silver. Two olympiad medalists teach live, then you solve problems in teams.
         </p>
-        <div className="mt-8 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-4">
-          {facts.map(([n, l]) => (
-            <div key={l} className="bg-card p-4">
-              <div className="font-display text-3xl font-bold text-primary">{n}</div>
-              <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{l}</div>
-            </div>
-          ))}
-        </div>
+        <p className="mt-3 max-w-2xl font-medium text-foreground">You should know basic Python or C++ before joining.</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Link to="/register" className="rounded bg-accent px-7 py-3 font-medium text-accent-foreground hover:opacity-90">Register — ${CAMP.price}</Link>
+          <Link to="/register" className="rounded bg-primary px-7 py-3 font-medium text-primary-foreground hover:opacity-90">Register — ${CAMP.earlyBirdPrice} until {CAMP.earlyBirdDeadline}</Link>
           <Link to="/syllabus" className="font-mono text-sm text-primary hover:underline">see the syllabus →</Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-14">
+      <section className="bg-primary text-primary-foreground motion-safe:animate-fade-in">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-8">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-wider">live online · winter break</p>
+            <p className="mt-2 text-3xl font-bold">23 December – 6 January</p>
+            <p className="mt-1 text-sm">14 days · lectures recorded · mock contest with review</p>
+          </div>
+          <div className="flex items-end gap-3">
+            <span className="pb-2 text-2xl line-through opacity-70">${CAMP.price}</span>
+            <div>
+              <p className="text-5xl font-bold">${CAMP.earlyBirdPrice}</p>
+              <p className="mt-1 font-mono text-xs">early bird until {CAMP.earlyBirdDeadline}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-8 motion-safe:animate-fade-in">
+        <div className="grid gap-4 md:grid-cols-3">
+          {[
+            [`${CAMP.groupSize} students`, `per group, in teams of ${CAMP.teamSize}`],
+            ["Basic Python or C++", "is the only prerequisite"],
+            ["Two olympiad medalists", "teach every session live"],
+          ].map(([title, text]) => (
+            <div key={title} className="rounded-lg border border-border bg-card p-6">
+              <h2 className="text-2xl font-semibold">{title}</h2>
+              <p className="mt-2">{text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 border-y border-border py-4 text-center font-mono text-xs uppercase tracking-wider text-foreground">
+          2,000+ students taught · INOI 2023 silver · EGOI 2023 bronze
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-4xl font-bold">Meet us</h2>
           <Link to="/about" className="font-mono text-sm text-primary hover:underline">our story →</Link>
         </div>
-        <div className="mt-6 grid gap-6 md:grid-cols-5">
-          <div className="flex aspect-video items-center justify-center rounded-lg border-2 border-dashed border-border bg-card md:col-span-3">
-            <div className="text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary text-2xl text-primary-foreground">▶</div>
-              <p className="mt-4 font-mono text-sm text-muted-foreground">intro video — coming soon</p>
-            </div>
-          </div>
-          <div className="space-y-4 md:col-span-2">
-            {mentors.map((m) => (
-              <div key={m.name} className="border-l-4 border-primary pl-4">
-                <p className="font-mono text-xs uppercase tracking-wider text-accent">{m.role}</p>
-                <h3 className="mt-1 text-2xl font-semibold">{m.name}</h3>
-                {m.tagline ? (
-                  <p className="mt-2 font-display text-lg italic leading-snug text-foreground">{m.tagline}</p>
-                ) : (
-                  <p className="mt-2 rounded border border-dashed border-border px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                    one-liner goes here
-                  </p>
-                )}
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {m.tag.split(" · ").map((t) => <span key={t} className="rounded-full bg-secondary px-2.5 py-0.5 font-mono text-[11px]">{t}</span>)}
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="mt-8 grid items-start gap-8 md:grid-cols-2">
+          {mentors.map((mentor) => <MentorCard key={mentor.name} mentor={mentor} />)}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-14">
+      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-4xl font-bold">What you'll learn</h2>
-          <Link to="/syllabus" className="font-mono text-sm text-primary hover:underline">full syllabus →</Link>
+          <Link to="/syllabus" className="font-mono text-sm text-primary hover:underline">full topic outline →</Link>
         </div>
-        <p className="mt-2 text-muted-foreground">Every topic we teach, and how they lead to each other. Click around.</p>
+        <p className="mt-2">Every topic we teach, and how they lead to each other. Click around.</p>
         <div className="mt-6"><TopicGraph /></div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-14">
+      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
         <h2 className="text-4xl font-bold">How a day works</h2>
-        <p className="mt-2 text-muted-foreground">Four hours a day, Dec 26 – Jan 1.</p>
-        <div className="mt-4 flex flex-wrap gap-2 font-mono text-xs">
-          {["8 AM–12 PM PST", "10 AM–2 PM CST", "11 AM–3 PM EST", "9:30 PM–1:30 AM IST", "5–9 PM CET"].map((t) => (
-            <span key={t} className="rounded border-2 border-border bg-card px-2 py-1">{t}</span>
-          ))}
-        </div>
-        <ol className="mt-8 grid gap-8 md:grid-cols-5">
-          {dayFlow.map((d, i) => (
-            <li key={d.title} className="relative border-t-2 border-primary pt-5">
-              <span className="font-mono text-xs text-accent">0{i + 1} · {d.time}</span>
-              <h3 className="mt-2 text-2xl font-semibold">{d.title}</h3>
-              <p className="mt-2 text-muted-foreground">{d.text}</p>
+        <p className="mt-2">Four connected parts across the 14-day camp. Daily class times will be confirmed soon.</p>
+        <ol className="mt-8 grid gap-8 md:grid-cols-4">
+          {dayFlow.map((part, index) => (
+            <li key={part.title} className="border-t-2 border-primary pt-5">
+              <span className="font-mono text-xs text-primary">0{index + 1}</span>
+              <h3 className="mt-2 text-2xl font-semibold">{part.title}</h3>
+              <p className="mt-2">{part.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-14">
-        <h2 className="text-4xl font-bold">What students say</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {reviews.map((r) => (
-            <figure key={r.name} className="rounded-lg border-2 border-border bg-card p-6 md:col-span-2">
-              <blockquote className="font-display text-lg italic leading-relaxed">"{r.quote}"</blockquote>
-              <figcaption className="mt-4 font-mono text-xs text-muted-foreground">— {r.name}, {r.when}</figcaption>
-            </figure>
-          ))}
-          {Array.from({ length: Math.max(0, 2 - reviews.length) }).map((_, i) => (
-            <div key={i} className="rounded-lg border-2 border-dashed border-border bg-card p-6">
-              <p className="font-display text-lg italic text-muted-foreground">"A review from our first cohort will appear here."</p>
-              <p className="mt-4 font-mono text-xs text-muted-foreground">— student, after the camp</p>
+      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
+        <div className="grid gap-8 rounded-lg bg-secondary p-8 md:grid-cols-2 md:p-12">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-wider text-primary">why teams?</p>
+            <h2 className="mt-3 text-4xl font-bold">You learn more when you say your thinking out loud.</h2>
+          </div>
+          <div>
+            <p className="text-lg">Talking a problem through builds more skill than solving it alone. Teammates trade ideas, explain their reasoning and spot each other's gaps.</p>
+            <p className="mt-5 rounded-lg border border-primary bg-card p-4 text-foreground"><strong>Mock contest + review:</strong> put the ideas together under contest conditions, then learn from the solutions together.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
+        <p className="font-mono text-xs uppercase tracking-wider text-primary">for parents</p>
+        <h2 className="mt-3 text-4xl font-bold">A small, structured live camp.</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Who it's for", "Students moving from Bronze to Silver who know basic Python or C++."],
+            ["Group size", "21 students per group, with problem solving in teams of 3."],
+            ["Recordings", "Every lecture is recorded, so students can revisit anything they miss."],
+            ["Refunds", "Request a refund by email before the camp starts."],
+          ].map(([title, text]) => (
+            <div key={title} className="rounded-lg border border-border bg-card p-5">
+              <h3 className="text-xl font-semibold">{title}</h3>
+              <p className="mt-2 text-sm">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 py-14">
+      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
+        <h2 className="text-4xl font-bold">What students say</h2>
+        <div className="mt-6">
+          {reviews.map((review) => (
+            <figure key={review.name} className="max-w-4xl rounded-lg border border-primary bg-card p-8 offset-shadow">
+              <blockquote className="text-lg italic leading-relaxed">“{review.quote}”</blockquote>
+              <figcaption className="mt-5 font-mono text-xs text-foreground">— {review.name}, {review.when}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 py-14 motion-safe:animate-fade-in">
         <h2 className="text-4xl font-bold">Questions</h2>
         <div className="mt-6 divide-y divide-border border-y border-border">
-          {faq.map((f) => (
-            <details key={f.q} className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-medium">
-                {f.q}<span className="font-mono text-primary transition-transform group-open:rotate-45">+</span>
+          {faq.map((item) => (
+            <details key={item.q} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-medium text-foreground">
+                {item.q}<span className="font-mono text-primary transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-2 text-muted-foreground">{f.a}</p>
+              <p className="mt-2">{item.a}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid items-center gap-8 rounded-lg bg-ink p-10 text-ink-foreground md:grid-cols-2 md:p-16">
+      <section className="mx-auto max-w-6xl px-6 py-16 motion-safe:animate-fade-in">
+        <div className="grid items-center gap-8 rounded-lg bg-primary p-10 text-primary-foreground md:grid-cols-2 md:p-16">
           <div>
-            <p className="font-mono text-sm text-blush">// small cohort, limited seats</p>
-            <h2 className="mt-3 text-4xl font-bold md:text-5xl">Bronze to Silver over the break.</h2>
+            <p className="font-mono text-sm">// 21 students · teams of 3</p>
+            <h2 className="mt-3 text-4xl font-bold text-primary-foreground md:text-5xl">Bronze to Silver over the break.</h2>
           </div>
           <div className="text-center md:text-right">
-            <p className="font-display text-6xl font-bold">${CAMP.price}</p>
-            <p className="mt-1 font-mono text-xs opacity-70">full camp · {CAMP.dates} · 7 days</p>
-            <Link to="/register" className="mt-6 inline-block rounded bg-accent px-8 py-4 font-medium text-accent-foreground hover:opacity-90">Register now</Link>
+            <p className="text-6xl font-bold">${CAMP.earlyBirdPrice} <span className="text-2xl line-through opacity-70">${CAMP.price}</span></p>
+            <p className="mt-2 font-mono text-xs">early bird till {CAMP.earlyBirdDeadline} · {CAMP.dates} · {CAMP.days} days</p>
+            <Link to="/register" className="mt-6 inline-block rounded bg-background px-8 py-4 font-medium text-primary">Register now</Link>
           </div>
         </div>
       </section>

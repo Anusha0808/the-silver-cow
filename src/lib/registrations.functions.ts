@@ -1,21 +1,74 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-const schema = z.object({
+const optionalText = (max: number) => z.string().trim().max(max);
+const optionalEmail = z.union([z.literal(""), z.string().trim().email().max(255)]);
+
+export const registrationSchema = z.object({
   name: z.string().trim().min(1).max(100),
   email: z.string().trim().email().max(255),
-  grade: z.string().trim().max(20),
+  grade: optionalText(30),
   division: z.enum(["Not yet competed", "Bronze", "Silver"]),
+  parentName: optionalText(100),
+  parentEmail: optionalEmail,
+  whatsapp: optionalText(40),
+  country: optionalText(100),
+  timezone: optionalText(100),
+  discoverySource: optionalText(200),
+  referral: optionalText(100),
 });
 
+const OWNER_EMAIL = "anuzrella@gmail.com";
+
 export const submitRegistration = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => schema.parse(d))
+  .inputValidator((data: unknown) => registrationSchema.parse(data))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("registrations").insert({ ...data, grade: data.grade || null });
+
+    // A student can retry a failed form, but the same address cannot flood the camp inbox.
+    const tenMinutesAgo = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    const { data: recent, error: rateLimitError } = await supabaseAdmin
+      .from("registrations")
+      .select("id")
+      .eq("email", data.email)
+      .gte("created_at", tenMinutesAgo)
+      .limit(1);
+    if (rateLimitError) throw new Error("Could not validate registration");
+    if (recent.length > 0) throw new Error("A recent request already exists for this email");
+
+    const { data: saved, error } = await supabaseAdmin
+      .from("registrations")
+      .insert({
+        name: data.name,
+        email: data.email,
+        grade: data.grade || null,
+        division: data.division,
+        parent_name: data.parentName || null,
+        parent_email: data.parentEmail || null,
+        whatsapp: data.whatsapp || null,
+        country: data.country || null,
+        timezone: data.timezone || null,
+        discovery_source: data.discoverySource || null,
+        referral: data.referral || null,
+      })
+      .select("id")
+      .single();
     if (error) {
       console.error(error);
       throw new Error("Could not save registration");
     }
-    return { ok: true };
+
+    try {
+      const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+      await sendTemplateEmail("registration-owner", OWNER_EMAIL, {
+        templateData: { ...data, registrationId: saved.id },
+        idempotencyKey: `registration-owner-${saved.id}`,
+        replyTo: data.email,
+      });
+    } catch (error) {
+      // The saved request remains valid while the new sender domain finishes verification.
+      console.error("Registration saved, but the owner email could not be sent", { registrationId: saved.id, error });
+    }
+
+    return { ok: true, id: saved.id };
   });

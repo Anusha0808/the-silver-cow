@@ -92,7 +92,7 @@ export function TopicGraph() {
                 onPointerDown={(e) => { drag.current = t.id; moved.current = false; (e.target as Element).setPointerCapture?.(e.pointerId); }}
                 onClick={() => { if (!moved.current) setSel(t.id); }}>
                 <circle cx={p.x} cy={p.y} r={active ? 30 : 24} fill={active ? "var(--primary)" : near ? "var(--secondary)" : "var(--card)"} stroke="var(--primary)" strokeWidth={2} />
-                <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize="11" fontFamily="var(--font-mono)" fill={active ? "var(--primary-foreground)" : "var(--foreground)"}>D{t.day}</text>
+                <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize={t.code.length > 3 ? "8" : "10"} fontFamily="var(--font-mono)" fill={active ? "var(--primary-foreground)" : "var(--foreground)"}>{t.code}</text>
                 <text x={p.x} y={p.y + 48} textAnchor="middle" fontSize="13" fontFamily="var(--font-sans)" fill="var(--foreground)">{t.label}</text>
               </g>
             );
@@ -100,7 +100,7 @@ export function TopicGraph() {
         </svg>
       </div>
       <div className="rounded-lg border-l-4 border-primary bg-card p-5 shadow-sm">
-        <p className="font-mono text-xs text-primary">[!day {cur.day}]</p>
+        <p className="font-mono text-xs text-primary">[explore topic]</p>
         <h3 className="mt-2 text-2xl font-semibold">{cur.label}</h3>
         <p className="mt-3 leading-relaxed">{cur.note}</p>
         <p className="mt-4 font-mono text-xs text-muted-foreground">click a node to explore · drag to play →</p>

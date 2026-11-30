@@ -1,28 +1,38 @@
+import anushaPhoto from "@/assets/anusha-gupta.jpg.asset.json";
+import srivathsPhoto from "@/assets/srivaths-p.jpg.asset.json";
+import shareImage from "@/assets/silver-cow-share.png.asset.json";
+
+export const SITE_URL = "https://thesilvercow.com";
+export const SHARE_IMAGE_URL = `${SITE_URL}${shareImage.url}`;
+
 export const CAMP = {
   name: "The Silver Cow",
-  price: 200,
-  days: 7,
-  teachingHours: 28,
-  startLabel: "Dec 26",
-  dates: "Dec 26 – Jan 1",
+  price: 250,
+  earlyBirdPrice: 225,
+  earlyBirdDeadline: "12 Dec",
+  days: 14,
+  startLabel: "23 Dec",
+  dates: "23 Dec – 6 Jan",
+  groupSize: 21,
+  teamSize: 3,
+  prerequisite: "basic Python or C++",
+  mockContest: true,
   emails: ["anuzrella@gmail.com", "srivathspradeep@gmail.com"],
 };
 
-export const MAIL = `mailto:${CAMP.emails.join(",")}?subject=The%20Silver%20Cow%20registration`;
-
-export type Topic = { id: string; label: string; day: number; x: number; y: number; note: string };
+export type Topic = { id: string; code: string; label: string; x: number; y: number; note: string };
 
 export const topics: Topic[] = [
-  { id: "ps", label: "Prefix Sums", day: 1, x: 70, y: 130, note: "Day 1. Turn range queries into O(1) subtractions. Difference arrays do the reverse for range updates." },
-  { id: "sort", label: "Sorting", day: 2, x: 210, y: 60, note: "Day 2. Custom comparators and sorting by events — half of Silver starts with 'sort it first'." },
-  { id: "bs", label: "Binary Search", day: 3, x: 210, y: 200, note: "Day 3. Binary search on the answer: if feasibility is monotone, guess and check in log time." },
-  { id: "tp", label: "Two Pointers", day: 4, x: 370, y: 60, note: "Day 4. Sliding windows that stay valid after every inner loop. Prove the invariant once." },
-  { id: "greedy", label: "Sets & Greedy", day: 4, x: 370, y: 200, note: "Day 4. Ordered sets, maps and exchange arguments for picking the locally best choice." },
-  { id: "graph", label: "DFS / BFS", day: 5, x: 370, y: 320, note: "Day 5. Connected components, reachability and shortest paths in unweighted graphs." },
-  { id: "flood", label: "Flood Fill", day: 6, x: 530, y: 260, note: "Day 6. Grids are graphs. Count regions, perimeters and enclosed areas." },
-  { id: "tree", label: "Trees & Func. Graphs", day: 6, x: 530, y: 340, note: "Day 6. Trees, cycles in functional graphs, and walking pointers." },
-  { id: "bit", label: "Bitwise", day: 7, x: 530, y: 120, note: "Day 7. Bit tricks, XOR properties and bitmask enumeration over subsets." },
-  { id: "silver", label: "USACO Silver", day: 7, x: 690, y: 200, note: "The goal: put it all together on real Silver-level problems." },
+  { id: "ps", code: "PS", label: "Prefix Sums", x: 70, y: 130, note: "Turn range queries into O(1) subtractions. Difference arrays do the reverse for range updates." },
+  { id: "sort", code: "SORT", label: "Sorting", x: 210, y: 60, note: "Custom comparators and sorting by events — half of Silver starts with 'sort it first'." },
+  { id: "bs", code: "BS", label: "Binary Search", x: 210, y: 200, note: "Binary search on the answer: if feasibility is monotone, guess and check in log time." },
+  { id: "tp", code: "TP", label: "Two Pointers", x: 370, y: 60, note: "Sliding windows that stay valid after every inner loop. Prove the invariant once." },
+  { id: "greedy", code: "SET", label: "Sets & Greedy", x: 370, y: 200, note: "Ordered sets, maps and exchange arguments for picking the locally best choice." },
+  { id: "graph", code: "DFS", label: "DFS / BFS", x: 370, y: 320, note: "Connected components, reachability and shortest paths in unweighted graphs." },
+  { id: "flood", code: "FF", label: "Flood Fill", x: 530, y: 260, note: "Grids are graphs. Count regions, perimeters and enclosed areas." },
+  { id: "tree", code: "TREE", label: "Trees & Func. Graphs", x: 530, y: 340, note: "Trees, cycles in functional graphs, and walking pointers." },
+  { id: "bit", code: "BIT", label: "Bitwise", x: 530, y: 120, note: "Bit tricks, XOR properties and bitmask enumeration over subsets." },
+  { id: "silver", code: "GO", label: "USACO Silver", x: 690, y: 200, note: "The goal: put it all together on real Silver-level problems." },
 ];
 
 export const edges: [string, string][] = [
@@ -30,35 +40,47 @@ export const edges: [string, string][] = [
   ["greedy", "silver"], ["graph", "flood"], ["graph", "tree"], ["flood", "silver"], ["tree", "silver"], ["bs", "silver"], ["bit", "silver"], ["ps", "bit"],
 ];
 
-export const schedule = [
-  { day: 1, title: "Prefix sums", items: ["Prefix sums, difference arrays", "2D prefix sums"] },
-  { day: 2, title: "Sorting", items: ["Custom comparators", "Sweep and event sorting"] },
-  { day: 3, title: "Searching", items: ["Binary search on the answer", "Monotone feasibility checks"] },
-  { day: 4, title: "Two pointers, sets & greedy", items: ["Sliding window invariants", "Ordered sets, maps, exchange arguments"] },
-  { day: 5, title: "Graphs I", items: ["DFS, BFS, components", "Adjacency lists, implicit graphs"] },
-  { day: 6, title: "Graphs II", items: ["Flood fill on grids", "Trees and functional graphs"] },
-  { day: 7, title: "Bitwise", items: ["Bit tricks and XOR", "Bitmask enumeration"] },
+export const topicOutline = [
+  { title: "Prefix sums", items: ["Prefix sums, difference arrays", "2D prefix sums"] },
+  { title: "Sorting", items: ["Custom comparators", "Sweep and event sorting"] },
+  { title: "Searching", items: ["Binary search on the answer", "Monotone feasibility checks"] },
+  { title: "Two pointers, sets & greedy", items: ["Sliding window invariants", "Ordered sets, maps, exchange arguments"] },
+  { title: "Graphs I", items: ["DFS, BFS, components", "Adjacency lists, implicit graphs"] },
+  { title: "Graphs II", items: ["Flood fill on grids", "Trees and functional graphs"] },
+  { title: "Bitwise", items: ["Bit tricks and XOR", "Bitmask enumeration"] },
 ];
 
-export const mentors = [
+export type Mentor = {
+  name: string;
+  href: string;
+  role: string;
+  tag: string;
+  tagline: string;
+  bio: string;
+  photo: string;
+};
+
+export const mentors: Mentor[] = [
   {
     name: "Srivaths P", href: "https://www.sriv.in", role: "intuition & pattern recognition",
-    tag: "INOI Silver · 2× IOITC · CF Candidate Master",
+    tag: "INOI 2023 Silver (top 15 in India) · 2× IOITC · Codeforces Candidate Master",
     tagline: "I focus on the intuition and the pattern recognition for each problem.",
     bio: "INOI 2023 silver medalist (top 15 in India), twice selected for the IOI Training Camp. Former DSA instructor at TLE Eliminators — designed the curriculum and taught 2,000+ students. B.Tech AI, IIT Gandhinagar.",
+    photo: srivathsPhoto.url,
   },
   {
-    name: "Anusha Gupta", href: "https://anusha0808.github.io", role: "approach & thinking process",
-    tag: "EGOI 2023 Bronze · INOI 2023 Bronze · Research in Logic",
+    name: "Anusha Gupta", href: "https://anusha.garden", role: "approach & thinking process",
+    tag: "EGOI 2023 Bronze · INOI 2023 Bronze · Research in logic",
     tagline: "I focus on how to approach a problem and the thinking process behind it.",
     bio: "EGOI 2023 and INOI 2023 bronze medalist. MPRI master's student, research in logic, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
+    photo: anushaPhoto.url,
   },
 ];
 
 export const posts = [
-  { title: "What to think after reading the problem statement", href: "https://anusha0808.github.io/blog/what-to-think-after-reading-the-problem-statement", tag: "problem solving" },
-  { title: "Informatics Olympiad", href: "https://anusha0808.github.io/blog/Informatics-Olympiad", tag: "olympiad" },
-  { title: "European Girls' Olympiad in Informatics (EGOI)", href: "https://anusha0808.github.io/blog/European-Girls-Olympiad-In-Informatics-(EGOI)", tag: "egoi" },
+  { title: "What to think after reading the problem statement", href: "https://anusha.garden/blog/what-to-think-after-reading-the-problem-statement", tag: "problem solving" },
+  { title: "Informatics Olympiad", href: "https://anusha.garden/blog/Informatics-Olympiad", tag: "olympiad" },
+  { title: "European Girls' Olympiad in Informatics (EGOI)", href: "https://anusha.garden/blog/European-Girls-Olympiad-In-Informatics-(EGOI)", tag: "egoi" },
 ];
 
 export const reviews = [
@@ -71,17 +93,19 @@ export const reviews = [
 ];
 
 export const dayFlow = [
-  { time: "0:00–1:15", title: "Live lecture", text: "One core Silver idea, built up from a problem — intuition, constraints and invariants, not just the code." },
-  { time: "1:15–1:30", title: "Break", text: "Fifteen minutes to stretch and reset." },
-  { time: "1:30–3:00", title: "Team problem solving", text: "Small teams tackle two real olympiad problems while we rotate through rooms with hints." },
-  { time: "3:00–3:45", title: "Group debrief", text: "Teams present approaches, edge cases and complexity trade-offs." },
-  { time: "3:45–4:00", title: "Wrap-up", text: "We set the next day's solo practice challenge." },
+  { title: "Live lecture", text: "One core Silver idea, built up from a problem — intuition, constraints and invariants, not just the code." },
+  { title: "Team problem solving", text: "Small teams tackle real olympiad problems while we rotate through rooms with hints." },
+  { title: "Group debrief", text: "Teams present approaches, edge cases and complexity trade-offs." },
+  { title: "Solo practice challenge", text: "A focused problem to try independently before the next session." },
 ];
 
 export const faq = [
-  { q: "Who is this for?", a: "Students making the move from USACO Bronze to Silver — you've passed Bronze, or are close, and want to reach Silver." },
-  { q: "What time are classes?", a: "Daily, 4 hours: 8 AM–12 PM PST · 10 AM–2 PM CST · 11 AM–3 PM EST · 9:30 PM–1:30 AM IST · 5–9 PM CET." },
+  { q: "Who is this for?", a: "Students making the move from USACO Bronze to Silver. You should know basic Python or C++." },
+  { q: "What time are classes?", a: "[Class times for the 14-day camp are still being confirmed.]" },
+  { q: "How large is the group?", a: "Each group has 21 students, working in teams of 3 during problem-solving sessions." },
+  { q: "How much does it cost?", a: "$225 if you register by 12 December, then $250. The price covers the full 14-day camp." },
+  { q: "How do I pay?", a: "[Payment instructions will be added here.]" },
   { q: "Are sessions recorded?", a: "Yes, lectures are recorded so you can rewatch anything you miss." },
   { q: "Is there 1:1 code review?", a: "No. The camp focuses on live teaching and team problem solving rather than individual code review." },
-  { q: "Can I get a refund?", a: "Email us before the camp starts and we'll sort it out." },
+  { q: "Can I get a refund?", a: "Email us before the camp starts to request a refund." },
 ];

@@ -1,12 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { CAMP, schedule } from "./camp";
+import { CAMP } from "./camp";
 
 describe("camp facts", () => {
-  it("costs $200", () => expect(CAMP.price).toBe(200));
-  it("runs 7 days from Dec 26", () => {
-    expect(CAMP.days).toBe(7);
-    expect(schedule).toHaveLength(7);
-    expect(CAMP.startLabel).toBe("Dec 26");
+  it("charges $225 early bird until 12 December", () => {
+    expect(CAMP.earlyBirdPrice).toBe(225);
+    expect(CAMP.earlyBirdDeadline).toBe("12 Dec");
   });
-  it("has 28 hours of teaching", () => expect(CAMP.teachingHours).toBe(28));
+  it("charges the regular $250 price", () => expect(CAMP.price).toBe(250));
+  it("runs 14 days from 23 Dec to 6 Jan", () => {
+    expect(CAMP.days).toBe(14);
+    expect(CAMP.startLabel).toBe("23 Dec");
+    expect(CAMP.dates).toBe("23 Dec – 6 Jan");
+  });
+  it("places 21 students in teams of 3", () => {
+    expect(CAMP.groupSize).toBe(21);
+    expect(CAMP.teamSize).toBe(3);
+  });
+  it("requires basic Python or C++", () => expect(CAMP.prerequisite).toBe("basic Python or C++"));
+  it("includes a mock contest", () => expect(CAMP.mockContest).toBe(true));
+  it("does not retain the old teaching-hours claim", () => expect("teachingHours" in CAMP).toBe(false));
 });
