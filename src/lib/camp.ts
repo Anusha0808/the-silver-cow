@@ -20,7 +20,16 @@ export const CAMP = {
   prerequisite: "basic Python or C++",
   mockContest: true,
   emails: ["anuzrella@gmail.com", "srivathspradeep@gmail.com"],
+  // Public contact address for the free recorded lecture banner.
+  // TODO: swap for hello@thesilvercow.com once that inbox exists.
+  contactEmail: "anuzrella@gmail.com",
 };
+
+export const FREE_LECTURE_MAILTO = `mailto:${CAMP.contactEmail}?subject=${encodeURIComponent(
+  "Free recorded lecture — The Silver Cow",
+)}&body=${encodeURIComponent(
+  "Hi! I'd like to receive the free recorded lecture from The Silver Cow.\n\nName:\nGrade:\nPython or C++:\n",
+)}`;
 
 export function isEarlyBird(date: Date = new Date()): boolean {
   return date < CAMP.earlyBirdEnds;
