@@ -4,6 +4,7 @@ import { TopicGraph } from "@/components/TopicGraph";
 import { Cow } from "@/components/Cow";
 import { MentorCard } from "@/components/MentorCard";
 import { Reviews } from "@/components/Reviews";
+import { FreeLectureBanner } from "@/components/FreeLectureBanner";
 import { CAMP, dayFlow, isEarlyBird, priceOn, faq, mentors, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 
 const description = "The Silver Cow is a 14-day live online competitive programming foundations camp, 23 Dec–6 Jan, for USACO, Codeforces, olympiads and coding interviews. 21 students, teams of 3, mock contest and recordings. $225 early bird until 12 Dec.";
@@ -51,6 +52,8 @@ function Index() {
           <Link to="/syllabus" className="font-mono text-sm text-primary hover:underline">see the syllabus →</Link>
         </div>
       </section>
+
+      <FreeLectureBanner />
 
       <section className="bg-primary text-primary-foreground motion-safe:animate-fade-in">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-8">
