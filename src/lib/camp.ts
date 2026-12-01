@@ -25,6 +25,12 @@ export const CAMP = {
   contactEmail: "anuzrella@gmail.com",
 };
 
+export const DISCOUNT_MAILTO = `mailto:${CAMP.contactEmail}?subject=${encodeURIComponent(
+  "Discount request — The Silver Cow",
+)}&body=${encodeURIComponent(
+  "Hi! We're interested in the camp and would like to ask about a bigger discount.\n\nStudent name:\nGrade:\nAnything you'd like us to know:\n",
+)}`;
+
 export const FREE_LECTURE_MAILTO = `mailto:${CAMP.contactEmail}?subject=${encodeURIComponent(
   "Free recorded lecture — The Silver Cow",
 )}&body=${encodeURIComponent(
