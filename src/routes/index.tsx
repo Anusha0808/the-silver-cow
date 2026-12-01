@@ -5,6 +5,7 @@ import { Cow } from "@/components/Cow";
 import { MentorCard } from "@/components/MentorCard";
 import { Reviews } from "@/components/Reviews";
 import { FreeLectureBanner } from "@/components/FreeLectureBanner";
+import { DiscountNote } from "@/components/DiscountNote";
 import { CAMP, dayFlow, isEarlyBird, priceOn, faq, mentors, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 
 const description = "The Silver Cow is a 14-day live online competitive programming foundations camp, 23 Dec–6 Jan, for USACO, Codeforces, olympiads and coding interviews. 21 students, teams of 3, mock contest and recordings. $225 early bird until 12 Dec.";
@@ -67,6 +68,7 @@ function Index() {
             <div>
               <p className="text-5xl font-bold">${priceOn()}</p>
               {isEarlyBird() && <p className="mt-1 font-mono text-xs">early bird until {CAMP.earlyBirdDeadline}</p>}
+              <DiscountNote className="mt-2" />
             </div>
           </div>
         </div>
@@ -179,6 +181,7 @@ function Index() {
           <div className="text-center md:text-right">
             <p className="text-6xl font-bold">${priceOn()} {isEarlyBird() && <span className="text-2xl line-through opacity-70">${CAMP.price}</span>}</p>
             <p className="mt-2 font-mono text-xs">{isEarlyBird() && `early bird till ${CAMP.earlyBirdDeadline} · `}{CAMP.dates} · {CAMP.days} days</p>
+            <DiscountNote className="mt-3" />
             <Link to="/register" className="mt-6 inline-block rounded bg-background px-8 py-4 font-medium text-primary">Register now</Link>
           </div>
         </div>

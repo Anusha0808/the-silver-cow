@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ChangeEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteShell } from "@/components/SiteShell";
+import { DiscountNote } from "@/components/DiscountNote";
 import { CAMP, isEarlyBird, priceOn, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 import { DISCOVERY_SOURCES, submitRegistration } from "@/lib/registrations.functions";
 
@@ -63,6 +64,7 @@ function Register() {
           <p className="font-mono text-xs uppercase tracking-wider">enrollment · live online</p>
           <p className="mt-4 text-6xl font-bold">${priceOn()} {isEarlyBird() && <span className="text-2xl line-through opacity-70">${CAMP.price}</span>}</p>
           {isEarlyBird() && <p className="mt-2 font-mono text-xs">early bird until {CAMP.earlyBirdDeadline} · ${CAMP.price} afterwards</p>}
+          <DiscountNote className="mt-3" />
           <ul className="mt-7 space-y-3 text-sm">
             <li>▸ {CAMP.dates} · {CAMP.days} days</li>
             <li>▸ {CAMP.groupSize} students per group, teams of {CAMP.teamSize}</li>
