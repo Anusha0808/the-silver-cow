@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteShell } from "@/components/SiteShell";
 import { DiscountNote } from "@/components/DiscountNote";
-import { CAMP, isEarlyBird, priceOn, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
+import { CAMP, FREE_LECTURE_MAILTO, isEarlyBird, priceOn, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 import { DISCOVERY_SOURCES, submitRegistration } from "@/lib/registrations.functions";
 
 const description = "Register for The Silver Cow's live online competitive programming foundations camp, 23 Dec–6 Jan. 14 days, 21 students per group, $225 early bird until 12 Dec, then $250.";
@@ -59,6 +59,7 @@ function Register() {
 
   return (
     <SiteShell>
+      <NewHere />
       <section className="mx-auto grid max-w-6xl items-start gap-8 px-6 py-10 md:grid-cols-[0.8fr_1.2fr] motion-safe:animate-fade-in">
         <aside className="rounded-lg bg-primary p-8 text-primary-foreground md:sticky md:top-20">
           <p className="font-mono text-xs uppercase tracking-wider">enrollment · live online</p>
@@ -127,5 +128,35 @@ function Register() {
         </form>
       </section>
     </SiteShell>
+  );
+}
+
+/** Shown above the form for visitors (often from ads) who land here without knowing the camp. */
+function NewHere() {
+  // Keep UTM/ad params when sending visitors to the home page, so analytics still attributes them.
+  const [homeHref, setHomeHref] = useState("/");
+  useEffect(() => {
+    setHomeHref(`/${window.location.search}`);
+  }, []);
+
+  return (
+    <section className="mx-auto max-w-6xl px-6 pt-2">
+      <div className="flex flex-col gap-4 rounded-lg border border-primary bg-secondary p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-wider text-primary">new here?</p>
+          <p className="mt-1 text-base font-medium text-foreground">
+            A {CAMP.days}-day live online winter camp where two olympiad medalists teach the foundations of competitive programming, and you solve problems in teams.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+          <a href={homeHref} className="rounded bg-primary px-5 py-3 text-center font-medium text-primary-foreground hover:opacity-90">
+            See what the camp is about →
+          </a>
+          <a href={FREE_LECTURE_MAILTO} className="text-center font-mono text-xs text-primary underline underline-offset-4">
+            or get a free recorded lecture
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }
