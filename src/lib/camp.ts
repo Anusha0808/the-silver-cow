@@ -1,9 +1,10 @@
 import anushaPhoto from "@/assets/anusha-gupta.jpg.asset.json";
 import srivathsPhoto from "@/assets/srivaths-p.jpg.asset.json";
-import shareImage from "@/assets/silver-cow-share.png.asset.json";
 
 export const SITE_URL = "https://thesilvercow.com";
-export const SHARE_IMAGE_URL = `${SITE_URL}${shareImage.url}`;
+// Social share (og:image) card, 1200x630. Served from public/. Rename the file when
+// the image changes so Facebook and others fetch the new one instead of a cached copy.
+export const SHARE_IMAGE_URL = `${SITE_URL}/share-winter-camp.png`;
 
 export const CAMP = {
   name: "The Silver Cow",
