@@ -59,25 +59,38 @@ function Index() {
               <a href="#free-trial" className="btn-outline px-6 py-3 text-base">Free trial class, {TRIAL_CLASS.shortDate}</a>
             )}
           </div>
-          <p className="mt-6 font-mono text-sm">
-            <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_PUZZLE_EVENT))} className="text-primary underline-offset-4 hover:underline">
-              try the chessboard puzzle ♞
-            </button>
-            {puzzle && <> <span className="text-border">/</span> <Link to="/puzzles" className="text-primary underline-offset-4 hover:underline">puzzle of the week →</Link></>}
-          </p>
+          {puzzle && (
+            <p className="mt-6 font-mono text-sm">
+              <Link to="/puzzles" className="text-primary underline-offset-4 hover:underline">puzzle of the week →</Link>
+            </p>
+          )}
         </div>
-        <figure className="relative mx-auto w-full max-w-[220px] rotate-2 sm:max-w-[300px] rounded-lg border border-border bg-card p-3 pb-4 lift transition-transform duration-300 hover:rotate-0">
+        {/* Taped index card: the chessboard puzzle as the hero picture. */}
+        <div className="relative mx-auto w-full max-w-[260px] rotate-2 rounded-lg border border-border bg-card p-5 sm:max-w-[300px] lift transition-transform duration-300 hover:rotate-0">
           <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-3 rounded-sm bg-secondary/90" />
-          <img
-            src="/egoi-2023-medal.jpg"
-            alt="Anusha Gupta holding the Indian flag and wearing her EGOI 2023 bronze medal"
-            width="504"
-            height="700"
-            className="w-full rounded object-cover"
-          />
-          <figcaption className="px-1 pt-3 font-mono text-xs text-foreground">EGOI 2023 · bronze medal</figcaption>
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">warm-up · 30 seconds</p>
+          <div className="mt-3 grid grid-cols-8 overflow-hidden rounded border-2 border-ink" aria-hidden>
+            {Array.from({ length: 64 }, (_, k) => {
+              const r = Math.floor(k / 8), c = k % 8;
+              const cut = k === 0 || k === 63;
+              return (
+                <span
+                  key={k}
+                  className={`aspect-square ${cut ? "bg-background bg-[repeating-linear-gradient(45deg,transparent_0_4px,var(--border)_4px_5px)]" : (r + c) % 2 ? "bg-ink" : "bg-card"}`}
+                />
+              );
+            })}
+          </div>
+          <p className="mt-4 text-lg font-bold leading-snug text-foreground">Cut two opposite corners off a chessboard. Can 31 dominoes cover the rest?</p>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_PUZZLE_EVENT))}
+            className="mt-4 font-mono text-sm font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            try it ♞ →
+          </button>
           <Cow className="absolute -bottom-7 -right-7 h-16 w-20 rotate-12 rounded-full border-2 border-primary bg-card p-2 text-primary lift" />
-        </figure>
+        </div>
       </section>
 
       {/* 2. The facts, once */}
