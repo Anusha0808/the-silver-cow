@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAMP, isEarlyBird, priceOn } from "./camp";
+import { CAMP, isEarlyBird, priceOn, seatsLeft } from "./camp";
 
 describe("camp facts", () => {
   it("charges $225 early bird until 12 December", () => {
@@ -25,4 +25,16 @@ describe("camp facts", () => {
     expect(isEarlyBird(new Date("2026-12-14T00:00:00Z"))).toBe(false);
     expect(priceOn(new Date("2026-12-14T00:00:00Z"))).toBe(250);
   });
+});
+
+describe("seats left", () => {
+  it("is hidden until both numbers are filled in", () => {
+    expect(seatsLeft({ total: null, taken: null })).toBeNull();
+    expect(seatsLeft({ total: 21, taken: null })).toBeNull();
+  });
+  it("counts down and never goes below zero", () => {
+    expect(seatsLeft({ total: 21, taken: 15 })).toBe(6);
+    expect(seatsLeft({ total: 21, taken: 25 })).toBe(0);
+  });
+  it("ships hidden", () => expect(seatsLeft()).toBeNull());
 });

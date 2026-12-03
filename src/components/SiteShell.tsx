@@ -6,6 +6,8 @@ import { CAMP, FREE_LECTURE_MAILTO, isEarlyBird, isTrialOpen, priceOn, TRIAL_CLA
 const nav = [
   { to: "/about", label: "who are we" },
   { to: "/syllabus", label: "syllabus" },
+  { to: "/puzzles", label: "puzzle of the week" },
+  { to: "/parents", label: "parents" },
   { to: "/blog", label: "blog" },
   { to: "/register", label: "register" },
 ] as const;
@@ -33,7 +35,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       {children}
       <footer className="mt-10 border-t border-border bg-background px-6 py-8 text-center font-mono text-xs text-muted-foreground">
         <Cow className="mx-auto mb-3 h-8 w-10 text-primary" />
-        The Silver Cow — competitive programming foundations winter camp · {CAMP.dates} · <Link to="/blog" className="underline">blog</Link> · USACO and Codeforces are trademarks of their owners; this camp is independent.
+        The Silver Cow — competitive programming foundations winter camp · {CAMP.dates} · <Link to="/puzzles" className="underline">puzzle of the week</Link> · <Link to="/parents" className="underline">for parents</Link> · <Link to="/blog" className="underline">blog</Link> · USACO and Codeforces are trademarks of their owners; this camp is independent.
       </footer>
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-primary bg-background p-3 md:hidden">
         <Link to="/register" className="block rounded bg-primary px-4 py-3 text-center font-medium text-primary-foreground">
