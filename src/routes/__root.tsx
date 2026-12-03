@@ -83,6 +83,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "color-scheme", content: "only light" },
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // Google Search Console ownership check. Keep it, or the site loses verification.
+      { name: "google-site-verification", content: "hmGWzNWStr3bkM2QvYFzFZN7jG-PDV04fXQFp8Ry2pY" },
       { title: "The Silver Cow" },
       { name: "description", content: "A 14-day live online competitive programming foundations camp, 23 Dec–6 Jan, for USACO, Codeforces, olympiads and coding interviews." },
     ],
