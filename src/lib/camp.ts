@@ -139,16 +139,16 @@ export type Mentor = {
 export const mentors: Mentor[] = [
   {
     name: "Srivaths P", href: "https://www.sriv.in", role: "intuition & pattern recognition",
-    tag: "INOI 2023 Silver (top 15 in India) · 2× IOITC · Codeforces Candidate Master",
+    tag: "INOI 2023 Silver (top 15 in India) · IOITC · Codeforces Candidate Master",
     tagline: "I focus on the intuition and the pattern recognition for each problem.",
-    bio: "INOI 2023 silver medalist (top 15 in India), twice selected for the IOI Training Camp. Former DSA instructor at TLE Eliminators — designed the curriculum and taught 2,000+ students. B.Tech AI, IIT Gandhinagar.",
+    bio: "INOI 2023 silver medalist (top 15 in India), selected for the IOI Training Camp. Former DSA instructor at TLE Eliminators — designed the curriculum and taught 2,000+ students. B.Tech AI, IIT Gandhinagar.",
     photo: srivathsPhoto.url,
   },
   {
     name: "Anusha Gupta", href: "https://anusha.garden", role: "approach & thinking process",
-    tag: "EGOI 2023 Bronze · INOI 2023 Bronze · Research in logic",
+    tag: "EGOI 2023 Bronze · INOI 2023 Bronze · IOITC",
     tagline: "I focus on how to approach a problem and the thinking process behind it.",
-    bio: "EGOI 2023 and INOI 2023 bronze medalist. MPRI master's student, research in logic, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
+    bio: "EGOI 2023 and INOI 2023 bronze medalist, selected for the IOI Training Camp. MPRI master's student, research in logic, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
     photo: anushaPhoto.url,
   },
 ];
@@ -217,7 +217,7 @@ export type ParentQuestion = { q: string; a: string | null };
 
 export const parentFaq: ParentQuestion[] = [
   { q: "How much does it cost?", a: `$${CAMP.earlyBirdPrice} per student if you register by ${CAMP.earlyBirdDeadline}, then $${CAMP.price}. That covers the full ${CAMP.days}-day camp: live lectures, team problem solving, recordings and the mock contest with review. If the price is a problem for your family, email us and we'll figure something out.` },
-  { q: "Who teaches?", a: "Both mentors teach every session live: Srivaths P (INOI 2023 silver, twice selected for the IOI Training Camp, taught 2,000+ students at TLE Eliminators) and Anusha Gupta (EGOI 2023 and INOI 2023 bronze, MPRI master's student in Paris)." },
+  { q: "Who teaches?", a: "Both mentors teach every session live: Srivaths P (INOI 2023 silver, taught 2,000+ students at TLE Eliminators) and Anusha Gupta (EGOI 2023 and INOI 2023 bronze, MPRI master's student in Paris). Both were selected for the IOI Training Camp." },
   { q: "Is it the right level for my child?", a: `It's for students who can already write basic programs in ${CAMP.prerequisite} and want to get good at contest problems. It isn't designed for complete beginners to programming. Not sure? The quiz on the home page takes a minute, and the free class is a good way to find out.` },
   { q: "What age or grade is it for?", a: null },
   { q: "How do classes run online, and is it safe?", a: null },

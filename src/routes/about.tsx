@@ -3,7 +3,7 @@ import { MentorCard } from "@/components/MentorCard";
 import { SiteShell } from "@/components/SiteShell";
 import { mentors, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 
-const description = "Meet Srivaths P (INOI 2023 Silver, top 15 in India, 2× IOITC) and Anusha Gupta (EGOI 2023 Bronze, INOI 2023 Bronze), the medalists teaching The Silver Cow.";
+const description = "Meet Srivaths P (INOI 2023 Silver, top 15 in India) and Anusha Gupta (EGOI 2023 Bronze, INOI 2023 Bronze), both selected for the IOI Training Camp, the medalists teaching The Silver Cow.";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
