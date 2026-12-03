@@ -47,14 +47,15 @@ export const TRIAL_CLASS = {
   // Start time of the trial class, in UTC. Leave null until it's decided: the home page
   // countdown then counts days to 13 Dec. Once set (e.g. new Date("2026-12-13T16:00:00Z")
   // for 8 AM PST), it counts down to the minute.
-  startsAt: null as Date | null,
+  startsAt: new Date("2026-12-13T16:00:00Z") as Date | null,
+  timeLabel: "5 PM CET · 11 AM EST · 8 AM PST · 9:30 PM IST",
 };
 
 // Seats left in the camp. Leave both null to hide the "seats left" line everywhere.
 // Only fill these in with real numbers, and update `taken` as seats are paid for.
 export const SEATS = {
-  total: null as number | null,
-  taken: null as number | null,
+  total: 21 as number | null,
+  taken: 0 as number | null,
 };
 
 /** Seats still free, or null when the numbers haven't been filled in (then nothing is shown). */
@@ -219,8 +220,8 @@ export const parentFaq: ParentQuestion[] = [
   { q: "How much does it cost?", a: `$${CAMP.earlyBirdPrice} per student if you register by ${CAMP.earlyBirdDeadline}, then $${CAMP.price}. That covers the full ${CAMP.days}-day camp: live lectures, team problem solving, recordings and the mock contest with review. If the price is a problem for your family, email us and we'll figure something out.` },
   { q: "Who teaches?", a: "Both mentors teach every session live: Srivaths P (INOI 2023 silver, twice selected for the IOI Training Camp, taught 2,000+ students at TLE Eliminators) and Anusha Gupta (EGOI 2023 and INOI 2023 bronze, MPRI master's student in Paris)." },
   { q: "Is it the right level for my child?", a: `It's for students who can already write basic programs in ${CAMP.prerequisite} and want to get good at contest problems. It isn't designed for complete beginners to programming. Not sure? The quiz on the home page takes a minute, and the free class is a good way to find out.` },
-  { q: "What age or grade is it for?", a: null },
-  { q: "How do classes run online, and is it safe?", a: null },
+  { q: "What age or grade is it for?", a: "Students in grades 8 to 12 who already know basic Python or C++." },
+  { q: "How do classes run online?", a: "Live on Zoom, taught by both mentors. For team problem solving, each team of 3 works in its own breakout room while the mentors rotate through the rooms with hints." },
   { q: "Are classes recorded?", a: "Yes. Every lecture is recorded, so students can rewatch anything they missed or want to go over again." },
   { q: "What if my child misses a class?", a: "They can watch the recording of the lecture before the next class. Each day ends by setting a solo practice challenge, so they can catch up on that too." },
   { q: "How big are the groups?", a: `${CAMP.groupSize} students per group, solving problems in teams of ${CAMP.teamSize}. Small teams mean everyone has to talk through their thinking.` },
