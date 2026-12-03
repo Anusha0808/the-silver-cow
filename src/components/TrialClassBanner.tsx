@@ -10,9 +10,10 @@ export function TrialClassBanner() {
           <p className="font-mono text-xs uppercase tracking-wider text-primary">free · live online · {TRIAL_CLASS.dateLabel}</p>
           <h2 className="mt-3 text-3xl font-bold leading-tight md:text-4xl">Join a free live trial class on {TRIAL_CLASS.dateLabel}.</h2>
           <p className="mt-3 text-lg">
-            Solve real contest problems with both mentors, live, before you decide on the camp. It's free, and we'll email you the time and the joining link.
+            Solve real contest problems with both mentors, live, before you decide on the camp. It's free, and we'll email you the joining link.
           </p>
-          <div className="mt-5"><TrialCountdown /></div>
+          <p className="mt-3 font-mono text-sm font-semibold text-foreground">{TRIAL_CLASS.shortDate} · {TRIAL_CLASS.timeLabel}</p>
+          <div className="mt-4"><TrialCountdown /></div>
         </div>
         <div className="flex shrink-0 flex-col items-start gap-2 md:items-end">
           <Link
