@@ -8,7 +8,11 @@ import { FreeLectureBanner } from "@/components/FreeLectureBanner";
 import { TrialClassBanner } from "@/components/TrialClassBanner";
 import { OPEN_PUZZLE_EVENT, PuzzleIntro } from "@/components/PuzzleIntro";
 import { DiscountNote } from "@/components/DiscountNote";
-import { CAMP, dayFlow, isEarlyBird, isTrialOpen, priceOn, TRIAL_CLASS, faq, mentors, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
+import { CampQuiz } from "@/components/CampQuiz";
+import { SampleDay } from "@/components/SampleDay";
+import { SeatsLeft } from "@/components/SeatsLeft";
+import { currentPuzzle } from "@/lib/puzzles";
+import { CAMP, isEarlyBird, isTrialOpen, priceOn, TRIAL_CLASS, faq, mentors, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 
 const description = "The Silver Cow is a 14-day live online competitive programming foundations camp, 23 Dec–6 Jan, for USACO, Codeforces, olympiads and coding interviews. 21 students, teams of 3, mock contest and recordings. $225 early bird until 12 Dec.";
 
@@ -57,6 +61,7 @@ function Index() {
           <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_PUZZLE_EVENT))} className="font-mono text-sm text-primary hover:underline">
             try the chessboard puzzle ♞
           </button>
+          {currentPuzzle() && <Link to="/puzzles" className="font-mono text-sm text-primary hover:underline">puzzle of the week →</Link>}
         </div>
         {isTrialOpen() && (
           <p className="mt-4 font-mono text-sm text-foreground">
@@ -80,6 +85,7 @@ function Index() {
               <p className="text-5xl font-bold">${priceOn()}</p>
               {isEarlyBird() && <p className="mt-1 font-mono text-xs">early bird until {CAMP.earlyBirdDeadline}</p>}
               <DiscountNote className="mt-2" />
+              <SeatsLeft className="mt-2" />
             </div>
           </div>
         </div>
@@ -103,6 +109,8 @@ function Index() {
         </p>
       </section>
 
+      <CampQuiz />
+
       <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-4xl font-bold">Meet us</h2>
@@ -122,19 +130,7 @@ function Index() {
         <div className="mt-6"><TopicGraph /></div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
-        <h2 className="text-4xl font-bold">How a day works</h2>
-        <p className="mt-2">Four connected parts across the 14-day camp. Daily class times will be confirmed soon.</p>
-        <ol className="mt-8 grid gap-8 md:grid-cols-4">
-          {dayFlow.map((part, index) => (
-            <li key={part.title} className="border-t-2 border-primary pt-5">
-              <span className="font-mono text-xs text-primary">0{index + 1}</span>
-              <h3 className="mt-2 text-2xl font-semibold">{part.title}</h3>
-              <p className="mt-2">{part.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <SampleDay />
 
       <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
         <div className="grid gap-8 rounded-lg bg-secondary p-8 md:grid-cols-2 md:p-12">
@@ -151,7 +147,10 @@ function Index() {
 
       <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
         <p className="font-mono text-xs uppercase tracking-wider text-primary">for parents</p>
-        <h2 className="mt-3 text-4xl font-bold">A small, structured live camp.</h2>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="mt-3 text-4xl font-bold">A small, structured live camp.</h2>
+          <Link to="/parents" className="font-mono text-sm text-primary hover:underline">all parent questions →</Link>
+        </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Who it's for", "Students who know basic Python or C++ and want to get into competitive programming."],
@@ -193,6 +192,7 @@ function Index() {
             <p className="text-6xl font-bold">${priceOn()} {isEarlyBird() && <span className="text-2xl line-through opacity-70">${CAMP.price}</span>}</p>
             <p className="mt-2 font-mono text-xs">{isEarlyBird() && `early bird till ${CAMP.earlyBirdDeadline} · `}{CAMP.dates} · {CAMP.days} days</p>
             <DiscountNote className="mt-3" />
+            <SeatsLeft className="mt-2" />
             <Link to="/register" className="mt-6 inline-block rounded bg-background px-8 py-4 font-medium text-primary">Register now</Link>
           </div>
         </div>

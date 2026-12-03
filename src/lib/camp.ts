@@ -44,7 +44,44 @@ export const TRIAL_CLASS = {
   dateLabel: "13 December",
   shortDate: "13 Dec",
   ends: new Date("2026-12-14T12:00:00Z"),
+  // Start time of the trial class, in UTC. Leave null until it's decided: the home page
+  // countdown then counts days to 13 Dec. Once set (e.g. new Date("2026-12-13T16:00:00Z")
+  // for 8 AM PST), it counts down to the minute.
+  startsAt: null as Date | null,
 };
+
+// Seats left in the camp. Leave both null to hide the "seats left" line everywhere.
+// Only fill these in with real numbers, and update `taken` as seats are paid for.
+export const SEATS = {
+  total: null as number | null,
+  taken: null as number | null,
+};
+
+/** Seats still free, or null when the numbers haven't been filled in (then nothing is shown). */
+export function seatsLeft(seats: { total: number | null; taken: number | null } = SEATS): number | null {
+  if (seats.total === null || seats.taken === null) return null;
+  return Math.max(0, seats.total - seats.taken);
+}
+
+// Daily class times, from the camp brief. 8 AM PST is 16:00 UTC in December.
+export const CLASS_START_UTC_HOUR = 16;
+export const CLASS_HOURS = 4;
+export const classTimes = [
+  ["PST", "8 AM – 12 PM"],
+  ["CST", "10 AM – 2 PM"],
+  ["EST", "11 AM – 3 PM"],
+  ["CET", "5 PM – 9 PM"],
+  ["IST", "9:30 PM – 1:30 AM"],
+] as const;
+
+const TRIAL_DAY = { year: 2026, month: 11, day: 13 }; // 13 Dec 2026 (month is 0-based)
+
+/** Whole days from the visitor's local today to 13 Dec in their own calendar. */
+export function daysUntilTrial(now: Date): number {
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const trial = Date.UTC(TRIAL_DAY.year, TRIAL_DAY.month, TRIAL_DAY.day);
+  return Math.round((trial - today) / 86_400_000);
+}
 
 export function isTrialOpen(date: Date = new Date()): boolean {
   return date < TRIAL_CLASS.ends;
@@ -150,19 +187,45 @@ export const reviews: Review[] = [
   },
 ];
 
-export const dayFlow = [
-  { title: "Live lecture", text: "One core idea, built up from a problem — intuition, constraints and invariants, not just the code." },
-  { title: "Team problem solving", text: "Small teams tackle real olympiad problems while we rotate through rooms with hints." },
-  { title: "Group debrief", text: "Teams present approaches, edge cases and complexity trade-offs." },
-  { title: "Solo practice challenge", text: "A focused problem to try independently before the next session." },
-];
+// One example day from the brief's daily schedule, shown as "A sample day" on the home page.
+// minutes = when the part starts, counted from the start of class.
+export const sampleDay = {
+  day: 9,
+  topic: "Binary search on the answer",
+  parts: [
+    { minutes: 0, length: "1 h 15", title: "Live lecture", text: "We start from a problem: what's the smallest daily ration that finishes the hay in time? Guess, check, halve the range, and see why it works." },
+    { minutes: 75, length: "15 min", title: "Break", text: "Stretch, snack, look away from the screen." },
+    { minutes: 90, length: "1 h 30", title: "Team problem solving", text: "Your team of 3 gets two real olympiad problems. Both mentors rotate through the rooms with hints and questions, not answers." },
+    { minutes: 180, length: "45 min", title: "Group debrief", text: "Teams present their approaches, the edge cases they hit and the complexity of their solutions." },
+    { minutes: 225, length: "15 min", title: "Wrap-up", text: "We set tomorrow's solo practice challenge, so you can try it on your own first." },
+  ],
+};
 
 export const faq = [
   { q: "Who is this for?", a: "Students who can write basic Python or C++ and want to learn how to solve competitive programming problems, whether for USACO, Codeforces, olympiads and coding interviews." },
-  { q: "What time are classes?", a: "[Class times for the 14-day camp are still being confirmed.]" },
+  { q: "What time are classes?", a: "4 hours a day: 8 AM – 12 PM PST, which is 11 AM – 3 PM EST, 5 – 9 PM CET and 9:30 PM – 1:30 AM IST." },
   { q: "How large is the group?", a: "Each group has 21 students, working in teams of 3 during problem-solving sessions." },
   { q: "How much does it cost?", a: "$225 if you register by 12 December, then $250. The price covers the full 14-day camp." },
   { q: "Are sessions recorded?", a: "Yes, lectures are recorded so you can rewatch anything you miss." },
   { q: "Is there 1:1 code review?", a: "No. The camp focuses on live teaching and team problem solving rather than individual code review." },
   { q: "Can I get a refund?", a: "Email us before the camp starts to request a refund." },
+];
+
+// Parent FAQ on /parents. Only facts from the camp brief and this file.
+// An entry with `a: null` is hidden until the answer is filled in.
+export type ParentQuestion = { q: string; a: string | null };
+
+export const parentFaq: ParentQuestion[] = [
+  { q: "How much does it cost?", a: `$${CAMP.earlyBirdPrice} per student if you register by ${CAMP.earlyBirdDeadline}, then $${CAMP.price}. That covers the full ${CAMP.days}-day camp: live lectures, team problem solving, recordings and the mock contest with review. If the price is a problem for your family, email us and we'll figure something out.` },
+  { q: "Who teaches?", a: "Both mentors teach every session live: Srivaths P (INOI 2023 silver, twice selected for the IOI Training Camp, taught 2,000+ students at TLE Eliminators) and Anusha Gupta (EGOI 2023 and INOI 2023 bronze, MPRI master's student in Paris)." },
+  { q: "Is it the right level for my child?", a: `It's for students who can already write basic programs in ${CAMP.prerequisite} and want to get good at contest problems. It isn't designed for complete beginners to programming. Not sure? The quiz on the home page takes a minute, and the free class is a good way to find out.` },
+  { q: "What age or grade is it for?", a: null },
+  { q: "How do classes run online, and is it safe?", a: null },
+  { q: "Are classes recorded?", a: "Yes. Every lecture is recorded, so students can rewatch anything they missed or want to go over again." },
+  { q: "What if my child misses a class?", a: "They can watch the recording of the lecture before the next class. Each day ends by setting a solo practice challenge, so they can catch up on that too." },
+  { q: "How big are the groups?", a: `${CAMP.groupSize} students per group, solving problems in teams of ${CAMP.teamSize}. Small teams mean everyone has to talk through their thinking.` },
+  { q: "What time are classes?", a: "4 hours a day: 8 AM – 12 PM PST, which is 11 AM – 3 PM EST, 5 – 9 PM CET and 9:30 PM – 1:30 AM IST." },
+  { q: "How do we pay?", a: null },
+  { q: "Can we get a refund?", a: "Yes. Email us before the camp starts to request a refund." },
+  { q: "Is there 1:1 code review?", a: "No. The camp focuses on live teaching and team problem solving rather than individual code review." },
 ];

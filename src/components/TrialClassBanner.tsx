@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { TRIAL_CLASS } from "@/lib/camp";
+import { TrialCountdown } from "@/components/TrialCountdown";
 
 export function TrialClassBanner() {
   return (
@@ -11,6 +12,7 @@ export function TrialClassBanner() {
           <p className="mt-3 text-lg">
             Solve real contest problems with both mentors, live, before you decide on the camp. It's free, and we'll email you the time and the joining link.
           </p>
+          <div className="mt-5"><TrialCountdown /></div>
         </div>
         <div className="flex shrink-0 flex-col items-start gap-2 md:items-end">
           <Link
