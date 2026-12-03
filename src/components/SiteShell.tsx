@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Cow } from "@/components/Cow";
-import { CAMP, FREE_LECTURE_MAILTO, isEarlyBird, priceOn } from "@/lib/camp";
+import { CAMP, FREE_LECTURE_MAILTO, isEarlyBird, isTrialOpen, priceOn, TRIAL_CLASS } from "@/lib/camp";
 
 const nav = [
   { to: "/about", label: "who are we" },
@@ -16,7 +16,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <div className="sticky top-0 z-20 bg-primary px-4 py-2 text-center font-mono text-xs text-primary-foreground">
         Competitive programming winter camp · {CAMP.dates} · {CAMP.days} days · {isEarlyBird() ? `$${CAMP.earlyBirdPrice} early bird till ${CAMP.earlyBirdDeadline}` : `$${CAMP.price}`} ·{" "}
         <Link to="/register" className="font-semibold underline underline-offset-4">register</Link> ·{" "}
-        <a href={FREE_LECTURE_MAILTO} className="font-semibold underline underline-offset-4">free recorded lecture</a>
+        {isTrialOpen() ? (
+          <Link to="/register" search={{ trial: 1 }} className="font-semibold underline underline-offset-4">free live class {TRIAL_CLASS.shortDate}</Link>
+        ) : (
+          <a href={FREE_LECTURE_MAILTO} className="font-semibold underline underline-offset-4">free recorded lecture</a>
+        )}
       </div>
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 font-mono text-sm">
         <Link to="/" className="flex items-center gap-2 font-semibold text-foreground"><Cow className="h-7 w-9 text-primary" />the_silver_cow</Link>
