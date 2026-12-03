@@ -6,7 +6,7 @@ export function MentorCard({ mentor, detailed = false }: { mentor: Mentor; detai
       href={mentor.href}
       target="_blank"
       rel="noreferrer"
-      className="offset-shadow group block rounded-lg border border-primary bg-card p-4"
+      className="lift group block rounded-xl border border-border bg-card p-4 transition-transform duration-200 hover:-translate-y-1"
     >
       <img
         src={mentor.photo}
@@ -14,10 +14,10 @@ export function MentorCard({ mentor, detailed = false }: { mentor: Mentor; detai
         width="1000"
         height="1000"
         loading="lazy"
-        className="aspect-[4/3] w-full rounded object-cover"
+        className="aspect-[4/3] w-full rounded-lg object-cover"
       />
       <div className="p-2 pt-5">
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">{mentor.role}</p>
+        <p className="eyebrow">{mentor.role}</p>
         <h3 className="mt-2 text-3xl font-semibold text-foreground group-hover:underline">{mentor.name} ↗</h3>
         <p className="mt-3 text-lg font-medium italic leading-snug text-foreground">{mentor.tagline}</p>
         <div className="mt-4 flex flex-wrap gap-1.5">

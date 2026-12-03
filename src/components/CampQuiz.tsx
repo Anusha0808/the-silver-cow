@@ -51,9 +51,9 @@ export function CampQuiz() {
   return (
     <section
       id="quiz"
-      className="mx-auto max-w-3xl scroll-mt-16 px-6 py-14 motion-safe:animate-fade-in"
+      className="mx-auto max-w-3xl scroll-mt-16 px-6 py-20 motion-safe:animate-fade-in"
     >
-      <p className="font-mono text-xs uppercase tracking-wider text-primary">
+      <p className="eyebrow">
         3 questions · 1 minute
       </p>
       <h2 className="mt-3 text-4xl font-bold">Is this camp for me?</h2>
@@ -96,7 +96,7 @@ export function CampQuiz() {
           </div>
         ) : quizVerdict(answers) === "ready" ? (
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-primary">your result</p>
+            <p className="eyebrow">your result</p>
             <h3 className="mt-2 text-3xl font-bold">You're Bronze-ready. Join us!</h3>
             <p className="mt-3">
               You can already write code, so the camp will teach you the next part: how to turn a
@@ -122,7 +122,7 @@ export function CampQuiz() {
           </div>
         ) : (
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-primary">your result</p>
+            <p className="eyebrow">your result</p>
             <h3 className="mt-2 text-3xl font-bold">
               Start with the free {isTrialOpen() ? "class" : "lecture"}.
             </h3>

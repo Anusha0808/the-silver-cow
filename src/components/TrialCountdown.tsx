@@ -7,7 +7,7 @@ function Unit({ value, label }: { value: number; label: string }) {
       <p className="font-mono text-3xl font-bold tabular-nums text-primary">
         {String(value).padStart(2, "0")}
       </p>
-      <p className="font-mono text-[10px] uppercase tracking-wider">{label}</p>
+      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{label}</p>
     </div>
   );
 }
@@ -33,7 +33,7 @@ export function TrialCountdown() {
     const left = startsAt.getTime() - now.getTime();
     if (left <= 0)
       return (
-        <p className="font-mono text-sm font-semibold text-primary">
+        <p className="font-mono text-sm font-semibold text-current">
           The trial class is on now. Check your email for the link.
         </p>
       );
@@ -52,7 +52,7 @@ export function TrialCountdown() {
   if (days < 0) return null;
   if (days === 0)
     return (
-      <p className="font-mono text-sm font-semibold text-primary">
+      <p className="font-mono text-sm font-semibold text-current">
         It's today! Check your email for the time and link.
       </p>
     );

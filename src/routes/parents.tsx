@@ -30,7 +30,7 @@ function Parents() {
   return (
     <SiteShell>
       <section className="mx-auto max-w-3xl px-6 py-10 motion-safe:animate-fade-in">
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">for parents</p>
+        <p className="eyebrow">for parents</p>
         <h1 className="mt-3 text-5xl font-bold">Questions parents ask us</h1>
         <p className="mt-4 text-lg">
           A {CAMP.days}-day live online camp, {CAMP.dates}, taught by two olympiad medalists in a

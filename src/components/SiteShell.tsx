@@ -29,7 +29,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="underline-offset-4 hover:underline" activeProps={{ className: "text-primary underline" }}>{n.label}</Link>
           ))}
-          <Link to="/register" className="rounded bg-primary px-3 py-1.5 font-medium text-primary-foreground hover:opacity-90">register</Link>
+          <Link to="/register" className="btn-primary px-3.5 py-1.5 text-sm">register</Link>
         </nav>
       </header>
       {children}

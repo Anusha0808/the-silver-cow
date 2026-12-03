@@ -28,7 +28,7 @@ function About() {
   return (
     <SiteShell>
       <section className="mx-auto max-w-5xl px-6 py-10 motion-safe:animate-fade-in">
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">who are we?</p>
+        <p className="eyebrow">who are we?</p>
         <h1 className="mt-3 text-5xl font-bold">Two olympiad medalists, two weeks.</h1>
         <p className="mt-5 max-w-2xl text-lg">We've both sat the contests, made the camps, and taught the topics. The Silver Cow is the camp we wish we'd had.</p>
         <div className="mt-10 grid items-start gap-8 md:grid-cols-2">
@@ -44,10 +44,10 @@ function About() {
               loading="lazy"
               className="w-full rounded object-cover"
             />
-            <figcaption className="px-1 pt-3 font-mono text-xs uppercase tracking-wider text-primary">Anusha at the EGOI 2023 medal ceremony · bronze</figcaption>
+            <figcaption className="px-1 pt-3 eyebrow">Anusha at the EGOI 2023 medal ceremony · bronze</figcaption>
           </figure>
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-primary">why olympiads?</p>
+            <p className="eyebrow">why olympiads?</p>
             <blockquote className="mt-4 text-2xl font-medium italic leading-snug text-foreground md:text-3xl">
               "The informatics olympiad taught me how to develop my thinking skills and made me fall in love with problem solving! School work started to feel boring, and this was like solving puzzles every day."
             </blockquote>

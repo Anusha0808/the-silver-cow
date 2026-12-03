@@ -146,7 +146,7 @@ function Puzzles() {
   return (
     <SiteShell>
       <section className="mx-auto max-w-3xl px-6 py-10 motion-safe:animate-fade-in">
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">
+        <p className="eyebrow">
           puzzle of the week
         </p>
         <h1 className="mt-3 text-5xl font-bold">One puzzle a week.</h1>
@@ -167,7 +167,7 @@ function Puzzles() {
 
         {current ? (
           <article className="mt-8 rounded-xl border-2 border-primary bg-card p-6 offset-shadow md:p-8">
-            <p className="font-mono text-xs uppercase tracking-wider text-primary">
+            <p className="eyebrow">
               #{current.number} · {current.topic} · posted {dateFmt.format(current.opens)}
             </p>
             <h2 className="mt-2 text-3xl font-bold">{current.title}</h2>

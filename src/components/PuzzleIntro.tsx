@@ -184,7 +184,7 @@ function PageFace() {
   return (
     <div className="flex h-full flex-col justify-between rounded-sm border border-border bg-card p-8 text-foreground shadow-2xl paper-grid">
       <div>
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">the silver cow · page 1</p>
+        <p className="eyebrow">the silver cow · page 1</p>
         <p className="mt-6 text-4xl font-bold leading-tight tracking-tight">Before you scroll:<br />a 30-second puzzle.</p>
         <p className="mt-4 text-lg text-muted-foreground">The kind we solve every day at camp. It's hiding under this page.</p>
       </div>
@@ -217,7 +217,7 @@ function Puzzle({ onClose, entering }: { onClose: () => void; entering: boolean 
     <div
       className={`rounded-lg border-2 border-primary bg-card p-5 text-foreground shadow-2xl sm:p-7 ${entering ? "motion-safe:animate-[puzzle-rise_0.7s_ease-out_both]" : ""}`}
     >
-      <p className="font-mono text-xs uppercase tracking-wider text-primary">puzzle · the broken chessboard</p>
+      <p className="eyebrow">puzzle · the broken chessboard</p>
       <h2 className="mt-2 text-2xl font-bold leading-tight">
         Cut two opposite corners off a chessboard. Can 2×1 dominoes cover every square that's left?
       </h2>
