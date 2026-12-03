@@ -36,5 +36,5 @@ describe("seats left", () => {
     expect(seatsLeft({ total: 21, taken: 15 })).toBe(6);
     expect(seatsLeft({ total: 21, taken: 25 })).toBe(0);
   });
-  it("ships hidden", () => expect(seatsLeft()).toBeNull());
+  it("shows all 21 seats free for now", () => expect(seatsLeft()).toBe(21));
 });

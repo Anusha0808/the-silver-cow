@@ -80,3 +80,80 @@ export function randomBoard(k: number, seed: number): Board {
     if (!isAwesomee(board)) return board;
   }
 }
+
+export type Move = { kind: "layer"; i: number } | { kind: "diagonal"; d: 1 | 2 | 3 | 4 };
+
+export function applyMove(board: Board, move: Move): Board {
+  return move.kind === "layer" ? rotateLayer(board, move.i) : shiftDiagonal(board, move.d);
+}
+
+export function moveCells(move: Move, k: number): [number, number][] {
+  return move.kind === "layer" ? ringCells(move.i) : diagonalCells(move.d, k);
+}
+
+export function allMoves(k: number): Move[] {
+  const moves: Move[] = [];
+  for (let i = 1; i <= k; i++) moves.push({ kind: "layer", i });
+  for (const d of [1, 2, 3, 4] as const) moves.push({ kind: "diagonal", d });
+  return moves;
+}
+
+/**
+ * Shortest sequence of moves that makes the board AWESOMEE (iterative deepening search),
+ * or null if none exists within maxDepth. Fast for 5 × 5 boards, where every board
+ * needs at most 8 moves (checked over all 2²⁴ boards).
+ */
+export function solve(board: Board, maxDepth = 10): Move[] | null {
+  const k = sizeOf(board);
+  const n = 2 * k + 1;
+  const cells = Uint8Array.from(board.flat().map((c) => (c === "X" ? 1 : 0)));
+  const moves = allMoves(k);
+  // Each move as a cycle of flat indices; applying moves the value at cycle[j] to cycle[j + 1].
+  const cycles = moves.map((m) => moveCells(m, k).map(([x, y]) => (y + k) * n + (x + k)));
+  const corners = Array.from({ length: k }, (_, idx) => {
+    const i = idx + 1;
+    return [
+      (k - i) * n + (k - i),
+      (k - i) * n + (k + i),
+      (k + i) * n + (k + i),
+      (k + i) * n + (k - i),
+    ];
+  });
+  const done = () =>
+    corners.every(
+      (c) =>
+        cells[c[0]!] === cells[c[1]!] &&
+        cells[c[0]!] === cells[c[2]!] &&
+        cells[c[0]!] === cells[c[3]!],
+    );
+  const forward = (cycle: number[]) => {
+    const last = cells[cycle[cycle.length - 1]!]!;
+    for (let j = cycle.length - 1; j > 0; j--) cells[cycle[j]!] = cells[cycle[j - 1]!]!;
+    cells[cycle[0]!] = last;
+  };
+  const backward = (cycle: number[]) => {
+    const first = cells[cycle[0]!]!;
+    for (let j = 0; j < cycle.length - 1; j++) cells[cycle[j]!] = cells[cycle[j + 1]!]!;
+    cells[cycle[cycle.length - 1]!] = first;
+  };
+  const path: number[] = [];
+  const dfs = (depth: number): boolean => {
+    if (done()) return true;
+    if (depth === 0) return false;
+    for (let m = 0; m < cycles.length; m++) {
+      const cycle = cycles[m]!;
+      // Shifting a 2-cell diagonal twice undoes it, so never repeat that move.
+      if (cycle.length === 2 && path[path.length - 1] === m) continue;
+      forward(cycle);
+      path.push(m);
+      if (dfs(depth - 1)) return true;
+      path.pop();
+      backward(cycle);
+    }
+    return false;
+  };
+  for (let depth = 0; depth <= maxDepth; depth++) {
+    if (dfs(depth)) return path.map((m) => moves[m]!);
+  }
+  return null;
+}

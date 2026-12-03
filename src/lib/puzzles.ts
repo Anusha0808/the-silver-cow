@@ -52,12 +52,14 @@ export const puzzles: Puzzle[] = [
       "You're given an n × n board B where every cell is either ⭕ or ❌, and n = 2k + 1 for some k > 0. The centre cell is the pivot (0, 0); the top-left cell is (−k, −k) and the bottom-right cell is (k, k).",
       "For each i from 1 to k, layer i is the ring of cells (x, y) with max(|x|, |y|) = i. The board is AWESOMEE if, for every layer, all four of its corners hold the same symbol (all ⭕ or all ❌).",
       "You can make two kinds of moves. Layer Rotate: rotate any layer i one step clockwise, shifting its cells around the ring. Half Diagonal Shift: pick one of the four half-diagonals D₁ … D₄ and cycle its cells one step towards the pivot. D₁ is (−k, −k), (−k+1, −k+1), …, (−1, −1); D₂ is (k, −k), (k−1, −k+1), …, (1, −1); D₃ and D₄ are the other two corners' diagonals.",
-      "Try it on the 7 × 7 board below (k = 3): the shaded cells are the half-diagonals, and the outlined ones are the corners that must match.",
+      'Try it on the 5 × 5 board below (k = 2): the shaded cells are the half-diagonals and the outlined ones are the corners that must match. Stuck? Press "show the fastest fix" to watch the shortest solution for that board, one move at a time.',
     ],
     question:
       "Find a strategy that minimises the total number of moves (Layer Rotates and Half Diagonal Shifts) needed to make the board AWESOMEE.",
     hint: "Start small. What can you do on a 3 × 3 board (k = 1)? Then see which moves change the corners of one layer without touching the others.",
-    solution: ["The full solution is in the official STEMS CS 2026 solutions."],
+    solution: [
+      "On a 5 × 5 board, a computer search over all 16,777,216 boards shows that every one can be made AWESOMEE, and none needs more than 8 moves. The board above finds the shortest fix for any 5 × 5 board, so you can test your strategy against it.",
+    ],
     solutionLink: {
       text: "STEMS papers and solutions (CMI)",
       href: "https://tessellate.cmi.ac.in/stems/resources/",

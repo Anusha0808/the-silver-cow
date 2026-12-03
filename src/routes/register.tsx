@@ -95,7 +95,7 @@ function Register() {
             <>
               <p className="font-mono text-xs uppercase tracking-wider text-primary">free live trial class · {TRIAL_CLASS.shortDate.toLowerCase()}</p>
               <h1 className="mt-2 text-4xl font-bold">Join the free trial class</h1>
-              <p className="mt-3 text-sm">It's free. We'll email the time and joining link for {TRIAL_CLASS.dateLabel}. Parent details help us keep your family in the loop.</p>
+              <p className="mt-3 text-sm">It's free: {TRIAL_CLASS.shortDate}, {TRIAL_CLASS.timeLabel}. We'll email you the joining link. Parent details help us keep your family in the loop.</p>
             </>
           ) : (
             <>
