@@ -9,7 +9,6 @@ const nav = [
   { to: "/puzzles", label: "puzzle of the week" },
   { to: "/parents", label: "parents" },
   { to: "/blog", label: "blog" },
-  { to: "/register", label: "register" },
 ] as const;
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -26,16 +25,22 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </div>
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 font-mono text-sm">
         <Link to="/" className="flex items-center gap-2 font-semibold text-foreground"><Cow className="h-7 w-9 text-primary" />the_silver_cow</Link>
-        <nav className="flex flex-wrap gap-3 sm:gap-4">
+        <nav className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="underline-offset-4 hover:underline" activeProps={{ className: "text-primary underline" }}>{n.label}</Link>
           ))}
+          <Link to="/register" className="rounded bg-primary px-3 py-1.5 font-medium text-primary-foreground hover:opacity-90">register</Link>
         </nav>
       </header>
       {children}
       <footer className="mt-10 border-t border-border bg-background px-6 py-8 text-center font-mono text-xs text-muted-foreground">
         <Cow className="mx-auto mb-3 h-8 w-10 text-primary" />
-        The Silver Cow — competitive programming foundations winter camp · {CAMP.dates} · <Link to="/puzzles" className="underline">puzzle of the week</Link> · <Link to="/parents" className="underline">for parents</Link> · <Link to="/blog" className="underline">blog</Link> · USACO and Codeforces are trademarks of their owners; this camp is independent.
+        <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-foreground">
+          {nav.map((n) => <Link key={n.to} to={n.to} className="underline-offset-4 hover:underline">{n.label}</Link>)}
+          <Link to="/register" className="underline-offset-4 hover:underline">register</Link>
+        </nav>
+        <p className="mt-4">The Silver Cow · competitive programming foundations winter camp · {CAMP.dates}</p>
+        <p className="mt-1">USACO and Codeforces are trademarks of their owners; this camp is independent.</p>
       </footer>
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-primary bg-background p-3 md:hidden">
         <Link to="/register" className="block rounded bg-primary px-4 py-3 text-center font-medium text-primary-foreground">
