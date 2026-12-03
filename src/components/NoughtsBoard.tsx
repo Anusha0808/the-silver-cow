@@ -16,7 +16,6 @@ const START_SEED = 6; // a board whose fastest fix takes 6 moves
 const STEP_MS = 900;
 const SYMBOL = { O: "⭕", X: "❌" } as const;
 const DIAGONALS = [1, 2, 3, 4] as const;
-const SUB = { 1: "₁", 2: "₂", 3: "₃", 4: "₄" } as const;
 const ARROW = { 1: "↘", 2: "↙", 3: "↖", 4: "↗" } as const;
 
 const onDiagonal = new Set(
@@ -34,7 +33,7 @@ function nextGoodSeed(seed: number): number {
 }
 
 const describe = (move: Move) =>
-  move.kind === "layer" ? `rotate layer ${move.i} ↻` : `shift D${SUB[move.d]} ${ARROW[move.d]}`;
+  move.kind === "layer" ? `spin ring ${move.i} ↻` : `slide diagonal ${ARROW[move.d]}`;
 
 /**
  * A 5 × 5 playground for the puzzle. Visitors play with the two moves, or ask for the
@@ -126,7 +125,7 @@ export function NoughtsBoard() {
         </div>
         <div className="flex-1 space-y-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-wider">layer rotate ↻</p>
+            <p className="font-mono text-[10px] uppercase tracking-wider">spin a ring ↻</p>
             <div className="mt-1 flex flex-wrap gap-2">
               {[1, 2].map((i) => (
                 <button
@@ -136,13 +135,15 @@ export function NoughtsBoard() {
                   onClick={() => play({ kind: "layer", i })}
                   className={button}
                 >
-                  layer {i}
+                  ring {i}
                 </button>
               ))}
             </div>
           </div>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-wider">half diagonal shift</p>
+            <p className="font-mono text-[10px] uppercase tracking-wider">
+              slide a diagonal inwards
+            </p>
             <div className="mt-1 flex flex-wrap gap-2">
               {DIAGONALS.map((d) => (
                 <button
@@ -152,7 +153,7 @@ export function NoughtsBoard() {
                   onClick={() => play({ kind: "diagonal", d })}
                   className={button}
                 >
-                  D{SUB[d]} {ARROW[d]}
+                  {ARROW[d]}
                 </button>
               ))}
             </div>
