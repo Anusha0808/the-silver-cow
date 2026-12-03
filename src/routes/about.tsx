@@ -34,18 +34,7 @@ function About() {
         <div className="mt-10 grid items-start gap-8 md:grid-cols-2">
           {mentors.map((mentor) => <MentorCard key={mentor.name} mentor={mentor} detailed />)}
         </div>
-        <div className="mt-16 grid items-center gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <figure className="offset-shadow rounded-lg border border-primary bg-card p-3">
-            <img
-              src="/egoi-2023-medal.jpg"
-              alt="Anusha Gupta holding the Indian flag and wearing her EGOI 2023 bronze medal"
-              width="504"
-              height="700"
-              loading="lazy"
-              className="w-full rounded object-cover"
-            />
-            <figcaption className="px-1 pt-3 eyebrow">Anusha at the EGOI 2023 medal ceremony · bronze</figcaption>
-          </figure>
+        <div className="mx-auto mt-16 max-w-3xl">
           <div>
             <p className="eyebrow">why olympiads?</p>
             <blockquote className="mt-4 text-2xl font-medium italic leading-snug text-foreground md:text-3xl">
