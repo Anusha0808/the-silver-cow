@@ -93,13 +93,13 @@ function Register() {
         }}>
           {isTrial ? (
             <>
-              <p className="font-mono text-xs uppercase tracking-wider text-primary">free live trial class · {TRIAL_CLASS.shortDate.toLowerCase()}</p>
+              <p className="eyebrow">free live trial class · {TRIAL_CLASS.shortDate.toLowerCase()}</p>
               <h1 className="mt-2 text-4xl font-bold">Join the free trial class</h1>
               <p className="mt-3 text-sm">It's free: {TRIAL_CLASS.shortDate}, {TRIAL_CLASS.timeLabel}. We'll email you the joining link. Parent details help us keep your family in the loop.</p>
             </>
           ) : (
             <>
-              <p className="font-mono text-xs uppercase tracking-wider text-primary">23 dec – 6 jan · 14 days</p>
+              <p className="eyebrow">23 dec – 6 jan · 14 days</p>
               <h1 className="mt-2 text-4xl font-bold">Reserve a seat</h1>
               <p className="mt-3 text-sm">Send a seat request for the student. Parent details help us share camp logistics with your family.</p>
               {isTrialOpen() && (
@@ -166,7 +166,7 @@ function NewHere() {
     <section className="mx-auto max-w-6xl px-6 pt-2">
       <div className="flex flex-col gap-4 rounded-lg border border-primary bg-secondary p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-primary">new here?</p>
+          <p className="eyebrow">new here?</p>
           <p className="mt-1 text-base font-medium text-foreground">
             A {CAMP.days}-day live online winter camp where two olympiad medalists teach the foundations of competitive programming, and you solve problems in teams.
           </p>

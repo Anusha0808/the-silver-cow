@@ -5,7 +5,7 @@ export function FreeLectureBanner() {
     <section className="mx-auto max-w-6xl px-6 pb-12 motion-safe:animate-fade-in">
       <div className="flex flex-col gap-6 rounded-xl border-2 border-primary bg-card p-8 shadow-sm md:flex-row md:items-center md:justify-between md:p-10">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-wider text-primary">free sample · no sign-up needed</p>
+          <p className="eyebrow">free sample · no sign-up needed</p>
           <h2 className="mt-3 text-3xl font-bold leading-tight md:text-4xl">Watch a full lecture before you decide.</h2>
           <p className="mt-3 text-lg">
             Email us and we'll send you a free recorded lecture from the camp, so you can see exactly how we teach.

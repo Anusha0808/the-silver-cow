@@ -27,13 +27,13 @@ function Blog() {
   return (
     <SiteShell>
       <section className="mx-auto max-w-4xl px-6 py-10 motion-safe:animate-fade-in">
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">blog · problem notes</p>
+        <p className="eyebrow">blog · problem notes</p>
         <h1 className="mt-3 text-5xl font-bold">Notes from the mentors</h1>
         <p className="mt-4">Write-ups on how we think about problems. More coming.</p>
         <div className="mt-8 space-y-4">
           {posts.map((p) => (
             <a key={p.href} href={p.href} target="_blank" rel="noreferrer" className="group block rounded-lg border border-border bg-card p-6">
-              <p className="font-mono text-xs uppercase tracking-wider text-primary">{p.tag}</p>
+              <p className="eyebrow">{p.tag}</p>
               <h2 className="mt-2 text-2xl font-semibold group-hover:underline">{p.title} ↗</h2>
             </a>
           ))}

@@ -45,6 +45,7 @@
   --color-ink-foreground: var(--ink-foreground);
   --color-blush: var(--blush);
   --color-bronze: var(--bronze);
+  --color-bronze-soft: var(--bronze-soft);
   --font-display: "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -61,7 +62,7 @@
 
 :root {
   color-scheme: only light;
-  --radius: 0.35rem;
+  --radius: 0.6rem;
   --background: oklch(0.984 0.003 90);
   --foreground: oklch(0.176 0.003 90);
   --card: oklch(1 0 0);
@@ -82,10 +83,11 @@
   --input: oklch(0.75 0.055 274);
   --ring: oklch(0.483 0.197 267);
   --grid: oklch(0.866 0.035 274);
-  --ink: oklch(0.176 0.003 90);
-  --ink-foreground: oklch(0.984 0.003 90);
+  --ink: oklch(0.24 0.075 268);
+  --ink-foreground: oklch(0.96 0.015 270);
   --blush: oklch(0.955 0.017 270);
-  --bronze: oklch(0.524 0.102 61.5);
+  --bronze: oklch(0.58 0.12 62);
+  --bronze-soft: oklch(0.95 0.035 75);
   --chart-1: oklch(0.483 0.197 267);
   --chart-2: oklch(0.62 0.15 267);
   --chart-3: oklch(0.866 0.035 274);
@@ -116,7 +118,10 @@
     color: var(--color-foreground);
     font-family: var(--font-display);
     letter-spacing: -0.035em;
+    text-wrap: balance;
   }
+  h1, h2 { font-weight: 800; letter-spacing: -0.045em; }
+  p { text-wrap: pretty; }
 }
 
 @utility paper-grid {
@@ -128,6 +133,60 @@
 
 @utility offset-shadow {
   box-shadow: 7px 7px 0 var(--secondary);
+}
+
+/* Small mono label above a heading, with a short rule in front. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+  &::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+}
+
+/* Main call to action: solid blue with a hard navy shadow that presses in on hover. */
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  &:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+}
+
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--primary);
+  background: var(--card);
+  color: var(--primary);
+  font-weight: 600;
+  transition: background-color 120ms ease;
+  &:hover { background: var(--secondary); }
+}
+
+/* Soft lifted card. */
+@utility lift {
+  box-shadow: 0 1px 2px oklch(0.3 0.08 267 / 0.06), 0 8px 24px -12px oklch(0.3 0.08 267 / 0.18);
 }
 
 @keyframes fade-in {

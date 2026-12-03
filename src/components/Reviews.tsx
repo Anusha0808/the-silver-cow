@@ -10,7 +10,7 @@ function ReviewCard({ review }: { review: Review }) {
   const photo = teacherPhoto(review.about);
   const long = review.quote.length > 180;
   return (
-    <figure className="flex h-full flex-col rounded-lg border border-primary bg-card p-6 offset-shadow">
+    <figure className="flex h-full flex-col rounded-xl border border-border bg-card p-6 lift">
       <p className="font-bold leading-snug text-foreground">
         <span aria-hidden className="mr-1 font-mono text-primary">“</span>
         {review.highlight}
@@ -42,9 +42,10 @@ function ReviewCard({ review }: { review: Review }) {
 
 export function Reviews() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
-      <h2 className="text-4xl font-bold">Hear from our students</h2>
-      <div className="mt-6 grid items-stretch gap-6 md:grid-cols-3">
+    <section className="mx-auto max-w-6xl px-6 py-20 motion-safe:animate-fade-in">
+      <p className="eyebrow">students</p>
+      <h2 className="mt-4 text-4xl md:text-5xl">Hear from our students</h2>
+      <div className="mt-10 grid items-stretch gap-6 md:grid-cols-3">
         {reviews.map((review) => (
           <ReviewCard key={review.quote} review={review} />
         ))}

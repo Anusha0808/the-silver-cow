@@ -30,7 +30,7 @@ function Syllabus() {
   return (
     <SiteShell>
       <section className="mx-auto max-w-6xl px-6 py-10 motion-safe:animate-fade-in">
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">syllabus · {CAMP.days} days · live online</p>
+        <p className="eyebrow">syllabus · {CAMP.days} days · live online</p>
         <h1 className="mt-3 text-5xl font-bold">What you'll learn</h1>
         <p className="mt-4 max-w-2xl">Live lectures, team problem solving, group debriefs and solo practice, plus a mock contest with review. The day-by-day order will be confirmed with the 14-day timetable.</p>
         <div className="mt-8"><TopicGraph /></div>

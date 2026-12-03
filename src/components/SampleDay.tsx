@@ -32,9 +32,9 @@ export function SampleDay() {
   return (
     <section
       id="sample-day"
-      className="mx-auto max-w-6xl scroll-mt-16 px-6 py-14 motion-safe:animate-fade-in"
+      className="mx-auto max-w-6xl scroll-mt-16 px-6 py-20 motion-safe:animate-fade-in"
     >
-      <p className="font-mono text-xs uppercase tracking-wider text-primary">a sample day</p>
+      <p className="eyebrow">a sample day</p>
       <h2 className="mt-3 text-4xl font-bold">
         Day {sampleDay.day}: {sampleDay.topic}
       </h2>
@@ -57,7 +57,7 @@ export function SampleDay() {
         ))}
       </ol>
       <div className="mt-8 rounded-lg border border-border bg-card p-5">
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">class times</p>
+        <p className="eyebrow">class times</p>
         {local && <p className="mt-2 text-lg font-semibold">In your time zone: {local}</p>}
         <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 font-mono text-sm">
           {classTimes.map(([zone, time]) => (

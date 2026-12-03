@@ -140,16 +140,16 @@ export type Mentor = {
 export const mentors: Mentor[] = [
   {
     name: "Srivaths P", href: "https://www.sriv.in", role: "intuition & pattern recognition",
-    tag: "INOI 2023 Silver (top 15 in India) · 2× IOITC · Codeforces Candidate Master",
+    tag: "INOI 2023 Silver (top 15 in India) · IOITC · Codeforces Candidate Master",
     tagline: "I focus on the intuition and the pattern recognition for each problem.",
-    bio: "INOI 2023 silver medalist (top 15 in India), twice selected for the IOI Training Camp. Former DSA instructor at TLE Eliminators — designed the curriculum and taught 2,000+ students. B.Tech AI, IIT Gandhinagar.",
+    bio: "INOI 2023 silver medalist (top 15 in India), selected for the IOI Training Camp. Former DSA instructor at TLE Eliminators — designed the curriculum and taught 2,000+ students. B.Tech AI, IIT Gandhinagar.",
     photo: srivathsPhoto.url,
   },
   {
     name: "Anusha Gupta", href: "https://anusha.garden", role: "approach & thinking process",
-    tag: "EGOI 2023 Bronze · INOI 2023 Bronze · Research in logic",
+    tag: "EGOI 2023 Bronze · INOI 2023 Bronze · IOITC",
     tagline: "I focus on how to approach a problem and the thinking process behind it.",
-    bio: "EGOI 2023 and INOI 2023 bronze medalist. MPRI master's student, research in logic, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
+    bio: "EGOI 2023 and INOI 2023 bronze medalist, selected for the IOI Training Camp. MPRI master's student, research in logic, B.Sc. in Mathematics & CS from Chennai Mathematical Institute. Teaches informatics olympiad prep with a focus on clean, rigorous problem-solving.",
     photo: anushaPhoto.url,
   },
 ];
@@ -202,23 +202,13 @@ export const sampleDay = {
   ],
 };
 
-export const faq = [
-  { q: "Who is this for?", a: "Students who can write basic Python or C++ and want to learn how to solve competitive programming problems, whether for USACO, Codeforces, olympiads and coding interviews." },
-  { q: "What time are classes?", a: "4 hours a day: 8 AM – 12 PM PST, which is 11 AM – 3 PM EST, 5 – 9 PM CET and 9:30 PM – 1:30 AM IST." },
-  { q: "How large is the group?", a: "Each group has 21 students, working in teams of 3 during problem-solving sessions." },
-  { q: "How much does it cost?", a: "$225 if you register by 12 December, then $250. The price covers the full 14-day camp." },
-  { q: "Are sessions recorded?", a: "Yes, lectures are recorded so you can rewatch anything you miss." },
-  { q: "Is there 1:1 code review?", a: "No. The camp focuses on live teaching and team problem solving rather than individual code review." },
-  { q: "Can I get a refund?", a: "Email us before the camp starts to request a refund." },
-];
-
 // Parent FAQ on /parents. Only facts from the camp brief and this file.
 // An entry with `a: null` is hidden until the answer is filled in.
 export type ParentQuestion = { q: string; a: string | null };
 
 export const parentFaq: ParentQuestion[] = [
   { q: "How much does it cost?", a: `$${CAMP.earlyBirdPrice} per student if you register by ${CAMP.earlyBirdDeadline}, then $${CAMP.price}. That covers the full ${CAMP.days}-day camp: live lectures, team problem solving, recordings and the mock contest with review. If the price is a problem for your family, email us and we'll figure something out.` },
-  { q: "Who teaches?", a: "Both mentors teach every session live: Srivaths P (INOI 2023 silver, twice selected for the IOI Training Camp, taught 2,000+ students at TLE Eliminators) and Anusha Gupta (EGOI 2023 and INOI 2023 bronze, MPRI master's student in Paris)." },
+  { q: "Who teaches?", a: "Both mentors teach every session live: Srivaths P (INOI 2023 silver, taught 2,000+ students at TLE Eliminators) and Anusha Gupta (EGOI 2023 and INOI 2023 bronze, MPRI master's student in Paris). Both were selected for the IOI Training Camp." },
   { q: "Is it the right level for my child?", a: `It's for students who can already write basic programs in ${CAMP.prerequisite} and want to get good at contest problems. It isn't designed for complete beginners to programming. Not sure? The quiz on the home page takes a minute, and the free class is a good way to find out.` },
   { q: "What age or grade is it for?", a: "Students in grades 8 to 12 who already know basic Python or C++." },
   { q: "How do classes run online?", a: "Live on Zoom, taught by both mentors. For team problem solving, each team of 3 works in its own breakout room while the mentors rotate through the rooms with hints." },

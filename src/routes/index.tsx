@@ -12,7 +12,7 @@ import { CampQuiz } from "@/components/CampQuiz";
 import { SampleDay } from "@/components/SampleDay";
 import { SeatsLeft } from "@/components/SeatsLeft";
 import { currentPuzzle } from "@/lib/puzzles";
-import { CAMP, isEarlyBird, isTrialOpen, priceOn, TRIAL_CLASS, faq, mentors, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
+import { CAMP, isEarlyBird, isTrialOpen, priceOn, TRIAL_CLASS, parentFaq, mentors, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 
 const description = "The Silver Cow is a 14-day live online competitive programming foundations camp, 23 Dec–6 Jan, for USACO, Codeforces, olympiads and coding interviews. 21 students, teams of 3, mock contest and recordings. $225 early bird until 12 Dec.";
 
@@ -36,164 +36,181 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const homeFaq = parentFaq.filter((item): item is { q: string; a: string } => item.a !== null).slice(0, 6);
+  const puzzle = currentPuzzle();
   return (
     <SiteShell>
       <PuzzleIntro />
-      <section className="relative mx-auto max-w-6xl px-6 pb-12 pt-12 motion-safe:animate-fade-in">
-        <Cow className="absolute right-6 top-8 hidden h-36 w-48 text-primary md:block" />
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">competitive programming winter camp · live online</p>
-        <h1 className="mt-4 max-w-4xl text-6xl font-bold leading-[1.02] md:text-7xl">
-          The Silver Cow.
-          <span className="mt-4 block text-3xl font-semibold leading-tight text-primary md:text-5xl">
-            Competitive programming foundations
-            <span className="mt-2 block text-2xl font-medium text-foreground md:text-4xl">
-              From writing code to solving problems in 14 days
-            </span>
-          </span>
-        </h1>
-        <p className="mt-6 max-w-2xl text-xl">
-          A 14-day online winter camp on the foundations of competitive programming, useful for USACO, Codeforces, olympiads and coding interviews. Two olympiad medalists teach live, then you solve problems in teams.
-        </p>
-        <p className="mt-3 max-w-2xl font-medium text-foreground">You should know basic Python or C++ before joining.</p>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Link to="/register" className="rounded bg-primary px-7 py-3 font-medium text-primary-foreground hover:opacity-90">Register — ${priceOn()}{isEarlyBird() && ` until ${CAMP.earlyBirdDeadline}`}</Link>
-          <Link to="/syllabus" className="font-mono text-sm text-primary hover:underline">see the syllabus →</Link>
-          <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_PUZZLE_EVENT))} className="font-mono text-sm text-primary hover:underline">
-            try the chessboard puzzle ♞
-          </button>
-          {currentPuzzle() && <Link to="/puzzles" className="font-mono text-sm text-primary hover:underline">puzzle of the week →</Link>}
-        </div>
-        {isTrialOpen() && (
-          <p className="mt-4 font-mono text-sm text-foreground">
-            Not sure yet? <a href="#free-trial" className="font-semibold text-primary underline underline-offset-4">Free live trial class on {TRIAL_CLASS.dateLabel} →</a>
+
+      {/* 1. Hook */}
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-10 motion-safe:animate-fade-in md:pt-14 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div>
+          <p className="eyebrow">winter camp · live online · {CAMP.dates}</p>
+          <h1 className="mt-5 text-6xl leading-[0.98] md:text-7xl lg:text-8xl">The Silver Cow.</h1>
+          <p className="mt-5 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-primary md:text-4xl">
+            From writing code to solving problems in {CAMP.days} days.
           </p>
-        )}
-      </section>
-
-      {isTrialOpen() ? <TrialClassBanner /> : <FreeLectureBanner />}
-
-      <section className="bg-primary text-primary-foreground motion-safe:animate-fade-in">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-8">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wider">live online · winter break</p>
-            <p className="mt-2 text-3xl font-bold">23 December – 6 January</p>
-            <p className="mt-1 text-sm">14 days · lectures recorded · mock contest with review</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">
+            Two olympiad medalists teach the foundations of competitive programming live, then you solve problems in teams. Useful for USACO, Codeforces, olympiads and coding interviews. You only need basic Python or C++.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-4">
+            <Link to="/register" className="btn-primary px-7 py-3.5 text-base">Register for the camp →</Link>
+            {isTrialOpen() && (
+              <a href="#free-trial" className="btn-outline px-6 py-3 text-base">Free trial class, {TRIAL_CLASS.shortDate}</a>
+            )}
           </div>
-          <div className="flex items-end gap-3">
-            {isEarlyBird() && <span className="pb-2 text-2xl line-through opacity-70">${CAMP.price}</span>}
-            <div>
-              <p className="text-5xl font-bold">${priceOn()}</p>
-              {isEarlyBird() && <p className="mt-1 font-mono text-xs">early bird until {CAMP.earlyBirdDeadline}</p>}
-              <DiscountNote className="mt-2" />
-              <SeatsLeft className="mt-2" />
-            </div>
-          </div>
+          <p className="mt-6 font-mono text-sm">
+            <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_PUZZLE_EVENT))} className="text-primary underline-offset-4 hover:underline">
+              try the chessboard puzzle ♞
+            </button>
+            {puzzle && <> <span className="text-border">/</span> <Link to="/puzzles" className="text-primary underline-offset-4 hover:underline">puzzle of the week →</Link></>}
+          </p>
         </div>
+        <figure className="relative mx-auto w-full max-w-[220px] rotate-2 sm:max-w-[300px] rounded-lg border border-border bg-card p-3 pb-4 lift transition-transform duration-300 hover:rotate-0">
+          <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-3 rounded-sm bg-secondary/90" />
+          <img
+            src="/egoi-2023-medal.jpg"
+            alt="Anusha Gupta holding the Indian flag and wearing her EGOI 2023 bronze medal"
+            width="504"
+            height="700"
+            className="w-full rounded object-cover"
+          />
+          <figcaption className="px-1 pt-3 font-mono text-xs text-foreground">EGOI 2023 · bronze medal</figcaption>
+          <Cow className="absolute -bottom-7 -right-7 h-16 w-20 rotate-12 rounded-full border-2 border-primary bg-card p-2 text-primary lift" />
+        </figure>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-8 motion-safe:animate-fade-in">
-        <div className="grid gap-4 md:grid-cols-3">
+      {/* 2. The facts, once */}
+      <section className="bg-primary text-primary-foreground motion-safe:animate-fade-in">
+        <div className="mx-auto grid max-w-6xl gap-px overflow-hidden px-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
           {[
+            [CAMP.dates, `${CAMP.days} days · 4 hours a day · recorded`],
             [`${CAMP.groupSize} students`, `per group, in teams of ${CAMP.teamSize}`],
-            ["Basic Python or C++", "is the only prerequisite"],
-            ["Two olympiad medalists", "teach every session live"],
+            ["Mock contest", "with a full review at the end"],
           ].map(([title, text]) => (
-            <div key={title} className="rounded-lg border border-border bg-card p-6">
-              <h2 className="text-2xl font-semibold">{title}</h2>
-              <p className="mt-2">{text}</p>
+            <div key={title} className="border-primary-foreground/20 py-3 lg:border-r lg:pr-6 lg:[&:not(:first-child)]:pl-6">
+              <p className="text-2xl font-bold tracking-tight">{title}</p>
+              <p className="mt-1 text-sm opacity-85">{text}</p>
             </div>
           ))}
-        </div>
-        <p className="mt-6 border-y border-border py-4 text-center font-mono text-xs uppercase tracking-wider text-foreground">
-          2,000+ students taught · INOI 2023 silver · EGOI 2023 bronze
-        </p>
-      </section>
-
-      <CampQuiz />
-
-      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-4xl font-bold">Meet us</h2>
-          <Link to="/about" className="font-mono text-sm text-primary hover:underline">our story →</Link>
-        </div>
-        <div className="mt-8 grid items-start gap-8 md:grid-cols-2">
-          {mentors.map((mentor) => <MentorCard key={mentor.name} mentor={mentor} />)}
+          <div className="py-3 lg:pl-6">
+            <div className="flex items-baseline gap-3">
+              <p className="text-5xl font-extrabold tracking-tight">${priceOn()}</p>
+              {isEarlyBird() && <span className="text-xl line-through opacity-60">${CAMP.price}</span>}
+            </div>
+            {isEarlyBird() && <p className="mt-2 inline-block rounded-full bg-bronze-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">early bird until {CAMP.earlyBirdDeadline}</p>}
+            <DiscountNote className="mt-2 text-sm" />
+            <SeatsLeft className="mt-2" />
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
+      {/* 3. Who we are */}
+      <section className="border-b border-border bg-card">
+        <div className="mx-auto max-w-6xl px-6 py-20 motion-safe:animate-fade-in">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="eyebrow">who we are</p>
+              <h2 className="mt-4 text-4xl md:text-5xl">Two olympiad medalists, teaching live.</h2>
+            </div>
+            <Link to="/about" className="font-mono text-sm text-primary hover:underline">our story →</Link>
+          </div>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {["2,000+ students taught", "INOI 2023 silver", "EGOI 2023 bronze", "both selected for the IOI Training Camp"].map((t) => (
+              <li key={t} className="rounded-full border border-border bg-background px-3 py-1 font-mono text-xs text-foreground">{t}</li>
+            ))}
+          </ul>
+          <div className="mt-10 grid items-start gap-8 md:grid-cols-2">
+            {mentors.map((mentor) => <MentorCard key={mentor.name} mentor={mentor} />)}
+          </div>
+          <blockquote className="relative mx-auto mt-16 max-w-3xl text-center">
+            <span aria-hidden className="block h-12 text-8xl font-extrabold leading-none text-primary">“</span>
+            <p className="mt-2 text-2xl font-medium leading-snug text-foreground md:text-3xl">
+              The informatics olympiad taught me how to develop my thinking skills and made me fall in love with problem solving! School work started to feel boring, and this was like solving puzzles every day.
+            </p>
+            <footer className="mt-5 font-mono text-sm text-primary">Anusha Gupta · why olympiads?</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      {/* 4. What you'll learn */}
+      <section className="mx-auto max-w-6xl px-6 py-20 motion-safe:animate-fade-in">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-4xl font-bold">What you'll learn</h2>
+          <div>
+            <p className="eyebrow">what you'll learn</p>
+            <h2 className="mt-4 text-4xl md:text-5xl">Every topic, and how they connect.</h2>
+          </div>
           <Link to="/syllabus" className="font-mono text-sm text-primary hover:underline">full topic outline →</Link>
         </div>
-        <p className="mt-2">Every topic we teach, and how they lead to each other. Click around.</p>
-        <div className="mt-6"><TopicGraph /></div>
+        <p className="mt-3 text-lg">Click a topic to see what leads to it.</p>
+        <div className="mt-8"><TopicGraph /></div>
       </section>
 
-      <SampleDay />
-
-      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
-        <div className="grid gap-8 rounded-lg bg-secondary p-8 md:grid-cols-2 md:p-12">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-primary">why teams?</p>
-            <h2 className="mt-3 text-4xl font-bold">You learn more when you say your thinking out loud.</h2>
-          </div>
-          <div>
-            <p className="text-lg">Talking a problem through builds more skill than solving it alone. Teammates trade ideas, explain their reasoning and spot each other's gaps.</p>
-            <p className="mt-5 rounded-lg border border-primary bg-card p-4 text-foreground"><strong>Mock contest + review:</strong> put the ideas together under contest conditions, then learn from the solutions together.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-14 motion-safe:animate-fade-in">
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">for parents</p>
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="mt-3 text-4xl font-bold">A small, structured live camp.</h2>
-          <Link to="/parents" className="font-mono text-sm text-primary hover:underline">all parent questions →</Link>
-        </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Who it's for", "Students who know basic Python or C++ and want to get into competitive programming."],
-            ["Group size", "21 students per group, with problem solving in teams of 3."],
-            ["Recordings", "Every lecture is recorded, so students can revisit anything they miss."],
-            ["Refunds", "Request a refund by email before the camp starts."],
-          ].map(([title, text]) => (
-            <div key={title} className="rounded-lg border border-border bg-card p-5">
-              <h3 className="text-xl font-semibold">{title}</h3>
-              <p className="mt-2 text-sm">{text}</p>
+      {/* 5. A day at camp */}
+      <div className="border-y border-border bg-card">
+        <SampleDay />
+        <section className="mx-auto max-w-6xl px-6 pb-20 motion-safe:animate-fade-in">
+          <div className="grid gap-6 rounded-xl bg-secondary p-8 md:grid-cols-2 md:p-12">
+            <div>
+              <p className="eyebrow">why teams?</p>
+              <h2 className="mt-4 text-3xl md:text-4xl">You learn more when you say your thinking out loud.</h2>
             </div>
-          ))}
+            <p className="self-center text-lg leading-relaxed">Talking a problem through builds more skill than solving it alone. Teammates trade ideas, explain their reasoning and spot each other's gaps. At the end, a mock contest puts it all together under contest conditions, and we review the solutions together.</p>
+          </div>
+        </section>
+      </div>
+
+      {/* 6. Try before you decide */}
+      <div className="pt-16">
+        {isTrialOpen() ? <TrialClassBanner /> : <FreeLectureBanner />}
+      </div>
+      <CampQuiz />
+
+      {/* 7. Proof */}
+      <div className="border-y border-border bg-card">
+        <Reviews />
+      </div>
+
+      {/* 8. Parent questions */}
+      <section className="mx-auto max-w-3xl px-6 py-20 motion-safe:animate-fade-in">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="eyebrow">for parents</p>
+            <h2 className="mt-4 text-4xl md:text-5xl">Questions parents ask</h2>
+          </div>
+          <Link to="/parents" className="font-mono text-sm text-primary hover:underline">all questions →</Link>
         </div>
-      </section>
-
-      <Reviews />
-
-      <section className="mx-auto max-w-3xl px-6 py-14 motion-safe:animate-fade-in">
-        <h2 className="text-4xl font-bold">Questions</h2>
-        <div className="mt-6 divide-y divide-border border-y border-border">
-          {faq.map((item) => (
-            <details key={item.q} className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-medium text-foreground">
-                {item.q}<span className="font-mono text-primary transition-transform group-open:rotate-45">+</span>
+        <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card lift">
+          {homeFaq.map((item) => (
+            <details key={item.q} className="group border-b border-border px-6 py-5 last:border-b-0">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-foreground">
+                {item.q}
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-secondary font-mono text-primary transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-2">{item.a}</p>
+              <p className="mt-3 leading-relaxed">{item.a}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16 motion-safe:animate-fade-in">
-        <div className="grid items-center gap-8 rounded-lg bg-primary p-10 text-primary-foreground md:grid-cols-2 md:p-16">
-          <div>
-            <p className="font-mono text-sm">// 21 students · teams of 3</p>
-            <h2 className="mt-3 text-4xl font-bold text-primary-foreground md:text-5xl">Learn to solve problems over the break.</h2>
+      {/* 9. Register */}
+      <section className="mx-auto max-w-6xl px-6 pb-16 motion-safe:animate-fade-in">
+        <div className="relative grid items-center gap-8 overflow-hidden rounded-2xl bg-ink p-10 text-ink-foreground md:grid-cols-2 md:p-16">
+          <Cow className="pointer-events-none absolute -bottom-10 -left-8 h-44 w-56 -rotate-12 text-primary opacity-30" />
+          <div className="relative">
+            <p className="font-mono text-sm text-ink-foreground/80">// {CAMP.groupSize} students · teams of {CAMP.teamSize}</p>
+            <h2 className="mt-3 text-4xl text-white md:text-5xl">Learn to solve problems over the break.</h2>
           </div>
-          <div className="text-center md:text-right">
-            <p className="text-6xl font-bold">${priceOn()} {isEarlyBird() && <span className="text-2xl line-through opacity-70">${CAMP.price}</span>}</p>
+          <div className="relative text-center md:text-right">
+            <p className="text-6xl font-extrabold tracking-tight text-white">${priceOn()} {isEarlyBird() && <span className="text-2xl font-medium line-through opacity-60">${CAMP.price}</span>}</p>
             <p className="mt-2 font-mono text-xs">{isEarlyBird() && `early bird till ${CAMP.earlyBirdDeadline} · `}{CAMP.dates} · {CAMP.days} days</p>
-            <DiscountNote className="mt-3" />
             <SeatsLeft className="mt-2" />
-            <Link to="/register" className="mt-6 inline-block rounded bg-background px-8 py-4 font-medium text-primary">Register now</Link>
+            <Link to="/register" className="mt-6 inline-flex rounded-[var(--radius)] bg-white px-8 py-4 font-semibold text-primary shadow-[4px_4px_0_var(--primary)] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_var(--primary)]">Register now →</Link>
+            {isTrialOpen() && (
+              <p className="mt-4 font-mono text-xs">
+                not sure yet? <a href="#free-trial" className="underline underline-offset-4">join the free trial class first</a>
+              </p>
+            )}
           </div>
         </div>
       </section>
