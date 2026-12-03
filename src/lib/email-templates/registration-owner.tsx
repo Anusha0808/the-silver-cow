@@ -15,6 +15,7 @@ interface Props {
   timezone?: string;
   discoverySource?: string;
   referral?: string;
+  kind?: string;
 }
 
 const rows: Array<[keyof Props, string]> = [
@@ -38,8 +39,8 @@ function RegistrationOwnerEmail(props: Props) {
       <Preview>New Silver Cow registration from {props.name || "a student"}</Preview>
       <Body style={main}>
         <Container style={container}>
-          <Heading style={heading}>New camp registration</Heading>
-          <Text style={intro}>A new seat request has been saved for The Silver Cow.</Text>
+          <Heading style={heading}>{props.kind === "trial" ? "New free trial class sign-up" : "New camp registration"}</Heading>
+          <Text style={intro}>{props.kind === "trial" ? "A student signed up for the free live trial class." : "A new seat request has been saved for The Silver Cow."}</Text>
           <Section style={details}>
             {rows.map(([key, label]) => (
               <Text key={key} style={row}>
@@ -56,7 +57,10 @@ function RegistrationOwnerEmail(props: Props) {
 
 export const template = {
   component: RegistrationOwnerEmail,
-  subject: (data: Record<string, string>) => `New Silver Cow registration: ${data["name"] || "student"}`,
+  subject: (data: Record<string, string>) =>
+    data["kind"] === "trial"
+      ? `Free trial class sign-up: ${data["name"] || "student"}`
+      : `New Silver Cow registration: ${data["name"] || "student"}`,
   displayName: "New registration — owner alert",
   to: "anuzrella@gmail.com",
   previewData: {

@@ -28,7 +28,18 @@ export const registrationSchema = z.object({
   timezone: optionalText(100),
   discoverySource: z.union([z.enum(DISCOVERY_SOURCES), z.literal("")]),
   referral: optionalText(100),
+  // "trial" = free live trial class sign-up. No DB column for it yet, so it is
+  // recorded in the referral field as TRIAL_TAG and in the owner email subject.
+  kind: z.enum(["camp", "trial"]).default("camp"),
 });
+
+export const TRIAL_TAG = "FREE TRIAL 13 Dec";
+
+/** Value saved in the referral column: trial sign-ups are tagged so they stand apart from camp seats. */
+export function referralFor(data: { kind: "camp" | "trial"; referral: string }): string | null {
+  const value = data.kind === "trial" ? [TRIAL_TAG, data.referral].filter(Boolean).join(" · ") : data.referral;
+  return value || null;
+}
 
 const OWNER_EMAIL = "anuzrella@gmail.com";
 
@@ -61,7 +72,7 @@ export const submitRegistration = createServerFn({ method: "POST" })
         country: data.country || null,
         timezone: data.timezone || null,
         discovery_source: data.discoverySource || null,
-        referral: data.referral || null,
+        referral: referralFor(data),
       })
       .select("id")
       .single();
@@ -73,7 +84,7 @@ export const submitRegistration = createServerFn({ method: "POST" })
     try {
       const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
       await sendTemplateEmail("registration-owner", OWNER_EMAIL, {
-        templateData: { ...data, registrationId: saved.id },
+        templateData: { ...data, referral: referralFor(data) ?? "", registrationId: saved.id },
         idempotencyKey: `registration-owner-${saved.id}`,
         replyTo: data.email,
       });

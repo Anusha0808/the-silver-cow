@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { registrationSchema } from "./registrations.functions";
+import { referralFor, registrationSchema, TRIAL_TAG } from "./registrations.functions";
 
 const valid = {
   name: "Test Student",
@@ -17,7 +17,7 @@ const valid = {
 
 describe("registration details", () => {
   it("accepts parent contact, country, time zone and referral details", () => {
-    expect(registrationSchema.parse(valid)).toEqual(valid);
+    expect(registrationSchema.parse(valid)).toEqual({ ...valid, kind: "camp" });
   });
   it("keeps the referral code from an academy link", () => {
     expect(registrationSchema.parse({ ...valid, referral: "academy-winter" }).referral).toBe("academy-winter");
@@ -36,5 +36,11 @@ describe("registration details", () => {
   });
   it("allows WhatsApp and source to be left blank", () => {
     expect(registrationSchema.safeParse({ ...valid, whatsapp: "", discoverySource: "" }).success).toBe(true);
+  });
+  it("tags free trial class sign-ups in the saved referral", () => {
+    const trial = registrationSchema.parse({ ...valid, kind: "trial" });
+    expect(referralFor(trial)).toBe(`${TRIAL_TAG} · academy`);
+    expect(referralFor({ ...trial, referral: "" })).toBe(TRIAL_TAG);
+    expect(referralFor(registrationSchema.parse({ ...valid, referral: "" }))).toBeNull();
   });
 });

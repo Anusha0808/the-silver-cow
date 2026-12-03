@@ -38,6 +38,18 @@ export const FREE_LECTURE_MAILTO = `mailto:${CAMP.contactEmail}?subject=${encode
   "Hi! I'd like to receive the free recorded lecture from The Silver Cow.\n\nName:\nGrade:\nPython or C++:\n",
 )}`;
 
+// Free live trial class. The banner and trial sign-up show until the end of 13 Dec
+// anywhere on Earth (UTC-12), then the home page falls back to the recorded lecture offer.
+export const TRIAL_CLASS = {
+  dateLabel: "13 December",
+  shortDate: "13 Dec",
+  ends: new Date("2026-12-14T12:00:00Z"),
+};
+
+export function isTrialOpen(date: Date = new Date()): boolean {
+  return date < TRIAL_CLASS.ends;
+}
+
 export function isEarlyBird(date: Date = new Date()): boolean {
   return date < CAMP.earlyBirdEnds;
 }

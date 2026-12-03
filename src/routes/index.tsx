@@ -5,8 +5,10 @@ import { Cow } from "@/components/Cow";
 import { MentorCard } from "@/components/MentorCard";
 import { Reviews } from "@/components/Reviews";
 import { FreeLectureBanner } from "@/components/FreeLectureBanner";
+import { TrialClassBanner } from "@/components/TrialClassBanner";
+import { OPEN_PUZZLE_EVENT, PuzzleIntro } from "@/components/PuzzleIntro";
 import { DiscountNote } from "@/components/DiscountNote";
-import { CAMP, dayFlow, isEarlyBird, priceOn, faq, mentors, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
+import { CAMP, dayFlow, isEarlyBird, isTrialOpen, priceOn, TRIAL_CLASS, faq, mentors, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
 
 const description = "The Silver Cow is a 14-day live online competitive programming foundations camp, 23 Dec–6 Jan, for USACO, Codeforces, olympiads and coding interviews. 21 students, teams of 3, mock contest and recordings. $225 early bird until 12 Dec.";
 
@@ -32,6 +34,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <SiteShell>
+      <PuzzleIntro />
       <section className="relative mx-auto max-w-6xl px-6 pb-12 pt-12 motion-safe:animate-fade-in">
         <Cow className="absolute right-6 top-8 hidden h-36 w-48 text-primary md:block" />
         <p className="font-mono text-xs uppercase tracking-wider text-primary">competitive programming winter camp · live online</p>
@@ -51,10 +54,18 @@ function Index() {
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Link to="/register" className="rounded bg-primary px-7 py-3 font-medium text-primary-foreground hover:opacity-90">Register — ${priceOn()}{isEarlyBird() && ` until ${CAMP.earlyBirdDeadline}`}</Link>
           <Link to="/syllabus" className="font-mono text-sm text-primary hover:underline">see the syllabus →</Link>
+          <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_PUZZLE_EVENT))} className="font-mono text-sm text-primary hover:underline">
+            try the chessboard puzzle ♞
+          </button>
         </div>
+        {isTrialOpen() && (
+          <p className="mt-4 font-mono text-sm text-foreground">
+            Not sure yet? <a href="#free-trial" className="font-semibold text-primary underline underline-offset-4">Free live trial class on {TRIAL_CLASS.dateLabel} →</a>
+          </p>
+        )}
       </section>
 
-      <FreeLectureBanner />
+      {isTrialOpen() ? <TrialClassBanner /> : <FreeLectureBanner />}
 
       <section className="bg-primary text-primary-foreground motion-safe:animate-fade-in">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-8">

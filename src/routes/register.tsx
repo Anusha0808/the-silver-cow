@@ -1,9 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type ChangeEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteShell } from "@/components/SiteShell";
 import { DiscountNote } from "@/components/DiscountNote";
-import { CAMP, FREE_LECTURE_MAILTO, isEarlyBird, priceOn, SHARE_IMAGE_URL, SITE_URL } from "@/lib/camp";
+import { CAMP, FREE_LECTURE_MAILTO, isEarlyBird, isTrialOpen, priceOn, SHARE_IMAGE_URL, SITE_URL, TRIAL_CLASS } from "@/lib/camp";
 import { DISCOVERY_SOURCES, submitRegistration } from "@/lib/registrations.functions";
 
 const description = "Register for The Silver Cow's live online competitive programming foundations camp, 23 Dec–6 Jan. 14 days, 21 students per group, $225 early bird until 12 Dec, then $250.";
@@ -26,8 +26,11 @@ type TextField = Exclude<keyof FormState, "division">;
 
 export const Route = createFileRoute("/register")({
   staticData: { sitemap: true },
-  validateSearch: (search: Record<string, unknown>) =>
-    typeof search["ref"] === "string" ? { ref: search["ref"].slice(0, 100) } : {},
+  validateSearch: (search: Record<string, unknown>): { ref?: string; trial?: 1 } => ({
+    ...(typeof search["ref"] === "string" ? { ref: search["ref"].slice(0, 100) } : {}),
+    // ?trial=1 opens the form as a free trial class sign-up instead of a camp seat request.
+    ...(search["trial"] === 1 || search["trial"] === "1" || search["trial"] === true ? { trial: 1 as const } : {}),
+  }),
   head: () => ({
     meta: [
       { title: "Register — The Silver Cow Winter Camp" },
@@ -46,7 +49,8 @@ export const Route = createFileRoute("/register")({
 });
 
 function Register() {
-  const { ref = "" } = Route.useSearch();
+  const { ref = "", trial } = Route.useSearch();
+  const isTrial = trial === 1 && isTrialOpen();
   const [f, setF] = useState<FormState>({
     name: "", email: "", grade: "", division: "New to contests", parentName: "", parentEmail: "",
     whatsapp: "", country: "", timezone: "", discoverySource: "", referral: ref,
@@ -59,7 +63,7 @@ function Register() {
 
   return (
     <SiteShell>
-      <NewHere />
+      {!isTrial && <NewHere />}
       <section className="mx-auto grid max-w-6xl items-start gap-8 px-6 py-10 md:grid-cols-[0.8fr_1.2fr] motion-safe:animate-fade-in">
         <aside className="rounded-lg bg-primary p-8 text-primary-foreground md:sticky md:top-20">
           <p className="font-mono text-xs uppercase tracking-wider">enrollment · live online</p>
@@ -77,19 +81,38 @@ function Register() {
           </ul>
         </aside>
 
-        <form className="rounded-lg border border-primary bg-card p-6 offset-shadow sm:p-8" onSubmit={async (event) => {
+        <form className={`rounded-lg border border-primary bg-card p-6 offset-shadow sm:p-8 ${isTrial ? "order-first md:order-none" : ""}`} onSubmit={async (event) => {
           event.preventDefault();
           setStatus("sending");
           try {
-            await submit({ data: f });
+            await submit({ data: { ...f, kind: isTrial ? "trial" : "camp" } });
             setStatus("done");
           } catch {
             setStatus("error");
           }
         }}>
-          <p className="font-mono text-xs uppercase tracking-wider text-primary">23 dec – 6 jan · 14 days</p>
-          <h1 className="mt-2 text-4xl font-bold">Reserve a seat</h1>
-          <p className="mt-3 text-sm">Send a seat request for the student. Parent details help us share camp logistics with your family.</p>
+          {isTrial ? (
+            <>
+              <p className="font-mono text-xs uppercase tracking-wider text-primary">free live trial class · {TRIAL_CLASS.shortDate.toLowerCase()}</p>
+              <h1 className="mt-2 text-4xl font-bold">Join the free trial class</h1>
+              <p className="mt-3 text-sm">It's free. We'll email the time and joining link for {TRIAL_CLASS.dateLabel}. Parent details help us keep your family in the loop.</p>
+            </>
+          ) : (
+            <>
+              <p className="font-mono text-xs uppercase tracking-wider text-primary">23 dec – 6 jan · 14 days</p>
+              <h1 className="mt-2 text-4xl font-bold">Reserve a seat</h1>
+              <p className="mt-3 text-sm">Send a seat request for the student. Parent details help us share camp logistics with your family.</p>
+              {isTrialOpen() && (
+                <p className="mt-3 text-sm">
+                  Not sure yet?{" "}
+                  <Link to="/register" search={{ ...(ref ? { ref } : {}), trial: 1 }} className="font-medium text-primary underline underline-offset-4">
+                    Join the free live trial class on {TRIAL_CLASS.dateLabel}
+                  </Link>
+                  .
+                </p>
+              )}
+            </>
+          )}
           <input type="hidden" name="referral" value={f.referral} readOnly />
 
           <div className="mt-7 grid gap-4 sm:grid-cols-2">
@@ -116,12 +139,12 @@ function Register() {
 
           {status === "done" ? (
             <div className="mt-7 rounded-lg border border-primary bg-secondary p-5 text-sm" role="status">
-              <h2 className="text-2xl font-semibold">Thanks, {f.name}! Your seat request is in.</h2>
+              <h2 className="text-2xl font-semibold">{isTrial ? `Thanks, ${f.name}! You're signed up for the free trial class.` : `Thanks, ${f.name}! Your seat request is in.`}</h2>
               <p className="mt-2">We'll email you at {f.email} soon.</p>
             </div>
           ) : (
             <button disabled={status === "sending"} className="mt-7 w-full rounded bg-primary px-4 py-3 font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60">
-              {status === "sending" ? "Sending…" : "Send registration"}
+              {status === "sending" ? "Sending…" : isTrial ? "Register for the free class" : "Send registration"}
             </button>
           )}
           {status === "error" && <p className="mt-3 text-sm text-destructive">Something went wrong. Please try again or email {CAMP.emails[0]}.</p>}
